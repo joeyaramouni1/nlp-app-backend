@@ -1,0 +1,40 @@
+# This workflow will install Python dependencies, run tests and lint with a single version of Python
+# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
+
+name: Python application
+
+on:
+  push:
+    branches: ["master"]
+    paths:
+      - "backend/**"
+
+  pull_request:
+    branches: ["master"]
+    paths:
+      - "backend/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      - name: Change working directory to backend
+        run: cd backend
+      - name: Build Docker Image
+        run: |
+          cd backend
+          docker build -t be-image .
+      - name: Test in Docker Container
+        run: |
+          docker run --rm be-image poetry run pytest
+      - name: Lint code
+        run: |
+          docker run --rm be-image make lints
+      - name: Check formatting
+        run: |
+          docker run --rm be-image make format

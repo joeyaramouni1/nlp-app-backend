@@ -1,0 +1,79 @@
+import pytest
+from passlib.hash import pbkdf2_sha256
+from sqlalchemy.orm import Session
+
+from website.sql_app import crud, models, schemas
+
+
+@pytest.fixture
+def user_db():
+    return models.User(id=987, email="fsk@gmail.com")
+
+
+@pytest.fixture
+def user_create():
+    user_create = {"email": "abc@example.com", "password": "P@ssw0rd", "confirm_password": "P@ssw0rd"}
+    return schemas.UserCreate(**user_create)
+
+
+@pytest.fixture
+def user_item_create():
+    user_item_create = {"title": "abc", "description": "abc"}
+    return schemas.ItemCreate(**user_item_create)
+
+
+def test_get_user(db: Session, user_db):
+    db.add(user_db)
+    db.commit()
+    assert crud.get_user(db, user_db.id) == user_db
+    db.delete(user_db)
+    db.commit()
+
+
+def test_get_user_not_found(db: Session):
+    assert crud.get_user(db, 100) is None
+
+
+def test_get_user_with_invalid_email(db: Session):
+    assert crud.get_user(db, "not_a_valid_id") is None
+
+
+def test_get_user_by_email(db: Session, user_db):
+    db.add(user_db)
+    db.commit()
+    assert crud.get_user_by_email(db, user_db.email) == user_db
+    db.delete(user_db)
+    db.commit()
+
+
+def test_get_user_by_email_not_found(db: Session):
+    assert crud.get_user_by_email(db, "not_a_valid_email@gmail.com") is None
+
+
+def test_get_user_by_email_with_invalid_email(db: Session):
+    assert crud.get_user_by_email(db, "not_a_valid_email@gmail.com") is None
+
+
+def test_create_user(db: Session, user_create):
+    db_user = crud.create_user(db, user_create)
+    assert pbkdf2_sha256.verify(user_create.password, db_user.hashed_password)
+    assert db_user.email == user_create.email
+    db_user_from_db = db.query(models.User).filter(models.User.email == user_create.email).first()
+    assert db_user_from_db == db_user
+    db.delete(db_user)
+    db.commit()
+
+
+def test_create_user_item(db: Session, user_db, user_item_create):
+    # create user
+    db.add(user_db)
+    db.commit()
+    # add item
+    db_item = crud.create_user_item(db, user_item_create, user_db.id)
+    db_user_from_db = db.query(models.User).filter(models.User.email == user_db.email).first()
+    db_item_from_db = db_user_from_db.items[0]
+    assert db_item == db_item_from_db
+    assert db_item.title == db_item_from_db.title
+    assert db_item.description == db_item_from_db.description
+    db.delete(user_db)
+    db.commit()
