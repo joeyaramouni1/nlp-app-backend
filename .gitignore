@@ -28,6 +28,3 @@ coverage.xml
 
 # ec2 key
 ec2_keys
-
-# terraform
-.terraform
