@@ -1,5 +1,5 @@
 {
-  "taskDefinitionArn": "arn:aws:ecs:us-east-1:473233792149:task-definition/app_nlp_be:1",
+  "taskDefinitionArn": "arn:aws:ecs:us-east-1:473233792149:task-definition/app_nlp_be",
   "containerDefinitions": [
     {
       "name": "app_nlp_be",
@@ -23,7 +23,6 @@
   "taskRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
   "executionRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
   "networkMode": "awsvpc",
-  "revision": 1,
   "volumes": [],
   "status": "ACTIVE",
   "requiresAttributes": [
