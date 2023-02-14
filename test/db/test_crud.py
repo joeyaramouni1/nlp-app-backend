@@ -6,11 +6,6 @@ from website.sql_app import crud, models, schemas
 
 
 @pytest.fixture
-def user_db():
-    return models.User(id=876, email="skl@gmail.com")
-
-
-@pytest.fixture
 def user_create():
     user_create = {"email": "abc@example.com", "password": "P@ssw0rd", "confirm_password": "P@ssw0rd"}
     return schemas.UserCreate(**user_create)

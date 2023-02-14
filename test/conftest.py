@@ -12,7 +12,7 @@ def item_db():
 
 @pytest.fixture
 def user_db():
-    user = {"id": 987, "email": "fsk@gmail.com"}
+    user = {"id": 567, "email": "jkl@gmail.com"}
     return models.User(**user)
 
 
