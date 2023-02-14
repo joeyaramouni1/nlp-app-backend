@@ -7,7 +7,7 @@ from website.sql_app import crud, models, schemas
 
 @pytest.fixture
 def user_db():
-    return models.User(id=987, email="fsk@gmail.com")
+    return models.User(id=876, email="skl@gmail.com")
 
 
 @pytest.fixture
@@ -17,9 +17,9 @@ def user_create():
 
 
 @pytest.fixture
-def user_item_create():
-    user_item_create = {"title": "abc", "description": "abc"}
-    return schemas.ItemCreate(**user_item_create)
+def user_item():
+    user_item = {"title": "abc", "description": "abc"}
+    return schemas.ItemCreate(**user_item)
 
 
 def test_get_user(db: Session, user_db):
@@ -64,16 +64,31 @@ def test_create_user(db: Session, user_create):
     db.commit()
 
 
-def test_create_user_item(db: Session, user_db, user_item_create):
+def test_create_user_item(db: Session, user_db, user_item):
     # create user
     db.add(user_db)
     db.commit()
     # add item
-    db_item = crud.create_user_item(db, user_item_create, user_db.id)
+    db_item = crud.create_user_item(db, user_item, user_db.id)
     db_user_from_db = db.query(models.User).filter(models.User.email == user_db.email).first()
     db_item_from_db = db_user_from_db.items[0]
     assert db_item == db_item_from_db
     assert db_item.title == db_item_from_db.title
     assert db_item.description == db_item_from_db.description
+    db.delete(user_db)
+    db.commit()
+
+
+def test_remove_user_item(db: Session, user_db, user_item):
+    # create user
+    db.add(user_db)
+    db.commit()
+    # add item
+    db_item = crud.create_user_item(db, user_item, user_db.id)
+    # remove item
+    crud.remove_user_item(db, db_item.id, user_db.id)
+    # check that the item is removed from the database
+    db_item_from_db = db.query(models.Item).filter(models.Item.id == db_item.id).first()
+    assert db_item_from_db is None
     db.delete(user_db)
     db.commit()
