@@ -12,7 +12,7 @@ client = TestClient(app)
 def test_create_item_for_user(monkeypatch, user_item):
     monkeypatch.setattr(items, "check_token_validity", MagicMock(return_value=True))
     monkeypatch.setattr(crud, "create_user_item", MagicMock(return_value=True))
-    response = client.post(f"/api/users/1/items/", json=user_item.dict())
+    response = client.post("/api/users/1/items/", json=user_item.dict())
     assert response.status_code == 200
 
 

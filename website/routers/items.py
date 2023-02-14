@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from website.routers.lingua import check_token_validity
-from website.sql_app import crud, models, schemas
+from website.sql_app import crud, schemas
 from website.utils.db_helper import get_db
 
 router = APIRouter()
@@ -36,7 +36,9 @@ def extract_items_title_for_user(user_id: int, db: Session = Depends(get_db), au
 
 
 @router.get("/api/users/{user_id}/items/{item_id}")
-def extract_item_description_for_user(user_id: int, item_id: int, db: Session = Depends(get_db), authorization: str = Header(None)):
+def extract_item_description_for_user(
+    user_id: int, item_id: int, db: Session = Depends(get_db), authorization: str = Header(None)
+):
     check_token_validity(authorization)
     item = crud.get_user_item(db, user_id, item_id)
     return JSONResponse(content=item.get_description())
