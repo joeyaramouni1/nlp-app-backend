@@ -79,6 +79,18 @@ def test_create_user_item(db: Session, user_db, user_item):
     db.commit()
 
 
+def test_get_user_item(db: Session, user_db, user_item):
+    # create user
+    db.add(user_db)
+    db.commit()
+    # add item
+    db_item = crud.create_user_item(db, user_item, user_db.id)
+    get_db_item = crud.get_user_item(db, user_db.id, db_item.id)
+    assert db_item == get_db_item
+    db.delete(user_db)
+    db.commit()
+
+
 def test_remove_user_item(db: Session, user_db, user_item):
     # create user
     db.add(user_db)
