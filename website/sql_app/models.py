@@ -25,5 +25,8 @@ class Item(Base):
 
     owner = relationship("User", back_populates="items")
 
-    def to_dict(self):
+    def get_title(self):
+        return {"id": self.id, "title": self.title, "owner_id": self.owner_id}
+
+    def get_description(self):
         return {"id": self.id, "title": self.title, "description": self.description, "owner_id": self.owner_id}

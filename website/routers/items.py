@@ -28,8 +28,16 @@ def remove_item_for_user(user_id: int, item_id: int, db: Session = Depends(get_d
 
 
 @router.get("/api/users/{user_id}/items/")
-def extract_items_for_user(user_id: int, db: Session = Depends(get_db), authorization: str = Header(None)):
+def extract_items_title_for_user(user_id: int, db: Session = Depends(get_db), authorization: str = Header(None)):
     check_token_validity(authorization)
-    user = db.query(models.User).filter(models.User.id == user_id).first()
-    items_list = [item.to_dict() for item in user.items]
+    user = crud.get_user(db, user_id)
+    items_list = [item.get_title() for item in user.items]
     return JSONResponse(content=items_list)
+
+
+@router.get("/api/users/{user_id}/items/{item_id}")
+def extract_item_description_for_user(user_id: int, item_id: int, db: Session = Depends(get_db), authorization: str = Header(None)):
+    check_token_validity(authorization)
+    item = crud.get_user_item(db, user_id, item_id)
+    print(item)
+    return JSONResponse(content=item.get_description())
