@@ -5,14 +5,20 @@ from website.sql_app.database import SessionLocal
 
 
 @pytest.fixture
+def user_item():
+    user_item = {"title": "abc", "description": "abc"}
+    return schemas.ItemCreate(**user_item)
+
+
+@pytest.fixture
 def item_db():
-    item = {"title": "abc", "description": "abc"}
-    return schemas.ItemCreate(**item)
+    item = {"id": 102, "title": "abc", "description": "abc"}
+    return models.Item(**item)
 
 
 @pytest.fixture
 def user_db():
-    user = {"id": 89, "email": "a@gmail.com"}
+    user = {"id": 895, "email": "az@gmail.com", "items": []}
     return models.User(**user)
 
 

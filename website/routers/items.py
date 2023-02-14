@@ -39,5 +39,4 @@ def extract_items_title_for_user(user_id: int, db: Session = Depends(get_db), au
 def extract_item_description_for_user(user_id: int, item_id: int, db: Session = Depends(get_db), authorization: str = Header(None)):
     check_token_validity(authorization)
     item = crud.get_user_item(db, user_id, item_id)
-    print(item)
     return JSONResponse(content=item.get_description())

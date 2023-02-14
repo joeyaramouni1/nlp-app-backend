@@ -11,12 +11,6 @@ def user_create():
     return schemas.UserCreate(**user_create)
 
 
-@pytest.fixture
-def user_item():
-    user_item = {"title": "abc", "description": "abc"}
-    return schemas.ItemCreate(**user_item)
-
-
 def test_get_user(db: Session, user_db):
     db.add(user_db)
     db.commit()
