@@ -19,9 +19,7 @@ def create_item_for_user(
 
 
 @router.delete("/api/users/{user_id}/items/{item_id}")
-def remove_item_for_user(
-    user_id: int, item_id: int, db: Session = Depends(get_db), authorization: str = Header(None)
-):
+def remove_item_for_user(user_id: int, item_id: int, db: Session = Depends(get_db), authorization: str = Header(None)):
     check_token_validity(authorization)
     result = crud.remove_user_item(db=db, item_id=item_id, user_id=user_id)
     if "error" in result:

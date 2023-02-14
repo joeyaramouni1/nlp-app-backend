@@ -19,6 +19,5 @@ def test_create_item_for_user(monkeypatch, user_db, item_db):
 def test_remove_item_for_user(monkeypatch):
     monkeypatch.setattr(items, "check_token_validity", MagicMock(return_value=True))
     monkeypatch.setattr(crud, "remove_user_item", MagicMock(return_value=dict()))
-    response = client.delete(f"/api/users/1/items/1")
+    response = client.delete("/api/users/1/items/1")
     assert response.status_code == 200
-
