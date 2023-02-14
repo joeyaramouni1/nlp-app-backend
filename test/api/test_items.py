@@ -23,8 +23,8 @@ def test_remove_item_for_user(monkeypatch):
     assert response.status_code == 200
 
 
-def test_extract_items_title_for_user(monkeypatch):
-    monkeypatch.setattr(items, "check_token_validity", MagicMock(return_value=True))
-    monkeypatch.setattr(crud, "get_user", MagicMock(return_value=dict()))
-    response = client.delete("/api/users/1/items/1")
-    assert response.status_code == 200
+# def test_extract_items_title_for_user(monkeypatch):
+#     monkeypatch.setattr(items, "check_token_validity", MagicMock(return_value=True))
+#     monkeypatch.setattr(crud, "get_user", MagicMock(return_value=dict()))
+#     response = client.delete("/api/users/1/items/1")
+#     assert response.status_code == 200

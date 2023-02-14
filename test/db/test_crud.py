@@ -11,6 +11,12 @@ def user_create():
     return schemas.UserCreate(**user_create)
 
 
+@pytest.fixture
+def user_item():
+    user_item = {"title": "abc", "description": "abc"}
+    return schemas.ItemCreate(**user_item)
+
+
 def test_get_user(db: Session, user_db):
     db.add(user_db)
     db.commit()
@@ -53,12 +59,12 @@ def test_create_user(db: Session, user_create):
     db.commit()
 
 
-def test_create_user_item(db: Session, user_db, item_db):
+def test_create_user_item(db: Session, user_db, user_item):
     # create user
     db.add(user_db)
     db.commit()
     # add item
-    db_item = crud.create_user_item(db, item_db, user_db.id)
+    db_item = crud.create_user_item(db, user_item, user_db.id)
     db_user_from_db = db.query(models.User).filter(models.User.email == user_db.email).first()
     db_item_from_db = db_user_from_db.items[0]
     assert db_item == db_item_from_db
@@ -68,24 +74,24 @@ def test_create_user_item(db: Session, user_db, item_db):
     db.commit()
 
 
-def test_get_user_item(db: Session, user_db, item_db):
+def test_get_user_item(db: Session, user_db, user_item):
     # create user
     db.add(user_db)
     db.commit()
     # add item
-    db_item = crud.create_user_item(db, item_db, user_db.id)
+    db_item = crud.create_user_item(db, user_item, user_db.id)
     get_db_item = crud.get_user_item(db, user_db.id, db_item.id)
     assert db_item == get_db_item
     db.delete(user_db)
     db.commit()
 
 
-def test_remove_user_item(db: Session, user_db, item_db):
+def test_remove_user_item(db: Session, user_db, user_item):
     # create user
     db.add(user_db)
     db.commit()
     # add item
-    db_item = crud.create_user_item(db, item_db, user_db.id)
+    db_item = crud.create_user_item(db, user_item, user_db.id)
     # remove item
     crud.remove_user_item(db, db_item.id, user_db.id)
     # check that the item is removed from the database
