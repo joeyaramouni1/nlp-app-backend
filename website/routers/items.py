@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Header
+from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
@@ -16,6 +16,17 @@ def create_item_for_user(
     check_token_validity(authorization)
     crud.create_user_item(db=db, item=item, user_id=user_id)
     return
+
+
+@router.delete("/api/users/{user_id}/items/{item_id}")
+def remove_item_for_user(
+    user_id: int, item_id: int, db: Session = Depends(get_db), authorization: str = Header(None)
+):
+    check_token_validity(authorization)
+    result = crud.remove_user_item(db=db, item_id=item_id, user_id=user_id)
+    if "error" in result:
+        raise HTTPException(status_code=404, detail=result["error"])
+    return {"message": "Item deleted successfully"}
 
 
 @router.get("/api/users/{user_id}/items/")

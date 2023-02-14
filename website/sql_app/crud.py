@@ -35,3 +35,12 @@ def create_user_item(db: Session, item: schemas.ItemCreate, user_id: int):
     db.commit()
     db.refresh(db_item)
     return db_item
+
+
+def remove_user_item(db: Session, item_id: int, user_id: int):
+    db_item = db.query(models.Item).filter(models.Item.id == item_id, models.Item.owner_id == user_id).first()
+    if db_item:
+        db.delete(db_item)
+        db.commit()
+        return {"message": "Item deleted successfully"}
+    return {"error": "Item not found"}
