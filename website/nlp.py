@@ -1,6 +1,6 @@
+import hashlib
 import os
 import re
-import shutil
 from cgitb import html
 from typing import List, Optional, Tuple
 
@@ -19,7 +19,11 @@ ALLOWED_EXTENSION = "mp4"
 CONVERTED_EXTENSION = "mp4"
 FILE_DIRECTOR = "website/audio_file"
 CONVERTED_FILE_PATH = f"{FILE_DIRECTOR}/audio.{CONVERTED_EXTENSION}"
-INDEXDIR = "ktrain"
+INDEXDIR_ROOT = "indexdir"
+
+
+# Create a global dictionary to store SimpleQA instances
+simple_qa_cache = {}
 
 
 def summarization(summarize_request: SummarizeRequest) -> str:
@@ -28,21 +32,29 @@ def summarization(summarize_request: SummarizeRequest) -> str:
 
 
 def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
-    if os.path.isdir(INDEXDIR):
-        shutil.rmtree(INDEXDIR)
-    # TODO we do not want to reindex when the input text did not change
-    SimpleQA.initialize_index(INDEXDIR)
-    SimpleQA.index_from_list(
-        [answer_request.text_input],
-        INDEXDIR,
-        commit_every=len([answer_request.text_input]),
-        multisegment=True,
-        procs=4,
-        breakup_docs=True,
-    )
-    qa = SimpleQA(INDEXDIR)
+    # TODO Clear the simple_qa_cache and indexdir daily
+    root_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), INDEXDIR_ROOT)
+    if not os.path.exists(root_dir):
+        os.makedirs(root_dir)
+    context_hash = hashlib.sha1(answer_request.text_input.encode()).hexdigest()[:8]
+    index_dir = os.path.join(root_dir, context_hash)
+    if not os.path.exists(index_dir):
+        SimpleQA.initialize_index(index_dir)
+        SimpleQA.index_from_list(
+            [answer_request.text_input],
+            index_dir,
+            commit_every=len([answer_request.text_input]),
+            multisegment=True,
+            procs=4,
+            breakup_docs=True,
+        )
+    # Check if the SimpleQA instance is already in the cache
+    if index_dir in simple_qa_cache:
+        qa = simple_qa_cache[index_dir]
+    else:
+        qa = SimpleQA(index_dir)
+        simple_qa_cache[index_dir] = qa
     answers = qa.ask(answer_request.question_input)
-    shutil.rmtree(INDEXDIR)
     results = ktrain_postprocess(answers)
     return results[1] if results else results
 
