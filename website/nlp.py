@@ -1,6 +1,8 @@
+import hashlib
 import os
 import re
 import shutil
+import time
 from cgitb import html
 from typing import List, Optional, Tuple
 
@@ -19,7 +21,8 @@ ALLOWED_EXTENSION = "mp4"
 CONVERTED_EXTENSION = "mp4"
 FILE_DIRECTOR = "website/audio_file"
 CONVERTED_FILE_PATH = f"{FILE_DIRECTOR}/audio.{CONVERTED_EXTENSION}"
-INDEXDIR = "ktrain"
+INDEXDIR_ROOT = "indexdir"
+
 
 
 def summarization(summarize_request: SummarizeRequest) -> str:
@@ -28,23 +31,29 @@ def summarization(summarize_request: SummarizeRequest) -> str:
 
 
 def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
-    if os.path.isdir(INDEXDIR):
-        shutil.rmtree(INDEXDIR)
-    # TODO we do not want to reindex when the input text did not change
-    SimpleQA.initialize_index(INDEXDIR)
-    SimpleQA.index_from_list(
-        [answer_request.text_input],
-        INDEXDIR,
-        commit_every=len([answer_request.text_input]),
-        multisegment=True,
-        procs=4,
-        breakup_docs=True,
-    )
-    qa = SimpleQA(INDEXDIR)
+    root_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), INDEXDIR_ROOT)
+    if not os.path.exists(root_dir):
+        print("Creating the index root_dir")
+        os.makedirs(root_dir)
+    context_hash = hashlib.sha1(answer_request.text_input.encode()).hexdigest()[:8]
+    index_dir = os.path.join(root_dir, context_hash)
+    if not os.path.exists(index_dir):
+        print("New context, indexing")
+        SimpleQA.initialize_index(index_dir)
+        SimpleQA.index_from_list(
+            [answer_request.text_input],
+            index_dir,
+            commit_every=len([answer_request.text_input]),
+            multisegment=True,
+            procs=4,
+            breakup_docs=True,
+        )
+    print("Started inference")
+    qa = SimpleQA(index_dir)
     answers = qa.ask(answer_request.question_input)
-    shutil.rmtree(INDEXDIR)
     results = ktrain_postprocess(answers)
     return results[1] if results else results
+
 
 
 def ktrain_postprocess(answers: List[str]) -> Optional[Tuple[pd.DataFrame, html]]:
