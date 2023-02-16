@@ -1,5 +1,5 @@
 import re
-from typing import Union
+from typing import List, Union
 
 from pydantic import BaseModel, EmailStr, validator
 
@@ -53,7 +53,7 @@ class UserLogin(UserBase):
 class User(UserBase):
     id: int
     is_active: bool
-    items: list[Item] = []
+    items: List[Item] = []
 
     class Config:
         orm_mode = True
