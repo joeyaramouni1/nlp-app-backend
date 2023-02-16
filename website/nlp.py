@@ -22,13 +22,13 @@ CONVERTED_FILE_PATH = f"{FILE_DIRECTOR}/audio.{CONVERTED_EXTENSION}"
 INDEXDIR_ROOT = "indexdir"
 
 
+# Create a global dictionary to store SimpleQA instances
+simple_qa_cache = {}
+
+
 def summarization(summarize_request: SummarizeRequest) -> str:
     gpt2_model = TransformerSummarizer(transformer_type="GPT2", transformer_model_key="gpt2-medium")
     return "".join(gpt2_model(summarize_request.input, min_length=MIN_LENGTH))
-
-
-# Create a global dictionary to store SimpleQA instances
-simple_qa_cache = {}
 
 
 def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
