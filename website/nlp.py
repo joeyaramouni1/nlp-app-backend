@@ -24,21 +24,22 @@ CONVERTED_FILE_PATH = f"{FILE_DIRECTOR}/audio.{CONVERTED_EXTENSION}"
 INDEXDIR_ROOT = "indexdir"
 
 
-
 def summarization(summarize_request: SummarizeRequest) -> str:
     gpt2_model = TransformerSummarizer(transformer_type="GPT2", transformer_model_key="gpt2-medium")
     return "".join(gpt2_model(summarize_request.input, min_length=MIN_LENGTH))
 
 
+# Create a global dictionary to store SimpleQA instances
+simple_qa_cache = {}
+
+
 def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
     root_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), INDEXDIR_ROOT)
     if not os.path.exists(root_dir):
-        print("Creating the index root_dir")
         os.makedirs(root_dir)
     context_hash = hashlib.sha1(answer_request.text_input.encode()).hexdigest()[:8]
     index_dir = os.path.join(root_dir, context_hash)
     if not os.path.exists(index_dir):
-        print("New context, indexing")
         SimpleQA.initialize_index(index_dir)
         SimpleQA.index_from_list(
             [answer_request.text_input],
@@ -48,12 +49,15 @@ def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
             procs=4,
             breakup_docs=True,
         )
-    print("Started inference")
-    qa = SimpleQA(index_dir)
+    # Check if the SimpleQA instance is already in the cache
+    if index_dir in simple_qa_cache:
+        qa = simple_qa_cache[index_dir]
+    else:
+        qa = SimpleQA(index_dir)
+        simple_qa_cache[index_dir] = qa
     answers = qa.ask(answer_request.question_input)
     results = ktrain_postprocess(answers)
     return results[1] if results else results
-
 
 
 def ktrain_postprocess(answers: List[str]) -> Optional[Tuple[pd.DataFrame, html]]:
