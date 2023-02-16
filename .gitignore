@@ -6,6 +6,8 @@
 .env.production.local
 
 # dependencies
+cpu
+gpu
 env
 /.pnp
 .pnp.js
@@ -28,3 +30,6 @@ coverage.xml
 
 # ec2 key
 ec2_keys
+
+#indexdir
+indexdir
