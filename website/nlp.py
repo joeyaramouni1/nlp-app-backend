@@ -32,6 +32,7 @@ def summarization(summarize_request: SummarizeRequest) -> str:
 
 
 def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
+    # TODO Clear the simple_qa_cache and indexdir daily
     root_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), INDEXDIR_ROOT)
     if not os.path.exists(root_dir):
         os.makedirs(root_dir)
