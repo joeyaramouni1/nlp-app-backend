@@ -32,3 +32,10 @@ ec2_keys
 
 #indexdir
 indexdir
+
+# terraform
+*.log
+*.tfstate*
+.terraform/
+*.lock.hcl
+terraform.tfvars
