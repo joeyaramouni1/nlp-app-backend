@@ -8,7 +8,7 @@ resource "aws_ecs_service" "nlp_service_be" {
   launch_type            = "FARGATE"
   desired_count                      = 1
   task_definition                    = aws_ecs_task_definition.nlp_td_be.arn
-
+  health_check_grace_period_seconds = 3600
   load_balancer {
     target_group_arn = aws_lb_target_group.nlp_lb_tg_be.id
     container_name   = aws_ecs_task_definition.nlp_td_be.family
@@ -36,10 +36,22 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
           hostPort      = 8000
         }
       ]
+      logConfiguration = {
+        logDriver = "awslogs"
+        options   = {
+          "awslogs-create-group": "true",
+          "awslogs-group"  = "app-nlp-log-be"
+          "awslogs-region" = "us-east-1"
+          "awslogs-stream-prefix" = "app-nlp-log-be"
+        }
+      }
     }
   ])
   family                   = "app-nlp-be"
   requires_compatibilities = ["FARGATE"]
+  ephemeral_storage {
+    size_in_gib = 30
+  }
 
   cpu                = "1024"
   memory             = "8192"
