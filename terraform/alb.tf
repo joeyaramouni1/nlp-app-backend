@@ -29,6 +29,13 @@ resource "aws_lb_target_group" "nlp_lb_tg_be" {
   protocol    = "HTTP"
   target_type = "ip"
   vpc_id      = aws_vpc.nlp_vpc_be.id
+  health_check {
+    path     = "/"
+    port     = "8000"
+    interval = 30
+    timeout  = 10
+  }
+
 }
 
 resource "aws_lb_listener" "nlp_lb_listener_be" {
