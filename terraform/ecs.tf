@@ -49,6 +49,9 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
   ])
   family                   = "app-nlp-be"
   requires_compatibilities = ["FARGATE"]
+  ephemeral_storage {
+    size_in_gib = 30
+  }
 
   cpu                = "1024"
   memory             = "8192"
