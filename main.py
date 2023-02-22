@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
-from website.routers import auth, items, lingua, health
+from website.routers import auth, health, items, lingua
 
 app = FastAPI()
 
