@@ -1,11 +1,13 @@
 import logging
+import os
 
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
 from website.routers import auth, health, items, lingua
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s: %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
+log_level = os.environ.get("LOG_LEVEL", "INFO")
+logging.basicConfig(level=log_level, format="%(asctime)s %(levelname)s: %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
 
 app = FastAPI()
 
