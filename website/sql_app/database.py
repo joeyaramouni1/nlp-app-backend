@@ -1,11 +1,29 @@
+import os
+
+import pymysql
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-SQLALCHEMY_DATABASE_URL = "sqlite:///./sql_app.db"
-# SQLALCHEMY_DATABASE_URL = "postgresql://user:password@postgresserver/db"
+pymysql.install_as_MySQLdb()
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})  # only for SQLite
+
+USE_RDS = os.environ.get("USE_RDS")
+
+
+if os.environ.get("USE_RDS"):
+    RDS_USERNAME = os.environ.get("RDS_USERNAME")
+    RDS_PASSWORD = os.environ.get("RDS_PASSWORD")
+    RDS_ENDPOINT = os.environ.get("RDS_ENDPOINT")
+    RDS_PORT = 3306
+    RDS_DB_NAME = "auth"
+    SQLALCHEMY_DATABASE_URL = f"mysql://{RDS_USERNAME}:{RDS_PASSWORD}@{RDS_ENDPOINT}:{RDS_PORT}/{RDS_DB_NAME}"
+    engine = create_engine(SQLALCHEMY_DATABASE_URL, pool_size=5, max_overflow=0)
+else:
+    print("Launching SQLite")
+    SQLALCHEMY_DATABASE_URL = "sqlite:///./sql_app.db"
+    engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})  # only for SQLite
+
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
