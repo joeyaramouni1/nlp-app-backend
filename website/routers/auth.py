@@ -13,7 +13,6 @@ from ..sql_app import crud, models, schemas
 from ..sql_app.database import engine
 
 logger = logging.getLogger(__name__)
-logger.setLevel(logging.DEBUG)
 
 # TODO store in env variable
 SECRET_KEY = "secretkey"
@@ -47,7 +46,7 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
         data={"sub": db_user.id},
         expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
     )
-    logger.debug(f"Created token for user {db_user.email}")
+    logger.info(f"Created token for user {db_user.email}")
     return {"token": token}
 
 
@@ -63,5 +62,5 @@ def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
         data={"sub": db_user.id},
         expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
     )
-    logger.debug(f"Created token for user {db_user.email}")
+    logger.info(f"Created token for user {db_user.email}")
     return {"token": token}
