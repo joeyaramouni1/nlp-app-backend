@@ -39,3 +39,6 @@ indexdir
 .terraform/
 *.lock.hcl
 terraform.tfvars
+
+# ssl
+ssl
