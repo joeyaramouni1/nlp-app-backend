@@ -8,7 +8,6 @@ from website.routers.lingua import check_token_validity
 from website.sql_app import crud, schemas
 from website.utils.db_helper import get_db
 
-
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
