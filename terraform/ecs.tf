@@ -45,6 +45,12 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
           "awslogs-stream-prefix" = "app-nlp-log-be"
         }
       }
+      environment = [
+        { name = "USE_RDS", value = var.USE_RDS },
+        { name = "RDS_USERNAME", value = var.RDS_USERNAME },
+        { name = "RDS_PASSWORD", value = var.RDS_PASSWORD },
+        { name = "RDS_ENDPOINT", value = var.RDS_ENDPOINT },
+      ]
     }
   ])
   family                   = "app-nlp-be"
