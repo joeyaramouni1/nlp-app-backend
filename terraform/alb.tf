@@ -9,8 +9,8 @@ resource "aws_security_group" "nlp_lb_sg_be" {
   vpc_id = aws_vpc.nlp_vpc_be.id
   name = "app-nlp-lb-sg-be"
   ingress {
-    from_port   = 8000
-    to_port     = 8000
+    from_port   = 80
+    to_port     = 80
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
@@ -32,12 +32,12 @@ resource "aws_security_group" "nlp_lb_sg_be" {
 
 resource "aws_lb_target_group" "nlp_lb_tg_be" {
   name        = "app-nlp-lb-tg-be"
-  port        = 8000
+  port        = 80
   protocol    = "HTTP"
   target_type = "ip"
   vpc_id      = aws_vpc.nlp_vpc_be.id
   health_check {
-    path               = "/api/health"
+    path               = "/health"
     protocol           = "HTTP"
     matcher            = "200"
     interval           = 30
@@ -50,7 +50,7 @@ resource "aws_lb_target_group" "nlp_lb_tg_be" {
 
 resource "aws_lb_listener" "nlp_lb_listener_http_be" {
   load_balancer_arn = aws_alb.nlp_alb_be.arn
-  port              = "8000"
+  port              = "80"
   protocol          = "HTTP"
   default_action {
     type             = "redirect"
