@@ -35,7 +35,7 @@ def create_access_token(data: dict, expires_delta: Union[timedelta, None] = None
     return encoded_jwt
 
 
-@router.post("/api/users/signup/", status_code=200, response_model=schemas.TokenData)
+@router.post("/users/signup/", status_code=200, response_model=schemas.TokenData)
 def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     db_user = crud.get_user_by_email(db, email=user.email)
     if db_user:
@@ -50,7 +50,7 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     return {"token": token}
 
 
-@router.post("/api/users/login/", status_code=200, response_model=schemas.TokenData)
+@router.post("/users/login/", status_code=200, response_model=schemas.TokenData)
 def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
     db_user = crud.get_user_by_email(db, email=user_login.email)
     if db_user is None:
