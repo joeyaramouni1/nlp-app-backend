@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-@router.post("/api/summarize", status_code=200, response_model=response.SummarizeResponse)
+@router.post("/summarize", status_code=200, response_model=response.SummarizeResponse)
 def summarize(request: SummarizeRequest, authorization: str = Header(None)):
     check_token_validity(authorization)
     words = request.input.split()
@@ -25,7 +25,7 @@ def summarize(request: SummarizeRequest, authorization: str = Header(None)):
         raise
 
 
-@router.post("/api/answer", status_code=200)
+@router.post("/answer", status_code=200)
 def answer(request: AnswerRequest, authorization: str = Header(None)):
     check_token_validity(authorization)
     try:
@@ -37,7 +37,7 @@ def answer(request: AnswerRequest, authorization: str = Header(None)):
         raise
 
 
-@router.post("/api/upload", status_code=200, response_model=response.ConvertResponse)
+@router.post("/upload", status_code=200, response_model=response.ConvertResponse)
 def convert(file: UploadFile, authorization: str = Header(None)):
     check_token_validity(authorization)
     try:

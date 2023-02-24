@@ -35,7 +35,7 @@ def test_create_user_valid_input(monkeypatch, new_user, new_token):
     monkeypatch.setattr(crud, "get_user_by_email", MagicMock(return_value=False))
     monkeypatch.setattr(crud, "create_user", MagicMock(return_value=created_user))
     monkeypatch.setattr(auth, "create_access_token", MagicMock(return_value=new_token))
-    response = client.post("/api/users/signup/", json=new_user.dict())
+    response = client.post("/users/signup/", json=new_user.dict())
     assert response.status_code == 200
     assert response.json() == {"token": new_token}
 
@@ -44,7 +44,7 @@ def test_create_user_invalid_input(monkeypatch, new_user, new_token):
     monkeypatch.setattr(crud, "get_user_by_email", MagicMock(return_value=True))
     monkeypatch.setattr(crud, "create_user", MagicMock(return_value=new_user))
     monkeypatch.setattr(auth, "create_access_token", MagicMock(return_value=new_token))
-    response = client.post("/api/users/signup/", json=new_user.dict())
+    response = client.post("/users/signup/", json=new_user.dict())
     assert response.status_code == 400
     assert response.json() == {"detail": "Email already registered"}
 
@@ -53,13 +53,13 @@ def test_login_user_valid_input(monkeypatch, existing_user, user_db, new_token):
     monkeypatch.setattr(crud, "get_user_by_email", MagicMock(return_value=user_db))
     monkeypatch.setattr(pbkdf2_sha256, "verify", MagicMock(return_value=True))
     monkeypatch.setattr(auth, "create_access_token", MagicMock(return_value=new_token))
-    response = client.post("/api/users/login/", json=existing_user.dict())
+    response = client.post("/users/login/", json=existing_user.dict())
     assert response.status_code == 200
     assert response.json() == {"token": new_token}
 
 
 def test_login_user_invalid_input(monkeypatch, existing_user):
     monkeypatch.setattr(crud, "get_user_by_email", MagicMock(return_value=None))
-    response = client.post("/api/users/login/", json=existing_user.dict())
+    response = client.post("/users/login/", json=existing_user.dict())
     assert response.status_code == 404
     assert response.json() == {"detail": "User not found"}

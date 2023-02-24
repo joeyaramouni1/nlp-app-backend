@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-@router.post("/api/users/{user_id}/items/")
+@router.post("/users/{user_id}/items/")
 def create_item_for_user(
     user_id: int, item: schemas.ItemCreate, db: Session = Depends(get_db), authorization: str = Header(None)
 ):
@@ -23,7 +23,7 @@ def create_item_for_user(
     return
 
 
-@router.delete("/api/users/{user_id}/items/{item_id}")
+@router.delete("/users/{user_id}/items/{item_id}")
 def remove_item_for_user(user_id: int, item_id: int, db: Session = Depends(get_db), authorization: str = Header(None)):
     check_token_validity(authorization)
     logger.info(f"Removing item with ID: {item_id} for user with ID: {user_id}")
@@ -35,7 +35,7 @@ def remove_item_for_user(user_id: int, item_id: int, db: Session = Depends(get_d
     return {"message": "Item deleted successfully"}
 
 
-@router.get("/api/users/{user_id}/items/")
+@router.get("/users/{user_id}/items/")
 def extract_items_title_for_user(user_id: int, db: Session = Depends(get_db), authorization: str = Header(None)):
     check_token_validity(authorization)
     logger.info(f"Extracting items' titles for user with ID: {user_id}")
@@ -44,7 +44,7 @@ def extract_items_title_for_user(user_id: int, db: Session = Depends(get_db), au
     return JSONResponse(content=items_list)
 
 
-@router.get("/api/users/{user_id}/items/{item_id}")
+@router.get("/users/{user_id}/items/{item_id}")
 def extract_item_description_for_user(
     user_id: int, item_id: int, db: Session = Depends(get_db), authorization: str = Header(None)
 ):
