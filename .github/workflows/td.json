@@ -1,5 +1,5 @@
 {
-  "taskDefinitionArn": "arn:aws:ecs:us-east-1:473233792149:task-definition/app-nlp-be:1",
+  "taskDefinitionArn": "arn:aws:ecs:us-east-1:473233792149:task-definition/app-nlp-be",
   "containerDefinitions": [
     {
       "name": "app-nlp-be",
@@ -14,21 +14,55 @@
         }
       ],
       "essential": true,
-      "environment": [],
+      "environment": [
+        {
+          "name": "RDS_PASSWORD",
+          "value": "Arianous1"
+        },
+        {
+          "name": "RDS_ENDPOINT",
+          "value": "nlp-rds.cjqzcvb5jpjo.us-east-1.rds.amazonaws.com"
+        },
+        {
+          "name": "USE_RDS",
+          "value": "true"
+        },
+        {
+          "name": "RDS_USERNAME",
+          "value": "admin"
+        }
+      ],
       "mountPoints": [],
-      "volumesFrom": []
+      "volumesFrom": [],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-create-group": "true",
+          "awslogs-group": "app-nlp-log-be",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "app-nlp-log-be"
+        }
+      }
     }
   ],
   "family": "app-nlp-be",
   "taskRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
   "executionRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
   "networkMode": "awsvpc",
-  "revision": 1,
   "volumes": [],
-  "status": "ACTIVE",
+  "status": "INACTIVE",
   "requiresAttributes": [
     {
+      "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
+    },
+    {
+      "name": "ecs.capability.execution-role-awslogs"
+    },
+    {
       "name": "com.amazonaws.ecs.capability.ecr-auth"
+    },
+    {
+      "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
     },
     {
       "name": "com.amazonaws.ecs.capability.task-iam-role"
@@ -37,10 +71,16 @@
       "name": "ecs.capability.execution-role-ecr-pull"
     },
     {
+      "name": "ecs.capability.extensible-ephemeral-storage"
+    },
+    {
       "name": "com.amazonaws.ecs.capability.docker-remote-api.1.18"
     },
     {
       "name": "ecs.capability.task-eni"
+    },
+    {
+      "name": "com.amazonaws.ecs.capability.docker-remote-api.1.29"
     }
   ],
   "placementConstraints": [],
@@ -48,7 +88,11 @@
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "1024",
   "memory": "8192",
-  "registeredAt": "2023-02-20T03:31:43.658Z",
+  "ephemeralStorage": {
+    "sizeInGiB": 30
+  },
+  "registeredAt": "2023-02-24T02:02:59.542Z",
+  "deregisteredAt": "2023-02-24T05:19:51.493Z",
   "registeredBy": "arn:aws:iam::473233792149:user/Joey",
   "tags": []
 }
