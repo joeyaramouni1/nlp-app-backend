@@ -25,9 +25,9 @@ class SummarizeUser(FastHttpUser):
         )
 
     @task
-    def summarize_text(self):
+    def summarize(self):
         headers = {"Authorization": f"{self.token}"}
-        data = {"input": fake.text()}
+        data = {"input": fake.text(max_nb_chars=MAX_LENGTH)}
 
         self.client.post(
             "/summarize",
