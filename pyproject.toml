@@ -25,6 +25,7 @@ ktrain = "0.33.0"
 tensorflow = "2.11.0"
 pandas = "1.5.3"
 PyMySQL = "1.0.2"
+locust = "^2.14.2"
 
 [tool.poetry.dev-dependencies]
 black = "^22.1.0"
