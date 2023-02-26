@@ -22,3 +22,14 @@ services:
       ]
     volumes:
       - .:/app
+
+  backend-load-tests:
+    build: .
+    container_name: backend-c-load-test
+    command: locust -f test/load_tests/answer.py --host=http://backend:8000
+    ports:
+      - "8089:8089"
+    volumes:
+      - .:/app
+    depends_on:
+      - backend
