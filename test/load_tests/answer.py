@@ -1,5 +1,4 @@
 from datetime import timedelta
-from tarfile import CONTTYPE
 
 from faker import Faker
 from locust import between, task
@@ -28,7 +27,7 @@ class AnswerUser(FastHttpUser):
         )
 
     @task
-    def Answer(self):
+    def answer(self):
         headers = {"Authorization": f"{self.token}"}
         data = {
             "text_input": self.context_,
