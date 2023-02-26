@@ -11,7 +11,6 @@ resource "aws_ecs_service" "nlp_service_be" {
   load_balancer {
     target_group_arn = aws_lb_target_group.nlp_lb_tg_be.id
     container_name   = aws_ecs_task_definition.nlp_td_be.family
-    container_port   = 8000
   }
 
   network_configuration {
@@ -49,11 +48,6 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
         { name = "RDS_USERNAME", value = var.RDS_USERNAME },
         { name = "RDS_PASSWORD", value = var.RDS_PASSWORD },
         { name = "RDS_ENDPOINT", value = var.RDS_ENDPOINT },
-      ]
-      command = [
-        "sh",
-        "-c",
-        "uvicorn main:app --host=0.0.0.0 --reload & locust -f test/load_tests/answer.py --host=http://localhost:8000"
       ]
     }
   ])
