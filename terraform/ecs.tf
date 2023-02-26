@@ -11,7 +11,7 @@ resource "aws_ecs_service" "nlp_service_be" {
   load_balancer {
     target_group_arn = aws_lb_target_group.nlp_lb_tg_be.id
     container_name   = aws_ecs_task_definition.nlp_td_be.family
-    container_port   = 80
+    container_port   = 8000
   }
 
   network_configuration {
@@ -31,8 +31,8 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
       essential    = true
       portMappings = [
         {
-          containerPort = 80
-          hostPort      = 80
+          containerPort = 8000
+          hostPort      = 8000
         }
       ]
       logConfiguration = {
