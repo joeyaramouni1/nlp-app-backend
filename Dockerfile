@@ -12,7 +12,7 @@ RUN poetry install
 
 COPY . . 
 
-EXPOSE 80
+EXPOSE 8000
 
 RUN apt-get clean
 RUN rm -rf /var/lib/apt/lists/*
