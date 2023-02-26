@@ -28,3 +28,7 @@ be:
 
 test.be:	
 	docker-compose up --build  backend-tests
+
+load-test.be:	
+	docker-compose up --build  backend-load-tests
+	

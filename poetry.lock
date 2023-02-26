@@ -332,6 +332,17 @@ dnspython = ">=1.15.0"
 idna = ">=2.0.0"
 
 [[package]]
+name = "faker"
+version = "17.3.0"
+description = "Faker is a Python package that generates fake data for you."
+category = "dev"
+optional = false
+python-versions = ">=3.7"
+
+[package.dependencies]
+python-dateutil = ">=2.4"
+
+[[package]]
 name = "fastapi"
 version = "0.89.1"
 description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
@@ -2262,7 +2273,7 @@ testing = ["coverage (>=5.0.3)", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "1.1"
 python-versions = ">=3.9.4,<3.11"
-content-hash = "8c51647fa1d65a690e3589d731a5aac976d561a8a28ef736c40ceaa860f2300c"
+content-hash = "a5d85c47d01defc47e783047dedd6f3b5269c70ccee81166d361d6688a54deeb"
 
 [metadata.files]
 absl-py = []
@@ -2354,6 +2365,7 @@ debugpy = []
 dill = []
 dnspython = []
 email-validator = []
+faker = []
 fastapi = []
 fastprogress = []
 ffmpeg-python = []
