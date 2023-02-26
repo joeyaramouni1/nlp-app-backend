@@ -40,6 +40,7 @@ pytest-cov = "^2.11.1"
 requests = "^2.24.0"
 debugpy = "^1.5.1"
 flake8 = "^4.0.1"
+Faker = "^17.3.0"
 
 [tool.black]
 line-length = 120
