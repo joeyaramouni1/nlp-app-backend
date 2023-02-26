@@ -8,9 +8,11 @@ resource "aws_ecs_service" "nlp_service_be" {
   launch_type            = "FARGATE"
   desired_count                      = 1
   task_definition                    = aws_ecs_task_definition.nlp_td_be.arn
+  # health_check_grace_period_seconds = 10000
   load_balancer {
     target_group_arn = aws_lb_target_group.nlp_lb_tg_be.id
     container_name   = aws_ecs_task_definition.nlp_td_be.family
+    container_port   = 8000
   }
 
   network_configuration {
@@ -25,8 +27,8 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
     {
       name         = "app-nlp-be"
       image        = aws_ecr_repository.nlp_repo_be.repository_url
-      cpu          = 1024
-      memory       = 8192
+      cpu          = 2048
+      memory       = 16384
       essential    = true
       portMappings = [
         {
@@ -57,8 +59,8 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
     size_in_gib = 30
   }
 
-  cpu                = "1024"
-  memory             = "8192"
+  cpu                = "2048"
+  memory             = "16384"
   network_mode       = "awsvpc"
   task_role_arn      = "arn:aws:iam::473233792149:role/ecsTaskExecutionRole"
   execution_role_arn = "arn:aws:iam::473233792149:role/ecsTaskExecutionRole"
