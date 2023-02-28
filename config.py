@@ -6,15 +6,15 @@ class Config:
         # env
         self.ENVIRONMENT: str = os.getenv("APP_ENV", "localhost")
         # jwt
-        self.JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY")
-        self.JWT_ALGORITHM = os.environ.get("JWT_ALGORITHM")
+        self.JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "secret")
+        self.JWT_ALGORITHM = os.environ.get("JWT_ALGORITHM", "HS256")
         self.JWT_ACCESS_TOKEN_EXPIRE_MINUTES = 240
         # logger
         self.LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
         # rds
-        self.RDS_USERNAME = os.environ["RDS_USERNAME"]
-        self.RDS_PASSWORD = os.environ["RDS_PASSWORD"]
-        self.RDS_ENDPOINT = os.environ["RDS_ENDPOINT"]
+        self.RDS_USERNAME = os.environ.get("RDS_USERNAME")
+        self.RDS_PASSWORD = os.environ.get("RDS_PASSWORD")
+        self.RDS_ENDPOINT = os.environ.get("RDS_ENDPOINT")
         self.RDS_PORT = 3306
         self.RDS_DB_NAME = "auth"
         self.RDS_DATABASE_URL = (
