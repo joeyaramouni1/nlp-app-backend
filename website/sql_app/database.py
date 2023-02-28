@@ -1,5 +1,4 @@
 import logging
-import os
 
 import pymysql
 from sqlalchemy import create_engine

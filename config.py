@@ -22,6 +22,13 @@ class Config:
         )
         # sqlite
         self.SQLITE_DATABSE_URL = "sqlite:///./sql_app.db"
+        # video to text
+        self.ALLOWED_EXTENSION = "mp4"
+        self.CONVERTED_EXTENSION = "mp4"
+        self.FILE_DIRECTOR = "website/audio_file"
+        self.CONVERTED_FILE_PATH = f"{self.FILE_DIRECTOR}/audio.{self.CONVERTED_EXTENSION}"
+        # qa
+        self.INDEXDIR_ROOT = "indexdir"
 
 
 config = Config()
