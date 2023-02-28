@@ -1,0 +1,38 @@
+import os
+
+
+class Config:
+    def __init__(self) -> None:
+        # env
+        self.ENVIRONMENT: str = os.getenv("APP_ENV", "localhost")
+        # jwt
+        self.JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "secret")
+        self.JWT_ALGORITHM = os.environ.get("JWT_ALGORITHM", "HS256")
+        self.JWT_ACCESS_TOKEN_EXPIRE_MINUTES = 240
+        # logger
+        self.LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
+        # rds
+        self.RDS_USERNAME = os.environ.get("RDS_USERNAME")
+        self.RDS_PASSWORD = os.environ.get("RDS_PASSWORD")
+        self.RDS_ENDPOINT = os.environ.get("RDS_ENDPOINT")
+        self.RDS_PORT = os.environ.get("RDS_PORT")
+        self.RDS_DB_NAME = os.environ.get("RDS_DB_NAME")
+        self.RDS_DATABASE_URL = (
+            f"mysql://{self.RDS_USERNAME}:{self.RDS_PASSWORD}@{self.RDS_ENDPOINT}:{self.RDS_PORT}/{self.RDS_DB_NAME}"
+        )
+        # sqlite
+        self.SQLITE_DATABSE_URL = "sqlite:///./sql_app.db"
+        # summarization
+        self.SUMMARY_MIN_LENGTH = 15
+        # qa
+        self.QA_INDEXDIR_ROOT = "indexdir"
+        self.LENGTH_CONTEXT_THRESHOLD = int(1e6)
+        self.LENGTH_QUESTION_THRESHOLD = int(1e3)
+        # video to text
+        self.VIDEO_ALLOWED_EXTENSION = "mp4"
+        self.VIDEO_CONVERTED_EXTENSION = "mp4"
+        self.VIDEO_FILE_DIRECTOR = "website/audio_file"
+        self.VIDEO_CONVERTED_FILE_PATH = f"{self.VIDEO_FILE_DIRECTOR}/audio.{self.VIDEO_CONVERTED_EXTENSION}"
+
+
+config = Config()

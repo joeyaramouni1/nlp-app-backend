@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from locust import HttpUser, SequentialTaskSet, between, task
 
-from website.routers.auth import create_access_token
+from website.routers.auth import encode_token
 
 ACCESS_TOKEN_EXPIRE_MINUTES = 100_000
 
@@ -34,7 +34,7 @@ class ItemUser(HttpUser):
         self.token = self.generate_token()
 
     def generate_token(self):
-        return create_access_token(
+        return encode_token(
             data={"sub": 1},
             expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
         )

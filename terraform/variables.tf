@@ -7,11 +7,12 @@ variable "AWS_SECRET_KEY" {
   type = string
 }
 
-# rds
-variable "USE_RDS" {
+# env
+variable "APP_ENV" {
   type = string
 }
 
+# rds
 variable "RDS_USERNAME" {
   type = string
 }
@@ -23,3 +24,21 @@ variable "RDS_PASSWORD" {
 variable "RDS_ENDPOINT" {
   type = string
 }
+
+variable "RDS_PORT" {
+  type = string
+}
+
+variable "RDS_DB_NAME" {
+  type = string
+}
+
+# jwt
+variable "JWT_SECRET_KEY" {
+  type = string
+}
+
+variable "JWT_ALGORITHM" {
+  type = string
+}
+

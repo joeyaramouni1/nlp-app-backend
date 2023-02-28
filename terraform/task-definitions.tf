@@ -22,10 +22,14 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
         }
       }
       environment = [
-        { name = "USE_RDS", value = var.USE_RDS },
+        { name = "APP_ENV", value = var.APP_ENV },
         { name = "RDS_USERNAME", value = var.RDS_USERNAME },
         { name = "RDS_PASSWORD", value = var.RDS_PASSWORD },
         { name = "RDS_ENDPOINT", value = var.RDS_ENDPOINT },
+        { name = "RDS_PORT", value = var.RDS_PORT },
+        { name = "RDS_DB_NAME", value = var.RDS_DB_NAME },
+        { name = "JWT_SECRET_KEY", value = var.JWT_SECRET_KEY },
+        { name = "JWT_ALGORITHM", value = var.JWT_ALGORITHM },
       ]
     }
   ])

@@ -1,4 +1,4 @@
-SOURCE_OBJECTS= website main.py test
+SOURCE_OBJECTS= website main.py test config.py
 
 format.black:
 	poetry run black ${SOURCE_OBJECTS}

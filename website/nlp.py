@@ -10,17 +10,8 @@ from ktrain.text import SimpleQA
 from pydub import AudioSegment
 from summarizer import TransformerSummarizer
 
-from website.request import MIN_LENGTH, AnswerRequest, SummarizeRequest
-
-# video to text conversion
-CHUNK_LENGTH_MS = 50_000
-SILENT_LENGTH_MS = 10
-ALLOWED_EXTENSION = "mp4"
-CONVERTED_EXTENSION = "mp4"
-FILE_DIRECTOR = "website/audio_file"
-CONVERTED_FILE_PATH = f"{FILE_DIRECTOR}/audio.{CONVERTED_EXTENSION}"
-INDEXDIR_ROOT = "indexdir"
-
+from config import config
+from website.request import AnswerRequest, SummarizeRequest
 
 # Create a global dictionary to store SimpleQA instances
 simple_qa_cache = {}
@@ -28,12 +19,12 @@ simple_qa_cache = {}
 
 def summarization(summarize_request: SummarizeRequest) -> str:
     gpt2_model = TransformerSummarizer(transformer_type="GPT2", transformer_model_key="gpt2-medium")
-    return "".join(gpt2_model(summarize_request.input, min_length=MIN_LENGTH))
+    return "".join(gpt2_model(summarize_request.input, min_length=config.SUMMARY_MIN_LENGTH))
 
 
 def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
     # TODO Clear the simple_qa_cache and indexdir daily
-    root_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), INDEXDIR_ROOT)
+    root_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), config.QA_INDEXDIR_ROOT)
     if not os.path.exists(root_dir):
         os.makedirs(root_dir)
     context_hash = hashlib.sha1(answer_request.text_input.encode()).hexdigest()[:8]
@@ -91,7 +82,7 @@ def allowed_file(filename: str) -> bool:
     :return: True if the file is of a valid format, False otherwise.
     """
     match = re.search(r"\.([a-zA-Z0-9]+)$", filename)
-    if match and match.group(1).lower() == ALLOWED_EXTENSION:
+    if match and match.group(1).lower() == config.VIDEO_ALLOWED_EXTENSION:
         return True
     return False
 
@@ -104,13 +95,13 @@ def video_to_text_whisper(file) -> str:
     """
     # if not allowed_file(file.filename):
     #     raise HTTPException(status_code=400, detail="Invalid file type")
-    if not os.path.exists(FILE_DIRECTOR):
-        os.mkdir(FILE_DIRECTOR)
+    if not os.path.exists(config.VIDEO_FILE_DIRECTOR):
+        os.mkdir(config.VIDEO_FILE_DIRECTOR)
     # convert from mp4 --> wav
-    audio = AudioSegment.from_file(file.file, format=ALLOWED_EXTENSION)
-    audio.export(CONVERTED_FILE_PATH, format=CONVERTED_EXTENSION)
+    audio = AudioSegment.from_file(file.file, format=config.VIDEO_ALLOWED_EXTENSION)
+    audio.export(config.VIDEO_CONVERTED_FILE_PATH, format=config.VIDEO_CONVERTED_EXTENSION)
     model = whisper.load_model("base")
-    result = model.transcribe(CONVERTED_FILE_PATH, fp16=False)
+    result = model.transcribe(config.VIDEO_CONVERTED_FILE_PATH, fp16=False)
     # Delete the temporary wav file
-    os.remove(CONVERTED_FILE_PATH)
+    os.remove(config.VIDEO_CONVERTED_FILE_PATH)
     return result["text"]

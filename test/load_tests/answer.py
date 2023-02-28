@@ -4,7 +4,7 @@ from faker import Faker
 from locust import between, task
 from locust.contrib.fasthttp import FastHttpUser
 
-from website.routers.auth import create_access_token
+from website.routers.auth import encode_token
 
 fake = Faker()
 
@@ -21,7 +21,7 @@ class AnswerUser(FastHttpUser):
         self.context_ = fake.text(max_nb_chars=CONTEXT_MAX_LENGTH)
 
     def generate_token(self):
-        return create_access_token(
+        return encode_token(
             data={"sub": 1},
             expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
         )
