@@ -7,17 +7,12 @@ from fastapi import APIRouter, Depends, HTTPException
 from passlib.hash import pbkdf2_sha256
 from sqlalchemy.orm import Session
 
+from config import config
 from website.utils.db_helper import get_db
 
 from ..sql_app import crud, schemas
 
 logger = logging.getLogger(__name__)
-
-# TODO store in env variable
-SECRET_KEY = "secretkey"
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 100_000
-
 
 router = APIRouter()
 
@@ -29,7 +24,7 @@ def create_access_token(data: dict, expires_delta: Union[timedelta, None] = None
     else:
         expire = datetime.utcnow() + timedelta(minutes=15)
     to_encode.update({"exp": expire})
-    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    encoded_jwt = jwt.encode(to_encode, config.JWT_SECRET_KEY, algorithm=config.JWT_ALGORITHM)
     return encoded_jwt
 
 
@@ -42,7 +37,7 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     # Create a JWT token
     token = create_access_token(
         data={"sub": db_user.id},
-        expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
+        expires_delta=timedelta(minutes=config.JWT_ACCESS_TOKEN_EXPIRE_MINUTES),
     )
     logger.info(f"Created token for user {db_user.email}")
     return {"token": token}
@@ -58,7 +53,7 @@ def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
     # Create a JWT token
     token = create_access_token(
         data={"sub": db_user.id},
-        expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
+        expires_delta=timedelta(minutes=config.JWT_ACCESS_TOKEN_EXPIRE_MINUTES),
     )
     logger.info(f"Created token for user {db_user.email}")
     return {"token": token}

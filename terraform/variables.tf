@@ -23,3 +23,13 @@ variable "RDS_PASSWORD" {
 variable "RDS_ENDPOINT" {
   type = string
 }
+
+# jwt
+variable "JWT_SECRET_KEY" {
+  type = string
+}
+
+variable "JWT_ALGORITHM" {
+  type = string
+}
+
