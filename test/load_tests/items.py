@@ -8,22 +8,21 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 100_000
 
 
 class ItemTaskSet(SequentialTaskSet):
-
-    # @task
-    # def create_item_for_user(self):
-    #     headers = {"Authorization": f"{self.parent.token}"}
-    #     data = {"title": "New Item", "description": "This is a new item"}
-    #     self.client.post(f"/users/{self.parent.get_user_id()}/items/", headers=headers, json=data)
+    @task
+    def create_item_for_user(self):
+        headers = {"Authorization": f"{self.parent.token}"}
+        data = {"title": "New Item", "description": "This is a new item"}
+        self.client.post(f"/users/{self.parent.get_user_id()}/items/", headers=headers, json=data)
 
     # @task
     # def extract_items_title_for_user(self):
     #     headers = {"Authorization": f"{self.parent.token}"}
     #     self.client.get(f"/users/{self.parent.get_user_id()}/items/", headers=headers)
 
-    @task
-    def extract_item_description_for_user(self):
-        headers = {"Authorization": f"{self.parent.token}"}
-        self.client.get(f"/users/{self.parent.get_user_id()}/items/{self.parent.get_item_id()}", headers=headers)
+    # @task
+    # def extract_item_description_for_user(self):
+    #     headers = {"Authorization": f"{self.parent.token}"}
+    #     self.client.get(f"/users/{self.parent.get_user_id()}/items/{self.parent.get_item_id()}", headers=headers)
 
 
 class ItemUser(HttpUser):

@@ -1,50 +1,68 @@
 from passlib.hash import pbkdf2_sha256
-from sqlalchemy.orm import Session
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from . import models, schemas
 
 
-def get_user(db: Session, user_id: int):
-    return db.query(models.User).filter(models.User.id == user_id).first()
+async def get_user(db: AsyncSession, user_id: int):
+    stmt = select(models.User).where(models.User.id == user_id)
+    result = await db.execute(stmt)
+    user = result.scalars().first()
+    return user
 
 
-def get_user_by_email(db: Session, email: str):
-    return db.query(models.User).filter(models.User.email == email).first()
+async def get_user_by_email(db: AsyncSession, email: str):
+    stmt = select(models.User).where(models.User.email == email)
+    result = await db.execute(stmt)
+    user = result.scalars().first()
+    return user
 
 
-def get_users(db: Session, skip: int = 0, limit: int = 100):
-    return db.query(models.User).offset(skip).limit(limit).all()
+async def get_users(db: AsyncSession, skip: int = 0, limit: int = 100):
+    stmt = select(models.User).offset(skip).limit(limit)
+    result = await db.execute(stmt)
+    users = result.scalars().all()
+    return users
 
 
-def create_user(db: Session, user: schemas.UserCreate):
+async def create_user(db: AsyncSession, user: schemas.UserCreate):
     hashed_password = pbkdf2_sha256.hash(user.password)
     db_user = models.User(email=user.email, hashed_password=hashed_password)
     db.add(db_user)
-    db.commit()
-    db.refresh(db_user)
+    await db.commit()
+    await db.refresh(db_user)
     return db_user
 
 
-def get_items(db: Session, skip: int = 0, limit: int = 100):
-    return db.query(models.Item).offset(skip).limit(limit).all()
+async def get_items(db: AsyncSession, skip: int = 0, limit: int = 100):
+    stmt = select(models.Item).offset(skip).limit(limit)
+    result = await db.execute(stmt)
+    items = result.scalars().all()
+    return items
 
 
-def get_user_item(db: Session, user_id: int, item_id: int):
-    return db.query(models.Item).filter(models.Item.id == item_id, models.Item.owner_id == user_id).first()
+async def get_user_item(db: AsyncSession, user_id: int, item_id: int):
+    stmt = select(models.Item).where(models.Item.id == item_id, models.Item.owner_id == user_id)
+    result = await db.execute(stmt)
+    item = result.scalars().first()
+    return item
 
 
-def create_user_item(db: Session, item: schemas.ItemCreate, user_id: int):
+async def create_user_item(db: AsyncSession, item: schemas.ItemCreate, user_id: int):
     db_item = models.Item(**item.dict(), owner_id=user_id)
     db.add(db_item)
-    db.commit()
-    db.refresh(db_item)
+    await db.commit()
+    await db.refresh(db_item)
     return db_item
 
 
-def remove_user_item(db: Session, item_id: int, user_id: int):
-    db_item = db.query(models.Item).filter(models.Item.id == item_id, models.Item.owner_id == user_id).first()
+async def remove_user_item(db: AsyncSession, item_id: int, user_id: int):
+    stmt = select(models.Item).where(models.Item.id == item_id, models.Item.owner_id == user_id)
+    result = await db.execute(stmt)
+    db_item = result.scalars().first()
     if db_item:
         db.delete(db_item)
-        db.commit()
+        await db.commit()
         return {"message": "Item deleted successfully"}
     return {"error": "Item not found"}

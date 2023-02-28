@@ -2,7 +2,7 @@ import logging
 import os
 
 import pymysql
-from sqlalchemy import create_engine
+from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
@@ -20,15 +20,16 @@ if os.environ.get("USE_RDS"):
     RDS_ENDPOINT = os.environ.get("RDS_ENDPOINT")
     RDS_PORT = 3306
     RDS_DB_NAME = "auth"
-    SQLALCHEMY_DATABASE_URL = f"mysql://{RDS_USERNAME}:{RDS_PASSWORD}@{RDS_ENDPOINT}:{RDS_PORT}/{RDS_DB_NAME}"
-    engine = create_engine(SQLALCHEMY_DATABASE_URL, pool_size=5, max_overflow=0)
+    SQLALCHEMY_DATABASE_URL = f"mysql+pymysql://{RDS_USERNAME}:{RDS_PASSWORD}@{RDS_ENDPOINT}:{RDS_PORT}/{RDS_DB_NAME}"
+    async_engine = create_async_engine(SQLALCHEMY_DATABASE_URL, pool_size=5, max_overflow=0)
     logger.info("Connected to RDS database")
 else:
-    SQLALCHEMY_DATABASE_URL = "sqlite:///./sql_app.db"
-    engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})  # only for SQLite
+    SQLALCHEMY_DATABASE_URL = "sqlite+aiosqlite:///./sql_app.db"
+    async_engine = create_async_engine(SQLALCHEMY_DATABASE_URL, echo=True)  # only for SQLite
     logger.info("Connected to SQLite database")
 
 
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+async_session = sessionmaker(async_engine, class_=AsyncSession, expire_on_commit=False, autocommit=False)
+
 
 Base = declarative_base()

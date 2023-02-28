@@ -1,10 +1,9 @@
-from ..sql_app.database import SessionLocal
+from ..sql_app.database import async_session
 
 
-# Dependency
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+async def get_async_session():
+    async with async_session() as session:
+        try:
+            yield session
+        finally:
+            await session.close()

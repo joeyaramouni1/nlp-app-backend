@@ -6,6 +6,7 @@
 .env.production.local
 
 # dependencies
+async
 gpu
 env
 /.pnp
