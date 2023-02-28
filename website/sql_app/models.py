@@ -1,7 +1,7 @@
 from sqlalchemy import TEXT, Boolean, Column, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
 
-from .database import Base
+from .database import Base, engine
 
 
 class User(Base):
@@ -30,3 +30,6 @@ class Item(Base):
 
     def get_description(self):
         return {"id": self.id, "title": self.title, "description": self.description, "owner_id": self.owner_id}
+
+
+Base.metadata.create_all(bind=engine)

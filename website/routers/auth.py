@@ -9,8 +9,7 @@ from sqlalchemy.orm import Session
 
 from website.utils.db_helper import get_db
 
-from ..sql_app import crud, models, schemas
-from ..sql_app.database import engine
+from ..sql_app import crud, schemas
 
 logger = logging.getLogger(__name__)
 
@@ -19,7 +18,6 @@ SECRET_KEY = "secretkey"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 100_000
 
-models.Base.metadata.create_all(bind=engine)
 
 router = APIRouter()
 
