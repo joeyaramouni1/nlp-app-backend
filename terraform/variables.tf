@@ -7,11 +7,12 @@ variable "AWS_SECRET_KEY" {
   type = string
 }
 
-# rds
-variable "USE_RDS" {
+# env
+variable "APP_ENV" {
   type = string
 }
 
+# rds
 variable "RDS_USERNAME" {
   type = string
 }

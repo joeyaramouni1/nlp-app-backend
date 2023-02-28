@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 pymysql.install_as_MySQLdb()
 
 
-if config.USE_RDS:
+if config.ENVIRONMENT == "production":
     engine = create_engine(config.RDS_DATABASE_URL, pool_size=5, max_overflow=0)
     logger.info("Connected to RDS database")
 else:

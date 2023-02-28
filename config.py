@@ -12,7 +12,6 @@ class Config:
         # logger
         self.LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
         # rds
-        self.USE_RDS = os.environ.get("USE_RDS")
         self.RDS_USERNAME = os.environ["RDS_USERNAME"]
         self.RDS_PASSWORD = os.environ["RDS_PASSWORD"]
         self.RDS_ENDPOINT = os.environ["RDS_ENDPOINT"]
