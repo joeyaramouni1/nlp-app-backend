@@ -11,7 +11,7 @@ from pydub import AudioSegment
 from summarizer import TransformerSummarizer
 
 from config import config
-from website.request import MIN_LENGTH, AnswerRequest, SummarizeRequest
+from website.request import AnswerRequest, SummarizeRequest
 
 # Create a global dictionary to store SimpleQA instances
 simple_qa_cache = {}
@@ -19,7 +19,7 @@ simple_qa_cache = {}
 
 def summarization(summarize_request: SummarizeRequest) -> str:
     gpt2_model = TransformerSummarizer(transformer_type="GPT2", transformer_model_key="gpt2-medium")
-    return "".join(gpt2_model(summarize_request.input, min_length=MIN_LENGTH))
+    return "".join(gpt2_model(summarize_request.input, min_length=config.MIN_LENGTH))
 
 
 def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
