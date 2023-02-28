@@ -15,8 +15,8 @@ class Config:
         self.RDS_USERNAME = os.environ.get("RDS_USERNAME")
         self.RDS_PASSWORD = os.environ.get("RDS_PASSWORD")
         self.RDS_ENDPOINT = os.environ.get("RDS_ENDPOINT")
-        self.RDS_PORT = 3306
-        self.RDS_DB_NAME = "auth"
+        self.RDS_PORT = os.environ.get("RDS_PORT")
+        self.RDS_DB_NAME = os.environ.get("RDS_DB_NAME")
         self.RDS_DATABASE_URL = (
             f"mysql://{self.RDS_USERNAME}:{self.RDS_PASSWORD}@{self.RDS_ENDPOINT}:{self.RDS_PORT}/{self.RDS_DB_NAME}"
         )

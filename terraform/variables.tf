@@ -25,6 +25,14 @@ variable "RDS_ENDPOINT" {
   type = string
 }
 
+variable "RDS_PORT" {
+  type = string
+}
+
+variable "RDS_DB_NAME" {
+  type = string
+}
+
 # jwt
 variable "JWT_SECRET_KEY" {
   type = string
