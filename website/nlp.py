@@ -19,12 +19,12 @@ simple_qa_cache = {}
 
 def summarization(summarize_request: SummarizeRequest) -> str:
     gpt2_model = TransformerSummarizer(transformer_type="GPT2", transformer_model_key="gpt2-medium")
-    return "".join(gpt2_model(summarize_request.input, min_length=config.MIN_LENGTH))
+    return "".join(gpt2_model(summarize_request.input, SUMMARY_MIN_LENGTH=config.SUMMARY_MIN_LENGTH))
 
 
 def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
     # TODO Clear the simple_qa_cache and indexdir daily
-    root_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), config.INDEXDIR_ROOT)
+    root_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), config.QA_INDEXDIR_ROOT)
     if not os.path.exists(root_dir):
         os.makedirs(root_dir)
     context_hash = hashlib.sha1(answer_request.text_input.encode()).hexdigest()[:8]
@@ -82,7 +82,7 @@ def allowed_file(filename: str) -> bool:
     :return: True if the file is of a valid format, False otherwise.
     """
     match = re.search(r"\.([a-zA-Z0-9]+)$", filename)
-    if match and match.group(1).lower() == config.ALLOWED_EXTENSION:
+    if match and match.group(1).lower() == config.VIDEO_ALLOWED_EXTENSION:
         return True
     return False
 
@@ -95,13 +95,13 @@ def video_to_text_whisper(file) -> str:
     """
     # if not allowed_file(file.filename):
     #     raise HTTPException(status_code=400, detail="Invalid file type")
-    if not os.path.exists(config.FILE_DIRECTOR):
-        os.mkdir(config.FILE_DIRECTOR)
+    if not os.path.exists(config.VIDEO_FILE_DIRECTOR):
+        os.mkdir(config.VIDEO_FILE_DIRECTOR)
     # convert from mp4 --> wav
-    audio = AudioSegment.from_file(file.file, format=config.ALLOWED_EXTENSION)
-    audio.export(config.CONVERTED_FILE_PATH, format=config.CONVERTED_EXTENSION)
+    audio = AudioSegment.from_file(file.file, format=config.VIDEO_ALLOWED_EXTENSION)
+    audio.export(config.VIDEO_CONVERTED_FILE_PATH, format=config.VIDEO_CONVERTED_EXTENSION)
     model = whisper.load_model("base")
-    result = model.transcribe(config.CONVERTED_FILE_PATH, fp16=False)
+    result = model.transcribe(config.VIDEO_CONVERTED_FILE_PATH, fp16=False)
     # Delete the temporary wav file
-    os.remove(config.CONVERTED_FILE_PATH)
+    os.remove(config.VIDEO_CONVERTED_FILE_PATH)
     return result["text"]

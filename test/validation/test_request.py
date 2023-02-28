@@ -6,15 +6,15 @@ from website.request import AnswerRequest, SummarizeRequest
 
 
 def test_summarize_valid_input():
-    request = SummarizeRequest(input="a" * config.MIN_LENGTH)
-    assert request.input == "a" * config.MIN_LENGTH
+    request = SummarizeRequest(input="a" * config.SUMMARY_MIN_LENGTH)
+    assert request.input == "a" * config.SUMMARY_MIN_LENGTH
 
 
 def test_summarize_invalid_input():
     with pytest.raises(HTTPException) as excinfo:
-        SummarizeRequest(input="a" * (config.MIN_LENGTH - 1))
+        SummarizeRequest(input="a" * (config.SUMMARY_MIN_LENGTH - 1))
 
-    assert str(excinfo.value.detail) == f"Input must have at least {config.MIN_LENGTH} characters"
+    assert str(excinfo.value.detail) == f"Input must have at least {config.SUMMARY_MIN_LENGTH} characters"
 
 
 def test_answer_text_input_validator_valid():
@@ -28,7 +28,7 @@ def test_answer_text_input_validator_invalid():
     with pytest.raises(HTTPException) as exception:
         AnswerRequest(text_input=text_input, question_input="This is a test question input")
     assert str(exception.value.detail) == (
-        f"Text input must be between {config.MIN_LENGTH} and {config.LENGTH_CONTEXT_THRESHOLD} characters"
+        f"Text input must be between {config.SUMMARY_MIN_LENGTH} and {config.LENGTH_CONTEXT_THRESHOLD} characters"
     )
 
 
@@ -43,5 +43,5 @@ def test_question_input_validator_invalid():
     with pytest.raises(HTTPException) as exception:
         AnswerRequest(text_input="This is a test text input", question_input=question_input)
     assert str(exception.value.detail) == (
-        f"Question input must be between {config.MIN_LENGTH} and {config.LENGTH_QUESTION_THRESHOLD} characters"
+        f"Question input must be between {config.SUMMARY_MIN_LENGTH} and {config.LENGTH_QUESTION_THRESHOLD} characters"
     )

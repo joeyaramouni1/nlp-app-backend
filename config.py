@@ -23,16 +23,16 @@ class Config:
         # sqlite
         self.SQLITE_DATABSE_URL = "sqlite:///./sql_app.db"
         # summarization
-        self.MIN_LENGTH = 15
+        self.SUMMARY_MIN_LENGTH = 15
         # qa
-        self.INDEXDIR_ROOT = "indexdir"
+        self.QA_INDEXDIR_ROOT = "indexdir"
         self.LENGTH_CONTEXT_THRESHOLD = int(1e6)
         self.LENGTH_QUESTION_THRESHOLD = int(1e3)
         # video to text
-        self.ALLOWED_EXTENSION = "mp4"
-        self.CONVERTED_EXTENSION = "mp4"
-        self.FILE_DIRECTOR = "website/audio_file"
-        self.CONVERTED_FILE_PATH = f"{self.FILE_DIRECTOR}/audio.{self.CONVERTED_EXTENSION}"
+        self.VIDEO_ALLOWED_EXTENSION = "mp4"
+        self.VIDEO_CONVERTED_EXTENSION = "mp4"
+        self.VIDEO_FILE_DIRECTOR = "website/audio_file"
+        self.VIDEO_CONVERTED_FILE_PATH = f"{self.VIDEO_FILE_DIRECTOR}/audio.{self.VIDEO_CONVERTED_EXTENSION}"
 
 
 config = Config()
