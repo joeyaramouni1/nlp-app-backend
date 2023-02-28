@@ -19,7 +19,7 @@ simple_qa_cache = {}
 
 def summarization(summarize_request: SummarizeRequest) -> str:
     gpt2_model = TransformerSummarizer(transformer_type="GPT2", transformer_model_key="gpt2-medium")
-    return "".join(gpt2_model(summarize_request.input, SUMMARY_MIN_LENGTH=config.SUMMARY_MIN_LENGTH))
+    return "".join(gpt2_model(summarize_request.input, min_length=config.SUMMARY_MIN_LENGTH))
 
 
 def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
