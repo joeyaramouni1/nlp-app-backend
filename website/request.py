@@ -10,7 +10,9 @@ class SummarizeRequest(BaseModel):
     @validator("input")
     def validate_input(cls, v):  # noqa
         if len(v) < config.SUMMARY_MIN_LENGTH:
-            raise HTTPException(status_code=400, detail=(f"Input must have at least {config.SUMMARY_MIN_LENGTH} characters"))
+            raise HTTPException(
+                status_code=400, detail=(f"Input must have at least {config.SUMMARY_MIN_LENGTH} characters")
+            )
         return v
 
 
@@ -24,8 +26,8 @@ class AnswerRequest(BaseModel):
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    f"Text input must be between {config.SUMMARY_MIN_LENGTH} and {config.LENGTH_CONTEXT_THRESHOLD} characters"
-                ),  # noqa
+                    f"Text input must be between {config.SUMMARY_MIN_LENGTH} and {config.LENGTH_CONTEXT_THRESHOLD} characters"  # noqa
+                ),
             )
         return v
 
@@ -36,6 +38,6 @@ class AnswerRequest(BaseModel):
                 status_code=400,
                 detail=(
                     f"Question input must be between {config.SUMMARY_MIN_LENGTH} and {config.LENGTH_QUESTION_THRESHOLD} characters"  # noqa
-                ),  # noqa
+                ),
             )
         return v

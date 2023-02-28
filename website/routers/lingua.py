@@ -5,7 +5,7 @@ from fastapi import APIRouter, Header, UploadFile
 from website import response
 from website.nlp import q_and_a_ktrain, summarization, video_to_text_whisper
 from website.request import AnswerRequest, SummarizeRequest
-from website.utils.security import check_token_validity
+from website.utils.security import auth_handler
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -13,7 +13,7 @@ router = APIRouter()
 
 @router.post("/summarize", status_code=200, response_model=response.SummarizeResponse)
 def summarize(request: SummarizeRequest, authorization: str = Header(None)):
-    check_token_validity(authorization)
+    auth_handler.decode_token(authorization)
     words = request.input.split()
     short_text = " ".join(words[:7]) if len(words) > 1 else " ".join(words)
     try:
@@ -27,7 +27,7 @@ def summarize(request: SummarizeRequest, authorization: str = Header(None)):
 
 @router.post("/answer", status_code=200)
 def answer(request: AnswerRequest, authorization: str = Header(None)):
-    check_token_validity(authorization)
+    auth_handler.decode_token(authorization)
     try:
         answer = q_and_a_ktrain(request)
         logger.info(f"Successfully answered question: {request.question_input}")
@@ -39,7 +39,7 @@ def answer(request: AnswerRequest, authorization: str = Header(None)):
 
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
 def convert(file: UploadFile, authorization: str = Header(None)):
-    check_token_validity(authorization)
+    auth_handler.decode_token(authorization)
     try:
         convert = video_to_text_whisper(file)
         logger.info(f"Successfully converted video: {file.filename}")
