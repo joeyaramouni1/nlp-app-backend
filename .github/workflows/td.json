@@ -4,8 +4,8 @@
     {
       "name": "app-nlp-be",
       "image": "473233792149.dkr.ecr.us-east-1.amazonaws.com/app-nlp-repo-be",
-      "cpu": 1024,
-      "memory": 8192,
+      "cpu": 2048,
+      "memory": 16384,
       "portMappings": [
         {
           "containerPort": 8000,
@@ -16,20 +16,56 @@
       "essential": true,
       "environment": [
         {
+          "name": "APP_ENV",
+          "value": "production"
+        },
+        {
           "name": "RDS_PASSWORD",
           "value": "Arianous1"
+        },
+        {
+          "name": "JWT_ALGORITHM",
+          "value": "HS256"
+        },
+        {
+          "name": "RDS_PORT",
+          "value": "3306"
+        },
+        {
+          "name": "COOKIE_KEY",
+          "value": "access_token"
+        },
+        {
+          "name": "COOKIE_SAME_SITE",
+          "value": "none"
+        },
+        {
+          "name": "COOKIE_SECURE",
+          "value": "1"
+        },
+        {
+          "name": "RDS_DB_NAME",
+          "value": "auth"
         },
         {
           "name": "RDS_ENDPOINT",
           "value": "nlp-rds.cjqzcvb5jpjo.us-east-1.rds.amazonaws.com"
         },
         {
-          "name": "USE_RDS",
-          "value": "true"
+          "name": "COOKIE_HTTPONLY",
+          "value": "1"
+        },
+        {
+          "name": "JWT_SECRET_KEY",
+          "value": "2e5f171de40b947f76c90ddcbb8c67e7674b59a29585d0cfe26ef781b541335f"
         },
         {
           "name": "RDS_USERNAME",
           "value": "admin"
+        },
+        {
+          "name": "ALLOWED_ORIGIN",
+          "value": "https://summarq.com"
         }
       ],
       "mountPoints": [],
@@ -86,13 +122,13 @@
   "placementConstraints": [],
   "compatibilities": ["EC2", "FARGATE"],
   "requiresCompatibilities": ["FARGATE"],
-  "cpu": "1024",
-  "memory": "8192",
+  "cpu": "2048",
+  "memory": "16384",
   "ephemeralStorage": {
     "sizeInGiB": 30
   },
-  "registeredAt": "2023-02-24T02:02:59.542Z",
-  "deregisteredAt": "2023-02-24T05:19:51.493Z",
+  "registeredAt": "2023-03-03T19:16:45.221Z",
+  "deregisteredAt": "2023-03-03T19:33:05.999Z",
   "registeredBy": "arn:aws:iam::473233792149:user/Joey",
   "tags": []
 }
