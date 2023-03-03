@@ -8,7 +8,7 @@ class Config:
         # jwt
         self.JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "secret")
         self.JWT_ALGORITHM = os.environ.get("JWT_ALGORITHM", "HS256")
-        self.JWT_ACCESS_TOKEN_EXPIRE_MINUTES = 240
+        self.JWT_ACCESS_TOKEN_EXPIRE_MINUTES = 60
         # logger
         self.LOG_LEVEL = os.environ.get("LOG_LEVEL", "INFO")
         # rds
@@ -33,6 +33,11 @@ class Config:
         self.VIDEO_CONVERTED_EXTENSION = "mp4"
         self.VIDEO_FILE_DIRECTOR = "website/audio_file"
         self.VIDEO_CONVERTED_FILE_PATH = f"{self.VIDEO_FILE_DIRECTOR}/audio.{self.VIDEO_CONVERTED_EXTENSION}"
+        # cookie
+        self.COOKIE_KEY = os.getenv("COOKIE_KEY", "access_token")
+        self.COOKIE_SAME_SITE = os.getenv("COOKIE_SAME_SITE", "none")
+        self.COOKIE_HTTPONLY = bool(int(os.getenv("COOKIE_HTTPONLY", True)))
+        self.COOKIE_SECURE = bool(int(os.getenv("COOKIE_SECURE", False)))
 
 
 config = Config()

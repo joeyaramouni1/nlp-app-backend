@@ -36,7 +36,7 @@ def test_create_user_valid_input(monkeypatch, new_user, new_token):
     monkeypatch.setattr(auth_handler, "encode_token", MagicMock(return_value=new_token))
     response = client.post("/users/signup/", json=new_user.dict())
     assert response.status_code == 200
-    assert response.json() == {"token": new_token}
+    assert response.json() == {"status": "authenticated"}
 
 
 def test_create_user_invalid_input(monkeypatch, new_user, new_token):
@@ -54,7 +54,7 @@ def test_login_user_valid_input(monkeypatch, existing_user, user_db, new_token):
     monkeypatch.setattr(auth_handler, "encode_token", MagicMock(return_value=new_token))
     response = client.post("/users/login/", json=existing_user.dict())
     assert response.status_code == 200
-    assert response.json() == {"token": new_token}
+    assert response.json() == {"status": "authenticated"}
 
 
 def test_login_user_invalid_input(monkeypatch, existing_user):

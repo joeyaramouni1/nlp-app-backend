@@ -2,7 +2,7 @@ from datetime import datetime, timedelta
 from typing import Union
 
 import jwt
-from fastapi import Header, HTTPException
+from fastapi import HTTPException, Request
 from passlib.hash import pbkdf2_sha256
 
 from config import config
@@ -25,11 +25,16 @@ class AuthHandler:
         encoded_jwt = jwt.encode(to_encode, config.JWT_SECRET_KEY, algorithm=config.JWT_ALGORITHM)
         return encoded_jwt
 
-    def decode_token(self, authorization: str = Header(None)) -> None:
+    def decode_token(self, token: str) -> None:
         try:
-            jwt.decode(authorization, config.JWT_SECRET_KEY, algorithms=[config.JWT_ALGORITHM])
+            decoded = jwt.decode(token, config.JWT_SECRET_KEY, algorithms=[config.JWT_ALGORITHM])
+            return decoded["sub"]
         except (jwt.DecodeError, jwt.ExpiredSignatureError):
             raise HTTPException(status_code=401, detail="Please sign in.")
+
+    def authenticate_user(self, request: Request) -> int:
+        token = request.cookies.get("access_token")
+        return self.decode_token(token)
 
 
 auth_handler = AuthHandler()

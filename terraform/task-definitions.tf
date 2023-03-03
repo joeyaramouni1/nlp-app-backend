@@ -22,14 +22,22 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
         }
       }
       environment = [
+        # env
         { name = "APP_ENV", value = var.APP_ENV },
+        # rds
         { name = "RDS_USERNAME", value = var.RDS_USERNAME },
         { name = "RDS_PASSWORD", value = var.RDS_PASSWORD },
         { name = "RDS_ENDPOINT", value = var.RDS_ENDPOINT },
         { name = "RDS_PORT", value = var.RDS_PORT },
         { name = "RDS_DB_NAME", value = var.RDS_DB_NAME },
+        # jwt
         { name = "JWT_SECRET_KEY", value = var.JWT_SECRET_KEY },
         { name = "JWT_ALGORITHM", value = var.JWT_ALGORITHM },
+        # cookie
+        { name = "COOKIE_KEY", value = var.COOKIE_KEY },
+        { name = "COOKIE_SAME_SITE", value = var.COOKIE_SAME_SITE },
+        { name = "COOKIE_HTTPONLY", value = var.COOKIE_HTTPONLY },
+        { name = "COOKIE_SECURE", value = var.COOKIE_SECURE },
       ]
     }
   ])

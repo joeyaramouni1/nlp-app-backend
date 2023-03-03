@@ -49,7 +49,8 @@ def test_token():
 def test_decode_token_valid_token():
     # Test a valid token
     token = jwt.encode({"sub": "testuser"}, config.JWT_SECRET_KEY, algorithm=config.JWT_ALGORITHM)
-    auth_handler.decode_token(token)
+    user_id = auth_handler.decode_token(token)
+    assert user_id == "testuser"
     # Add an assertion to check that the function has been executed successfully
     assert True
 
