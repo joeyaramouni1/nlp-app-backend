@@ -1,7 +1,9 @@
 import pytest
 
+from main import app
 from website.sql_app import models, schemas
 from website.sql_app.database import SessionLocal
+from website.utils.security import auth_handler
 
 
 @pytest.fixture
@@ -29,3 +31,10 @@ def db():
         yield db
     finally:
         db.close()
+
+
+@pytest.fixture(scope="session", autouse=True)
+def setup():
+    app.dependency_overrides[auth_handler.authenticate_user] = lambda: None
+    yield
+    app.dependency_overrides = {}

@@ -41,7 +41,6 @@ def q_and_a_output():
 
 
 def test_summarize_valid_input(monkeypatch, summarization_input, summarization_output):
-    monkeypatch.setattr(auth_handler, "decode_token", MagicMock(return_value=True))
     monkeypatch.setattr(lingua, "summarization", MagicMock(return_value=summarization_output.summary))
     response = client.post(
         "/summarize",
@@ -53,14 +52,12 @@ def test_summarize_valid_input(monkeypatch, summarization_input, summarization_o
 
 
 def test_summarize_invalid_input(monkeypatch, summarization_input):
-    monkeypatch.setattr(auth_handler, "decode_token", MagicMock(return_value=True))
     monkeypatch.setattr(lingua, "summarization", MagicMock(side_effect=HTTPException(status_code=400)))
     response = client.post("/summarize", headers={"authorization": "valid_token"}, json=summarization_input.dict())
     assert response.status_code == 400
 
 
 def test_answer_valid_input(monkeypatch, q_and_a_input, q_and_a_output):
-    monkeypatch.setattr(auth_handler, "decode_token", MagicMock(return_value=True))
     monkeypatch.setattr(lingua, "q_and_a_ktrain", MagicMock(return_value=q_and_a_output.answer))
     response = client.post("/answer", headers={"authorization": "valid_token"}, json=q_and_a_input.dict())
     assert response.status_code == 200
@@ -68,7 +65,7 @@ def test_answer_valid_input(monkeypatch, q_and_a_input, q_and_a_output):
 
 
 def test_answer_invalid_input(monkeypatch, q_and_a_input):
-    monkeypatch.setattr(auth_handler, "decode_token", MagicMock(return_value=True))
+    monkeypatch.setattr(auth_handler, "authenticate_user", MagicMock(return_value=True))
     monkeypatch.setattr(lingua, "q_and_a_ktrain", MagicMock(side_effect=HTTPException(status_code=400)))
     response = client.post("/answer", headers={"authorization": "valid_token"}, json=q_and_a_input.dict())
     assert response.status_code == 400
