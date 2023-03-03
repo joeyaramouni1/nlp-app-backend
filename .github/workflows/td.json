@@ -64,8 +64,8 @@
           "value": "admin"
         },
         {
-          "name": "ALLOWED_ORIGIN",
-          "value": "https://summarq.com"
+          "name": "ALLOWED_ORIGINS",
+          "value": "https://summarq.com,https://www.summarq.com"
         }
       ],
       "mountPoints": [],

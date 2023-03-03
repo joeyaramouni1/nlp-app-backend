@@ -31,7 +31,7 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
         { name = "RDS_PORT", value = var.RDS_PORT },
         { name = "RDS_DB_NAME", value = var.RDS_DB_NAME },
         # origins
-        { name = "ALLOWED_ORIGIN", value = var.ALLOWED_ORIGIN },
+        { name = "ALLOWED_ORIGINS", value = var.ALLOWED_ORIGINS },
         # jwt
         { name = "JWT_SECRET_KEY", value = var.JWT_SECRET_KEY },
         { name = "JWT_ALGORITHM", value = var.JWT_ALGORITHM },

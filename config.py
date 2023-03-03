@@ -21,7 +21,7 @@ class Config:
             f"mysql://{self.RDS_USERNAME}:{self.RDS_PASSWORD}@{self.RDS_ENDPOINT}:{self.RDS_PORT}/{self.RDS_DB_NAME}"
         )
         # origins
-        self.ALLOWED_ORIGIN = os.getenv("ALLOWED_ORIGIN", "http://localhost:3000")
+        self.ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000")
         # sqlite
         self.SQLITE_DATABASE_URL = "sqlite:///./sql_app.db"
         # summarization
