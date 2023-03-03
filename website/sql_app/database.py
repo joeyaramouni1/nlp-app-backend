@@ -16,7 +16,7 @@ if config.ENVIRONMENT == "production":
     engine = create_engine(config.RDS_DATABASE_URL, pool_size=5, max_overflow=0)
     logger.info("Connected to RDS database")
 else:
-    engine = create_engine(config.SQLITE_DATABSE_URL, connect_args={"check_same_thread": False})  # only for SQLite
+    engine = create_engine(config.SQLITE_DATABASE_URL, connect_args={"check_same_thread": False})  # only for SQLite
     logger.info("Connected to SQLite database")
 
 
