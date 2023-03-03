@@ -12,6 +12,11 @@ variable "APP_ENV" {
   type = string
 }
 
+# origins
+variable "ALLOWED_ORIGIN" {
+  type = string
+}
+
 # rds
 variable "RDS_USERNAME" {
   type = string
