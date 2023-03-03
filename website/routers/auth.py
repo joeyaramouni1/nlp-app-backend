@@ -2,6 +2,7 @@ import logging
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from config import config
@@ -15,7 +16,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
-@router.post("/users/signup/", status_code=200, response_model=schemas.TokenData)
+@router.post("/users/signup/", status_code=200)
 def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     db_user = crud.get_user_by_email(db, email=user.email)
     if db_user:
@@ -27,10 +28,12 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
         expires_delta=timedelta(minutes=config.JWT_ACCESS_TOKEN_EXPIRE_MINUTES),
     )
     logger.info(f"Created token for user {db_user.email}")
-    return {"token": token}
+    response = JSONResponse({"status": "authenticated"})
+    response.set_cookie(key="access_token", value=token, samesite="none", httponly=True)
+    return response
 
 
-@router.post("/users/login/", status_code=200, response_model=schemas.TokenData)
+@router.post("/users/login/", status_code=200)
 def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
     db_user = crud.get_user_by_email(db, email=user_login.email)
     if db_user is None:
@@ -43,4 +46,24 @@ def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
         expires_delta=timedelta(minutes=config.JWT_ACCESS_TOKEN_EXPIRE_MINUTES),
     )
     logger.info(f"Created token for user {db_user.email}")
-    return {"token": token}
+    response = JSONResponse({"status": "authenticated"})
+    response.set_cookie(key="access_token", value=token, samesite="none", httponly=True)
+    return response
+
+
+@router.get("/is_authenticated", response_model=bool)
+def is_authenticated(_=Depends(auth_handler.authenticate_user)):
+    """
+    Checks if the user is authenticated.
+    """
+    return True
+
+
+@router.get("/users/logout")
+def logout_user(_=Depends(auth_handler.authenticate_user)):
+    """
+    Logs out the user and removes the JWT token cookie.
+    """
+    response = JSONResponse({"status": "not_authenticated"})
+    response.set_cookie(key="access_token", value="", samesite="none", httponly=True)
+    return response

@@ -1,6 +1,6 @@
 import logging
 
-from fastapi import APIRouter, Header, UploadFile
+from fastapi import APIRouter, Depends, UploadFile
 
 from website import response
 from website.nlp import q_and_a_ktrain, summarization, video_to_text_whisper
@@ -12,8 +12,7 @@ router = APIRouter()
 
 
 @router.post("/summarize", status_code=200, response_model=response.SummarizeResponse)
-def summarize(request: SummarizeRequest, authorization: str = Header(None)):
-    auth_handler.decode_token(authorization)
+def summarize(request: SummarizeRequest, _=Depends(auth_handler.authenticate_user)):
     words = request.input.split()
     short_text = " ".join(words[:7]) if len(words) > 1 else " ".join(words)
     try:
@@ -26,8 +25,7 @@ def summarize(request: SummarizeRequest, authorization: str = Header(None)):
 
 
 @router.post("/answer", status_code=200)
-def answer(request: AnswerRequest, authorization: str = Header(None)):
-    auth_handler.decode_token(authorization)
+def answer(request: AnswerRequest, _=Depends(auth_handler.authenticate_user)):
     try:
         answer = q_and_a_ktrain(request)
         logger.info(f"Successfully answered question: {request.question_input}")
@@ -38,8 +36,7 @@ def answer(request: AnswerRequest, authorization: str = Header(None)):
 
 
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
-def convert(file: UploadFile, authorization: str = Header(None)):
-    auth_handler.decode_token(authorization)
+def convert(file: UploadFile, _=Depends(auth_handler.authenticate_user)):
     try:
         convert = video_to_text_whisper(file)
         logger.info(f"Successfully converted video: {file.filename}")
