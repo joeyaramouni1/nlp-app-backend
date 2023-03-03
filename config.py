@@ -37,7 +37,7 @@ class Config:
         self.COOKIE_KEY = os.getenv("COOKIE_KEY", "access_token")
         self.COOKIE_SAME_SITE = os.getenv("COOKIE_SAME_SITE", "none")
         self.COOKIE_HTTPONLY = bool(int(os.getenv("COOKIE_HTTPONLY", True)))
-        self.COOKIE_SECURE = bool(int(os.getenv("COOKIE_SECURE", True)))
+        self.COOKIE_SECURE = bool(int(os.getenv("COOKIE_SECURE", False)))
 
 
 config = Config()
