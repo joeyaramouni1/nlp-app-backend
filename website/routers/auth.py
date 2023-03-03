@@ -29,7 +29,13 @@ def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
     )
     logger.info(f"Created token for user {db_user.email}")
     response = JSONResponse({"status": "authenticated"})
-    response.set_cookie(key="access_token", value=token, samesite="none", httponly=True)
+    response.set_cookie(
+        key=config.COOKIE_KEY,
+        value=token,
+        samesite=config.COOKIE_SAME_SITE,
+        httponly=config.COOKIE_HTTPONLY,
+        secure=config.COOKIE_SECURE,
+    )
     return response
 
 
@@ -47,7 +53,13 @@ def login_user(user_login: schemas.UserLogin, db: Session = Depends(get_db)):
     )
     logger.info(f"Created token for user {db_user.email}")
     response = JSONResponse({"status": "authenticated"})
-    response.set_cookie(key="access_token", value=token, samesite="none", httponly=True)
+    response.set_cookie(
+        key=config.COOKIE_KEY,
+        value=token,
+        samesite=config.COOKIE_SAME_SITE,
+        httponly=config.COOKIE_HTTPONLY,
+        secure=config.COOKIE_SECURE,
+    )
     return response
 
 
@@ -65,5 +77,11 @@ def logout_user(_=Depends(auth_handler.authenticate_user)):
     Logs out the user and removes the JWT token cookie.
     """
     response = JSONResponse({"status": "not_authenticated"})
-    response.set_cookie(key="access_token", value="", samesite="none", httponly=True)
+    response.set_cookie(
+        key=config.COOKIE_KEY,
+        value="",
+        samesite=config.COOKIE_SAME_SITE,
+        httponly=config.COOKIE_HTTPONLY,
+        secure=config.COOKIE_SECURE,
+    )
     return response

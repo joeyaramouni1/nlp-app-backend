@@ -42,3 +42,19 @@ variable "JWT_ALGORITHM" {
   type = string
 }
 
+# cookie
+variable "COOKIE_KEY" {
+  type = string
+}
+
+variable "COOKIE_SAME_SITE" {
+  type = string
+}
+
+variable "COOKIE_HTTPONLY" {
+  type = string
+}
+
+variable "COOKIE_SECURE" {
+  type = string
+}
