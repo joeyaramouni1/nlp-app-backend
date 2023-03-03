@@ -13,7 +13,7 @@ variable "APP_ENV" {
 }
 
 # origins
-variable "ALLOWED_ORIGIN" {
+variable "ALLOWED_ORIGINS" {
   type = string
 }
 

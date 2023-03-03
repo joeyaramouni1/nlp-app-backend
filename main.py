@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
-origins = [config.ALLOWED_ORIGIN]
+origins = config.ALLOWED_ORIGINS.split(",")
 
 # FIXME learn about security and update below
 app.add_middleware(
