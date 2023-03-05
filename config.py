@@ -28,8 +28,10 @@ class Config:
         self.SUMMARY_MIN_LENGTH = 15
         # qa
         self.QA_INDEXDIR_ROOT = "indexdir"
-        self.LENGTH_CONTEXT_THRESHOLD = int(1e6)
-        self.LENGTH_QUESTION_THRESHOLD = int(1e3)
+        self.CONTEXT_MIN_LENGTH = 10
+        self.CONTEXT_MAX_LENGTH = int(1e6)
+        self.QUESTION_MIN_LENGTH = 10
+        self.QUESTION_MAX_LENGTH = int(1e3)
         # video to text
         self.VIDEO_ALLOWED_EXTENSION = "mp4"
         self.VIDEO_CONVERTED_EXTENSION = "mp4"
