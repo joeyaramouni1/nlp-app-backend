@@ -11,7 +11,7 @@ QUESTION = "What is deep learning?"
 def test_ktrain_postprocess_empty_answers():
     answers = []
     result = ktrain_postprocess(answers)
-    assert result is None
+    assert result[1] == "<div><font color='red'> No answer found </font></div>"
 
 
 def test_ktrain_postprocess_with_answers():
