@@ -47,12 +47,13 @@ def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
         simple_qa_cache[index_dir] = qa
     answers = qa.ask(answer_request.question_input)
     results = ktrain_postprocess(answers)
-    return results[1] if results else results
+    return results[1]
 
 
 def ktrain_postprocess(answers: List[str]) -> Optional[Tuple[pd.DataFrame, html]]:
     if not answers:
-        return
+        na = "<div><font color='red'> No answer found </font></div>"
+        return pd.DataFrame(), na
     dfdata = []
     for a in answers:
         answer_text = a["answer"]
