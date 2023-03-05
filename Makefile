@@ -26,7 +26,7 @@ test.local:
 be:
 	docker-compose up --build  backend
 
-test.be:	
+test:	
 	docker-compose up --build  backend-tests
 
 load-test.be:	
