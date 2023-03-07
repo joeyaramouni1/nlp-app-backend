@@ -6,11 +6,11 @@
 # def video_to_text_sr(file) -> str:
 #     # convert from mp4 --> wav
 #     audio = AudioSegment.from_file(file, format="mp4")
-#     audio.export(VIDEO_CONVERTED_FILE_PATH, format="wav")
+#     audio.export(VIDEO_FILEPATH, format="wav")
 
 #     # convert from wav --> text
 #     r = sr.Recognizer()
-#     with sr.AudioFile(VIDEO_CONVERTED_FILE_PATH) as source:
+#     with sr.AudioFile(VIDEO_FILEPATH) as source:
 #         audio = r.record(source)
 #     text = r.recognize_google(audio)
 #     return text
@@ -18,10 +18,10 @@
 
 # def video_to_text_sr_chunks(file):
 #     # convert mp4 to wav
-#     audio = AudioSegment.from_file(file, format=VIDEO_ALLOWED_EXTENSION)
-#     audio.export(VIDEO_CONVERTED_FILE_PATH, format="wav")
+#     audio = AudioSegment.from_file(file, format=VIDEO_EXTENSION)
+#     audio.export(VIDEO_FILEPATH, format="wav")
 
-#     audio = AudioSegment.from_wav(VIDEO_CONVERTED_FILE_PATH)
+#     audio = AudioSegment.from_wav(VIDEO_FILEPATH)
 #     text = ""
 #     chunks = make_chunks(audio, chunk_length=CHUNK_LENGTH_MS)
 #     try:
