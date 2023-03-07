@@ -102,7 +102,7 @@ def video_to_text_whisper(video_path: str) -> str:
         model = whisper.load_model("base")
         result = model.transcribe(video_path, fp16=False)
         # Delete the temporary wav file
-        os.remove(video_path)
+        # os.remove(video_path)
         return result["text"]
     except Exception as e:
         logger.error(f"Could not convert video to text because of: {e}")
