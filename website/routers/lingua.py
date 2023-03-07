@@ -2,9 +2,16 @@ import logging
 
 from fastapi import APIRouter, Depends, UploadFile
 
+from config import config
 from website import response
-from website.nlp import q_and_a_ktrain, summarization, video_to_text_whisper
-from website.request import AnswerRequest, SummarizeRequest
+from website.nlp import (
+    q_and_a_ktrain,
+    summarization,
+    upload_video,
+    upload_video_youtube,
+    video_to_text_whisper,
+)
+from website.request import AnswerRequest, ConvertYoutubeRequest, SummarizeRequest
 from website.utils.security import auth_handler
 
 logger = logging.getLogger(__name__)
@@ -38,9 +45,24 @@ def answer(request: AnswerRequest, _=Depends(auth_handler.authenticate_user)):
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
 def convert(file: UploadFile, _=Depends(auth_handler.authenticate_user)):
     try:
-        convert = video_to_text_whisper(file)
+        upload_video(file)
+        logger.info(f"Successfully uploaded video: {file.filename}")
+        convert = video_to_text_whisper(config.VIDEO_FILEPATH)
         logger.info(f"Successfully converted video: {file.filename}")
         return response.ConvertResponse(convert=convert)
     except Exception as e:
         logger.error(f"Error occurred while converting video: {file.filename}, Error: {str(e)}")
+        raise
+
+
+@router.post("/upload_youtube", status_code=200, response_model=response.ConvertResponse)
+def convert_youtube(request: ConvertYoutubeRequest, _=Depends(auth_handler.authenticate_user)):
+    try:
+        upload_video_youtube(request.link)
+        logger.info(f"Successfully uploaded video: {request.link}")
+        convert = video_to_text_whisper(config.YOUTUBE_FILEPATH)
+        logger.info(f"Successfully converted video: {request.link}")
+        return response.ConvertResponse(convert=convert)
+    except Exception as e:
+        logger.error(f"Error occurred while converting video: {request.link}, Error: {str(e)}")
         raise

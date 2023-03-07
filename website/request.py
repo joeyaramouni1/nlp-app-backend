@@ -41,3 +41,7 @@ class AnswerRequest(BaseModel):
                 ),
             )
         return v
+
+
+class ConvertYoutubeRequest(BaseModel):
+    link: str

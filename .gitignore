@@ -18,7 +18,7 @@ env
 __pycache__/
 
 # video file
-audio_file
+video_file
 
 # db
 sql_app.db
