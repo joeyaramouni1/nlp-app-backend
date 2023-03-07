@@ -7,7 +7,6 @@ from typing import List, Optional, Tuple
 
 import pandas as pd
 import whisper
-from fastapi import HTTPException
 from ktrain.text import SimpleQA
 from pydub import AudioSegment
 from pytube import YouTube
