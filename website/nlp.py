@@ -1,4 +1,5 @@
 import hashlib
+import logging
 import os
 import re
 from cgitb import html
@@ -6,12 +7,16 @@ from typing import List, Optional, Tuple
 
 import pandas as pd
 import whisper
+from fastapi import HTTPException
 from ktrain.text import SimpleQA
 from pydub import AudioSegment
+from pytube import YouTube
 from summarizer import TransformerSummarizer
 
 from config import config
 from website.request import AnswerRequest, SummarizeRequest
+
+logger = logging.getLogger(__name__)
 
 # Create a global dictionary to store SimpleQA instances
 simple_qa_cache = {}
@@ -83,26 +88,48 @@ def allowed_file(filename: str) -> bool:
     :return: True if the file is of a valid format, False otherwise.
     """
     match = re.search(r"\.([a-zA-Z0-9]+)$", filename)
-    if match and match.group(1).lower() == config.VIDEO_ALLOWED_EXTENSION:
+    if match and match.group(1).lower() == config.VIDEO_EXTENSION:
         return True
     return False
 
 
-def video_to_text_whisper(file) -> str:
+def video_to_text_whisper(video_path: str) -> str:
     """
     Convert the audio from the video file to text using the whisper library.
-    :param file: The video file.
+    :param video_path: The video path.
     :return: The transcribed text from the video file.
     """
-    # if not allowed_file(file.filename):
-    #     raise HTTPException(status_code=400, detail="Invalid file type")
-    if not os.path.exists(config.VIDEO_FILE_DIRECTOR):
-        os.mkdir(config.VIDEO_FILE_DIRECTOR)
-    # convert from mp4 --> wav
-    audio = AudioSegment.from_file(file.file, format=config.VIDEO_ALLOWED_EXTENSION)
-    audio.export(config.VIDEO_CONVERTED_FILE_PATH, format=config.VIDEO_CONVERTED_EXTENSION)
-    model = whisper.load_model("base")
-    result = model.transcribe(config.VIDEO_CONVERTED_FILE_PATH, fp16=False)
-    # Delete the temporary wav file
-    os.remove(config.VIDEO_CONVERTED_FILE_PATH)
-    return result["text"]
+    try:
+        model = whisper.load_model("base")
+        result = model.transcribe(video_path, fp16=False)
+        # Delete the temporary wav file
+        os.remove(video_path)
+        return result["text"]
+    except Exception as e:
+        logger.error(f"Could not convert video to text because of: {e}")
+        raise
+
+
+def upload_video(file) -> None:
+    try:
+        if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
+            os.mkdir(config.VIDEO_FILE_DIRECTORY)
+        audio = AudioSegment.from_file(file.file, format=config.VIDEO_EXTENSION)
+        audio.export(config.VIDEO_FILEPATH, format=config.VIDEO_EXTENSION)
+        return
+    except Exception as e:
+        logger.error(f"Could not upload video {file.filename} because of: {e}")
+        raise
+
+
+def upload_video_youtube(link: str) -> None:
+    try:
+        if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
+            os.mkdir(config.VIDEO_FILE_DIRECTORY)
+        yt = YouTube(link)
+        stream = yt.streams.get_highest_resolution()
+        stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=config.YOUTUBE_FILENAME)
+        return
+    except Exception as e:
+        logger.error(f"Could not upload youtube video {link} because of: {e}")
+        raise
