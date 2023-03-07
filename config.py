@@ -33,10 +33,13 @@ class Config:
         self.QUESTION_MIN_LENGTH = 10
         self.QUESTION_MAX_LENGTH = int(1e3)
         # video to text
-        self.VIDEO_ALLOWED_EXTENSION = "mp4"
-        self.VIDEO_CONVERTED_EXTENSION = "mp4"
-        self.VIDEO_FILE_DIRECTOR = "website/audio_file"
-        self.VIDEO_CONVERTED_FILE_PATH = f"{self.VIDEO_FILE_DIRECTOR}/audio.{self.VIDEO_CONVERTED_EXTENSION}"
+        self.VIDEO_FILE_DIRECTORY = "website/audio_file"
+        self.VIDEO_EXTENSION = "mp4"
+        self.VIDEO_FILENAME = f"audio.{self.VIDEO_EXTENSION}"
+        self.VIDEO_FILEPATH = f"{self.VIDEO_FILE_DIRECTORY}/{self.VIDEO_FILENAME}"
+        # youtube video to text
+        self.YOUTUBE_FILENAME = "youtube.mp4"
+        self.YOUTUBE_FILEPATH = f"{self.VIDEO_FILE_DIRECTORY}/{self.YOUTUBE_FILENAME}"
         # cookie
         self.COOKIE_KEY = os.getenv("COOKIE_KEY", "access_token")
         self.COOKIE_SAME_SITE = os.getenv("COOKIE_SAME_SITE", "none")
