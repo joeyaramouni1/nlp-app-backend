@@ -33,9 +33,9 @@ class Config:
         self.QUESTION_MIN_LENGTH = 10
         self.QUESTION_MAX_LENGTH = int(1e3)
         # video to text
-        self.VIDEO_FILE_DIRECTORY = "website/audio_file"
+        self.VIDEO_FILE_DIRECTORY = "website/video_file"
         self.VIDEO_EXTENSION = "mp4"
-        self.VIDEO_FILENAME = f"audio.{self.VIDEO_EXTENSION}"
+        self.VIDEO_FILENAME = f"video.{self.VIDEO_EXTENSION}"
         self.VIDEO_FILEPATH = f"{self.VIDEO_FILE_DIRECTORY}/{self.VIDEO_FILENAME}"
         # youtube video to text
         self.YOUTUBE_FILENAME = "youtube.mp4"
