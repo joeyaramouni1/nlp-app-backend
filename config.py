@@ -45,6 +45,8 @@ class Config:
         self.COOKIE_SAME_SITE = os.getenv("COOKIE_SAME_SITE", "none")
         self.COOKIE_HTTPONLY = bool(int(os.getenv("COOKIE_HTTPONLY", True)))
         self.COOKIE_SECURE = bool(int(os.getenv("COOKIE_SECURE", False)))
+        # openai
+        self.OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
 
 config = Config()
