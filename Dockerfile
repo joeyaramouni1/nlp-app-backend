@@ -6,7 +6,7 @@ COPY poetry.lock pyproject.toml /app/
 
 RUN apt-get update && apt-get install -y ffmpeg curl
 
-RUN pip3 install poetry==1.1.12
+RUN pip3 install poetry==1.3.2
 RUN poetry config virtualenvs.create false
 RUN poetry install
 
