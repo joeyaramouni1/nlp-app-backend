@@ -3,7 +3,6 @@ import os
 import re
 
 import openai
-import whisper
 from pydub import AudioSegment
 from pytube import YouTube
 
@@ -12,7 +11,7 @@ from website.request import AnswerRequest, SummarizeRequest
 
 logger = logging.getLogger(__name__)
 
-openai.api_key = os.getenv("OPENAI_API_KEY")
+openai.api_key = config.OPENAI_API_KEY
 
 
 def get_completion(prompt: str, role: str = "user", model: str = "gpt-3.5-turbo") -> str:
@@ -84,8 +83,8 @@ def video_to_text_whisper(video_path: str) -> str:
     :return: The transcribed text from the video file.
     """
     try:
-        model = whisper.load_model("base")
-        result = model.transcribe(video_path, fp16=False)
+        audio_file = open(video_path, "rb")
+        result = openai.Audio.translate("whisper-1", audio_file)
         # Delete the temporary wav file
         # os.remove(video_path)
         return result["text"]
