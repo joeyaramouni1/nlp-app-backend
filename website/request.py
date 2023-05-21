@@ -26,7 +26,7 @@ class SummarizeRequest(BaseModel):
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    f"Requested number of sentences in the summary must be between {config.MIN_SENTENCES} and {config.MAX_SENTENCES}"
+                    f"Requested number of sentences in the summary must be between {config.MIN_SENTENCES} and {config.MAX_SENTENCES}"  # noqa
                 ),
             )
 
