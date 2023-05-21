@@ -103,8 +103,7 @@ def video_to_text_whisper(video_path: str) -> str:
     :param video_path: The video path.
     :return: The transcribed text from the video file.
     """
-    file_size_mb = get_file_size(video_path)
-    if file_size_mb >= config.WHISPER_SIZE_LIMIT_MB:
+    if get_file_size(video_path) >= config.WHISPER_SIZE_LIMIT_MB:
         message = f"Video must be less than {config.WHISPER_SIZE_LIMIT_HOURS} hour"
         logger.error(message)
         raise HTTPException(status_code=400, detail=message)
