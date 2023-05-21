@@ -26,10 +26,6 @@ def get_completion(prompt: str, role: str = "user", model: str = "gpt-3.5-turbo"
 
 
 def summarization(summarize_request: SummarizeRequest) -> str:
-    if len(summarize_request.input) >= config.CHATGPT_CHARACTERS_LIMIT:
-        message = f"Input must be less than about {config.CHATGPT_CHARACTERS_LIMIT} characters"
-        logger.error(message)
-        raise HTTPException(status_code=400, detail=message)
     try:
         # TODO add input parameter for response word limit
         prompt = f"""
@@ -48,15 +44,6 @@ def summarization(summarize_request: SummarizeRequest) -> str:
 
 
 def q_and_a(answer_request: AnswerRequest) -> str:
-    if any(
-        [len(x) > config.CHATGPT_CHARACTERS_LIMIT for x in [answer_request.text_input, answer_request.question_input]]
-    ):
-        message = f"Context and question must be less than about {config.CHATGPT_CHARACTERS_LIMIT} characters"
-        logger.error(message)
-        raise HTTPException(
-            status_code=400,
-            detail=message,
-        )
     try:
         prompt = f"""
         Your task is to answer a question from a text.
