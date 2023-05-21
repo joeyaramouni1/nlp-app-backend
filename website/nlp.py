@@ -49,17 +49,8 @@ def q_and_a(answer_request: AnswerRequest) -> str:
     If the text does not contain the answer to the question, \
     then simply write \"No answer found.\"
     -------------------------------------------------------------
-    Otherwise if the text contains only one answer to the question, \
+    Otherwise if the text contains the answer to the question, \
     then give a short 3 sentences summary of the answer.
-    -------------------------------------------------------------
-    Otherwise if the text contains multiple answers to the question, \
-    build a table with 2 columns called Summary and Answer. \
-    In the first column include a very short summary of each answer using maximum 3 words.
-    In the second column include each answer using maximum 10 words.
-    -------------------------------------------------------------
-    Format the output of this prompt as HTML.
-    Place the output of this prompt in a <div> element.
-    Return the <div> element.
     """
     return get_completion(prompt)
 
