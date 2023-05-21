@@ -32,7 +32,7 @@ def summarization(summarize_request: SummarizeRequest) -> str:
         Your task is to generate a short summary of a text.
 
         Summarize the text below, delimited by triple \
-        backticks.
+        backticks in 10 sentences.
 
         Review: ```{summarize_request.input}```
         """
