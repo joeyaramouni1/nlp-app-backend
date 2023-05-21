@@ -31,7 +31,7 @@ def summarization(summarize_request: SummarizeRequest) -> str:
         logger.error(message)
         raise HTTPException(status_code=400, detail=message)
     try:
-        # TODO add input parameter for word limit
+        # TODO add input parameter for response word limit
         prompt = f"""
         Your task is to generate a short summary of a text.
 
