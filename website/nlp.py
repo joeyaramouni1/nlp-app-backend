@@ -1,83 +1,68 @@
-import hashlib
 import logging
 import os
 import re
-from cgitb import html
-from typing import List, Optional, Tuple
 
-import pandas as pd
-import whisper
-from ktrain.text import SimpleQA
+import openai
+from fastapi import HTTPException
 from pydub import AudioSegment
 from pytube import YouTube
-from summarizer import TransformerSummarizer
 
 from config import config
 from website.request import AnswerRequest, SummarizeRequest
 
 logger = logging.getLogger(__name__)
 
-# Create a global dictionary to store SimpleQA instances
-simple_qa_cache = {}
+openai.api_key = config.OPENAI_API_KEY
+
+
+def get_completion(prompt: str, role: str = "user", model: str = "gpt-3.5-turbo") -> str:
+    messages = [{"role": role, "content": prompt}]
+    response = openai.ChatCompletion.create(
+        model=model,
+        messages=messages,
+        temperature=0,
+    )
+    return response.choices[0].message["content"]
 
 
 def summarization(summarize_request: SummarizeRequest) -> str:
-    gpt2_model = TransformerSummarizer(transformer_type="GPT2", transformer_model_key="gpt2-medium")
-    return "".join(gpt2_model(summarize_request.input, min_length=config.SUMMARY_MIN_LENGTH))
+    try:
+        prompt = f"""
+        Your task is to generate a short summary of a text.
+
+        Summarize the text below, delimited by triple \
+        backticks in {summarize_request.sentences} sentence(s).
+
+        Review: ```{summarize_request.input}```
+        """
+        return get_completion(prompt)
+    except Exception as e:
+        message = f"Could not summarize the text because of: {e}"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=message)
 
 
-def q_and_a_ktrain(answer_request: AnswerRequest) -> Optional[html]:
-    # TODO Clear the simple_qa_cache and indexdir daily
-    root_dir = os.path.join(os.path.dirname(os.path.realpath(__file__)), config.QA_INDEXDIR_ROOT)
-    if not os.path.exists(root_dir):
-        os.makedirs(root_dir)
-    context_hash = hashlib.sha1(answer_request.text_input.encode()).hexdigest()[:8]
-    index_dir = os.path.join(root_dir, context_hash)
-    if not os.path.exists(index_dir):
-        SimpleQA.initialize_index(index_dir)
-        SimpleQA.index_from_list(
-            [answer_request.text_input],
-            index_dir,
-            commit_every=len([answer_request.text_input]),
-            multisegment=True,
-            procs=4,
-            breakup_docs=True,
-        )
-    # Check if the SimpleQA instance is already in the cache
-    if index_dir in simple_qa_cache:
-        qa = simple_qa_cache[index_dir]
-    else:
-        qa = SimpleQA(index_dir)
-        simple_qa_cache[index_dir] = qa
-    answers = qa.ask(answer_request.question_input)
-    results = ktrain_postprocess(answers)
-    return results[1]
+def q_and_a(answer_request: AnswerRequest) -> str:
+    try:
+        prompt = f"""
+        Your task is to answer a question from a text.
+        The text will be given below in double backticks.
+        The question will be given below in triple backticks.
 
+        Here is the text: ``{answer_request.text_input}``
+        Here is the question: ```{answer_request.question_input}```
 
-def ktrain_postprocess(answers: List[str]) -> Optional[Tuple[pd.DataFrame, html]]:
-    if not answers:
-        na = "<div><font color='red'> No answer found </font></div>"
-        return pd.DataFrame(), na
-    dfdata = []
-    for a in answers:
-        answer_text = a["answer"]
-        snippet_html = (
-            "<div>"
-            + a["sentence_beginning"]
-            + " <font color='green'>"
-            + a["answer"]
-            + "</font> "
-            + a["sentence_end"]
-            + "</div>"
-        )
-        confidence = a["confidence"]
-        dfdata.append([answer_text, snippet_html, confidence])
-    df = pd.DataFrame(
-        dfdata,
-        columns=["Candidate Answer", "Context", "Conf."],
-    )
-    df["Conf."] = round(df["Conf."], 2)
-    return df, df.to_html(render_links=True, escape=False)
+        If the text does not contain the answer to the question, \
+        then simply write \"No answer found.\"
+        -------------------------------------------------------------
+        Otherwise if the text contains the answer to the question, \
+        then give a short 3 sentences summary of the answer.
+        """
+        return get_completion(prompt)
+    except Exception as e:
+        message = f"Could not answer the question because of: {e}"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=message)
 
 
 def allowed_file(filename: str) -> bool:
@@ -92,21 +77,32 @@ def allowed_file(filename: str) -> bool:
     return False
 
 
+def get_file_size(file_path: str) -> float:
+    file_size = os.path.getsize(file_path)
+    file_size_mb = file_size / (1024 * 1024)
+    return file_size_mb
+
+
 def video_to_text_whisper(video_path: str) -> str:
     """
     Convert the audio from the video file to text using the whisper library.
     :param video_path: The video path.
     :return: The transcribed text from the video file.
     """
+    if get_file_size(video_path) >= config.WHISPER_SIZE_LIMIT_MB:
+        message = f"Video must be less than {config.WHISPER_SIZE_LIMIT_HOURS} hour"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=message)
     try:
-        model = whisper.load_model("base")
-        result = model.transcribe(video_path, fp16=False)
+        audio_file = open(video_path, "rb")
+        result = openai.Audio.translate("whisper-1", audio_file)
         # Delete the temporary wav file
         # os.remove(video_path)
         return result["text"]
     except Exception as e:
-        logger.error(f"Could not convert video to text because of: {e}")
-        raise
+        message = f"Could not convert video to text because of: {e}"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=(message))
 
 
 def upload_video(file) -> None:
@@ -126,8 +122,8 @@ def upload_video_youtube(link: str) -> None:
         if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
             os.mkdir(config.VIDEO_FILE_DIRECTORY)
         yt = YouTube(link)
-        stream = yt.streams.get_highest_resolution()
-        stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=config.YOUTUBE_FILENAME)
+        stream = yt.streams.filter(only_audio=True).first()
+        stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=config.YOUTUBE_VIDEO_FILENAME)
         return
     except Exception as e:
         logger.error(f"Could not upload youtube video {link} because of: {e}")

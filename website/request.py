@@ -6,13 +6,30 @@ from config import config
 
 class SummarizeRequest(BaseModel):
     input: str
+    sentences: int
 
     @validator("input")
     def validate_input(cls, v):  # noqa
         if len(v) < config.SUMMARY_MIN_LENGTH:
             raise HTTPException(
-                status_code=400, detail=(f"Input must have at least {config.SUMMARY_MIN_LENGTH} characters")
+                status_code=400, detail=(f"Input must be more than {config.SUMMARY_MIN_LENGTH} characters")
             )
+        elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
+            raise HTTPException(
+                status_code=400, detail=(f"Input must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters")
+            )
+        return v
+
+    @validator("sentences")
+    def validate_sentences(cls, v):  # noqa
+        if v < config.MIN_SENTENCES or v > config.MAX_SENTENCES:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Requested number of sentences in the summary must be between {config.MIN_SENTENCES} and {config.MAX_SENTENCES}"  # noqa
+                ),
+            )
+
         return v
 
 
@@ -22,23 +39,29 @@ class AnswerRequest(BaseModel):
 
     @validator("text_input")
     def text_input_validator(cls, v):  # noqa
-        if len(v) < config.CONTEXT_MIN_LENGTH or len(v) >= config.CONTEXT_MAX_LENGTH:
+        if len(v) < config.CONTEXT_MIN_LENGTH:
             raise HTTPException(
                 status_code=400,
-                detail=(
-                    f"Text input must be between {config.CONTEXT_MIN_LENGTH} and {config.CONTEXT_MAX_LENGTH} characters"  # noqa
-                ),
+                detail=(f"Context must be more than {config.CONTEXT_MIN_LENGTH} characters"),  # noqa
+            )
+        elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
+            raise HTTPException(
+                status_code=400,
+                detail=(f"Context must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"),  # noqa
             )
         return v
 
     @validator("question_input")
     def question_input_validator(cls, v):  # noqa
-        if len(v) < config.QUESTION_MIN_LENGTH or len(v) >= config.QUESTION_MAX_LENGTH:
+        if len(v) < config.QUESTION_MIN_LENGTH:
             raise HTTPException(
                 status_code=400,
-                detail=(
-                    f"Question input must be between {config.QUESTION_MIN_LENGTH} and {config.QUESTION_MAX_LENGTH} characters"  # noqa
-                ),
+                detail=(f"Question must be more than {config.QUESTION_MIN_LENGTH} characters"),  # noqa
+            )
+        elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
+            raise HTTPException(
+                status_code=400,
+                detail=(f"Question must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"),  # noqa
             )
         return v
 

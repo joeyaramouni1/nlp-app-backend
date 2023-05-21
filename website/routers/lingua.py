@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, UploadFile
 from config import config
 from website import response
 from website.nlp import (
-    q_and_a_ktrain,
+    q_and_a,
     summarization,
     upload_video,
     upload_video_youtube,
@@ -34,7 +34,7 @@ def summarize(request: SummarizeRequest, _=Depends(auth_handler.authenticate_use
 @router.post("/answer", status_code=200)
 def answer(request: AnswerRequest, _=Depends(auth_handler.authenticate_user)):
     try:
-        answer = q_and_a_ktrain(request)
+        answer = q_and_a(request)
         logger.info(f"Successfully answered question: {request.question_input}")
         return {"answer": answer}
     except Exception as e:
@@ -60,7 +60,7 @@ def convert_youtube(request: ConvertYoutubeRequest, _=Depends(auth_handler.authe
     try:
         upload_video_youtube(request.link)
         logger.info(f"Successfully uploaded video: {request.link}")
-        convert = video_to_text_whisper(config.YOUTUBE_FILEPATH)
+        convert = video_to_text_whisper(config.YOUTUBE_VIDEO_FILEPATH)
         logger.info(f"Successfully converted video: {request.link}")
         return response.ConvertResponse(convert=convert)
     except Exception as e:

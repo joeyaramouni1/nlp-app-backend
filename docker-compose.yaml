@@ -3,6 +3,8 @@ services:
   backend:
     build: .
     container_name: backend-c
+    environment:
+      - OPENAI_API_KEY=$OPENAI_API_KEY
     ports:
       - "8000:8000"
     volumes:

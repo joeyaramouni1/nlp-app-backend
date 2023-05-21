@@ -15,7 +15,7 @@ client = TestClient(app)
 
 @pytest.fixture()
 def summarization_input():
-    input = {"input": "This is some long input text that needs to be summarized."}
+    input = {"input": "This is some long input text that needs to be summarized.", "sentences": 5}
     return SummarizeRequest(**input)
 
 
@@ -58,7 +58,7 @@ def test_summarize_invalid_input(monkeypatch, summarization_input):
 
 
 def test_answer_valid_input(monkeypatch, q_and_a_input, q_and_a_output):
-    monkeypatch.setattr(lingua, "q_and_a_ktrain", MagicMock(return_value=q_and_a_output.answer))
+    monkeypatch.setattr(lingua, "q_and_a", MagicMock(return_value=q_and_a_output.answer))
     response = client.post("/answer", headers={"authorization": "valid_token"}, json=q_and_a_input.dict())
     assert response.status_code == 200
     assert response.json() == q_and_a_output.dict()
@@ -66,6 +66,6 @@ def test_answer_valid_input(monkeypatch, q_and_a_input, q_and_a_output):
 
 def test_answer_invalid_input(monkeypatch, q_and_a_input):
     monkeypatch.setattr(auth_handler, "authenticate_user", MagicMock(return_value=True))
-    monkeypatch.setattr(lingua, "q_and_a_ktrain", MagicMock(side_effect=HTTPException(status_code=400)))
+    monkeypatch.setattr(lingua, "q_and_a", MagicMock(side_effect=HTTPException(status_code=400)))
     response = client.post("/answer", headers={"authorization": "valid_token"}, json=q_and_a_input.dict())
     assert response.status_code == 400

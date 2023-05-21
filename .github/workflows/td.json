@@ -1,11 +1,11 @@
 {
-  "taskDefinitionArn": "arn:aws:ecs:us-east-1:473233792149:task-definition/app-nlp-be",
+  "taskDefinitionArn": "arn:aws:ecs:us-east-1:687701412464:task-definition/app-nlp-be",
   "containerDefinitions": [
     {
       "name": "app-nlp-be",
-      "image": "473233792149.dkr.ecr.us-east-1.amazonaws.com/app-nlp-repo-be",
-      "cpu": 2048,
-      "memory": 16384,
+      "image": "687701412464.dkr.ecr.us-east-1.amazonaws.com/app-nlp-repo-be",
+      "cpu": 1024,
+      "memory": 4096,
       "portMappings": [
         {
           "containerPort": 8000,
@@ -20,36 +20,16 @@
           "value": "production"
         },
         {
-          "name": "RDS_PASSWORD",
-          "value": "Arianous1"
-        },
-        {
           "name": "JWT_ALGORITHM",
           "value": "HS256"
-        },
-        {
-          "name": "RDS_PORT",
-          "value": "3306"
-        },
-        {
-          "name": "COOKIE_KEY",
-          "value": "access_token"
         },
         {
           "name": "COOKIE_SAME_SITE",
           "value": "none"
         },
         {
-          "name": "COOKIE_SECURE",
-          "value": "1"
-        },
-        {
           "name": "RDS_DB_NAME",
           "value": "auth"
-        },
-        {
-          "name": "RDS_ENDPOINT",
-          "value": "nlp-rds.cjqzcvb5jpjo.us-east-1.rds.amazonaws.com"
         },
         {
           "name": "COOKIE_HTTPONLY",
@@ -60,12 +40,36 @@
           "value": "2e5f171de40b947f76c90ddcbb8c67e7674b59a29585d0cfe26ef781b541335f"
         },
         {
-          "name": "RDS_USERNAME",
-          "value": "admin"
-        },
-        {
           "name": "ALLOWED_ORIGINS",
           "value": "https://summarq.com,https://www.summarq.com"
+        },
+        {
+          "name": "RDS_PASSWORD",
+          "value": "Arianous1"
+        },
+        {
+          "name": "RDS_PORT",
+          "value": "3306"
+        },
+        {
+          "name": "COOKIE_KEY",
+          "value": "access_token"
+        },
+        {
+          "name": "COOKIE_SECURE",
+          "value": "1"
+        },
+        {
+          "name": "RDS_ENDPOINT",
+          "value": "nlp-rds.cgvihwns19wb.us-east-1.rds.amazonaws.com"
+        },
+        {
+          "name": "OPENAI_API_KEY",
+          "value": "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"
+        },
+        {
+          "name": "RDS_USERNAME",
+          "value": "admin"
         }
       ],
       "mountPoints": [],
@@ -73,8 +77,8 @@
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
-          "awslogs-create-group": "true",
           "awslogs-group": "app-nlp-log-be",
+          "awslogs-create-group": "true",
           "awslogs-region": "us-east-1",
           "awslogs-stream-prefix": "app-nlp-log-be"
         }
@@ -82,11 +86,11 @@
     }
   ],
   "family": "app-nlp-be",
-  "taskRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
-  "executionRoleArn": "arn:aws:iam::473233792149:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::687701412464:role/ecsTaskExecutionRole",
+  "executionRoleArn": "arn:aws:iam::687701412464:role/ecsTaskExecutionRole",
   "networkMode": "awsvpc",
   "volumes": [],
-  "status": "INACTIVE",
+  "status": "ACTIVE",
   "requiresAttributes": [
     {
       "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
@@ -122,13 +126,12 @@
   "placementConstraints": [],
   "compatibilities": ["EC2", "FARGATE"],
   "requiresCompatibilities": ["FARGATE"],
-  "cpu": "2048",
-  "memory": "16384",
+  "cpu": "1024",
+  "memory": "4096",
   "ephemeralStorage": {
     "sizeInGiB": 30
   },
-  "registeredAt": "2023-03-03T19:16:45.221Z",
-  "deregisteredAt": "2023-03-03T19:33:05.999Z",
-  "registeredBy": "arn:aws:iam::473233792149:user/Joey",
+  "registeredAt": "2023-05-21T19:49:52.574Z",
+  "registeredBy": "arn:aws:iam::687701412464:user/Joey",
   "tags": []
 }

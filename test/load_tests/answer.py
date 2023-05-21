@@ -4,13 +4,10 @@ from faker import Faker
 from locust import between, task
 from locust.contrib.fasthttp import FastHttpUser
 
+from config import config
 from website.routers.auth import encode_token
 
 fake = Faker()
-
-ACCESS_TOKEN_EXPIRE_MINUTES = 240
-CONTEXT_MAX_LENGTH = 100_000
-QUESTION_MAX_LENGTH = 40
 
 
 class AnswerUser(FastHttpUser):
@@ -18,12 +15,12 @@ class AnswerUser(FastHttpUser):
 
     def on_start(self):
         self.token = self.generate_token()
-        self.context_ = fake.text(max_nb_chars=CONTEXT_MAX_LENGTH)
+        self.context_ = fake.text(max_nb_chars=config.CHATGPT_CHARACTERS_LIMIT)
 
     def generate_token(self):
         return encode_token(
             data={"sub": 1},
-            expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
+            expires_delta=timedelta(minutes=config.JWT_ACCESS_TOKEN_EXPIRE_MINUTES),
         )
 
     @task
@@ -31,7 +28,7 @@ class AnswerUser(FastHttpUser):
         headers = {"Authorization": f"{self.token}"}
         data = {
             "text_input": self.context_,
-            "question_input": fake.text(max_nb_chars=QUESTION_MAX_LENGTH),
+            "question_input": fake.text(max_nb_chars=config.CHATGPT_CHARACTERS_LIMIT),
         }
 
         self.client.post(

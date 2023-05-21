@@ -48,8 +48,8 @@
 #   cpu                = "1024"
 #   memory             = "8192"
 #   network_mode       = "awsvpc"
-#   task_role_arn      = "arn:aws:iam::473233792149:role/ecsTaskExecutionRole"
-#   execution_role_arn = "arn:aws:iam::473233792149:role/ecsTaskExecutionRole"
+#   task_role_arn      = "arn:aws:iam::687701412464:role/ecsTaskExecutionRole"
+#   execution_role_arn = "arn:aws:iam::687701412464:role/ecsTaskExecutionRole"
 # }
 
 # resource "aws_security_group" "nlp_service_sg_locust_be" {

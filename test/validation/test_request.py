@@ -6,15 +6,15 @@ from website.request import AnswerRequest, SummarizeRequest
 
 
 def test_summarize_valid_input():
-    request = SummarizeRequest(input="a" * config.SUMMARY_MIN_LENGTH)
+    request = SummarizeRequest(input="a" * config.SUMMARY_MIN_LENGTH, sentences=5)
     assert request.input == "a" * config.SUMMARY_MIN_LENGTH
 
 
 def test_summarize_invalid_input():
-    with pytest.raises(HTTPException) as excinfo:
-        SummarizeRequest(input="a" * (config.SUMMARY_MIN_LENGTH - 1))
-
-    assert str(excinfo.value.detail) == f"Input must have at least {config.SUMMARY_MIN_LENGTH} characters"
+    input = "a" * (config.SUMMARY_MIN_LENGTH - 1)
+    with pytest.raises(HTTPException) as exception:
+        SummarizeRequest(input=input, sentences=5)
+    assert str(exception.value.detail) == f"Input must be more than {config.SUMMARY_MIN_LENGTH} characters"
 
 
 def test_answer_text_input_validator_valid():
@@ -24,12 +24,10 @@ def test_answer_text_input_validator_valid():
 
 
 def test_answer_text_input_validator_invalid():
-    text_input = "a" * (config.CONTEXT_MAX_LENGTH + 1)
+    text_input = "a" * (config.CHATGPT_CHARACTERS_LIMIT + 1)
     with pytest.raises(HTTPException) as exception:
         AnswerRequest(text_input=text_input, question_input="This is a test question input")
-    assert str(exception.value.detail) == (
-        f"Text input must be between {config.CONTEXT_MIN_LENGTH} and {config.CONTEXT_MAX_LENGTH} characters"
-    )
+    assert str(exception.value.detail) == (f"Context must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters")
 
 
 def test_answer_question_input_validator_valid():
@@ -39,9 +37,7 @@ def test_answer_question_input_validator_valid():
 
 
 def test_question_input_validator_invalid():
-    question_input = "a" * (config.QUESTION_MAX_LENGTH + 1)
+    question_input = "a" * (config.CHATGPT_CHARACTERS_LIMIT + 1)
     with pytest.raises(HTTPException) as exception:
         AnswerRequest(text_input="This is a test text input", question_input=question_input)
-    assert str(exception.value.detail) == (
-        f"Question input must be between {config.CONTEXT_MIN_LENGTH} and {config.QUESTION_MAX_LENGTH} characters"
-    )
+    assert str(exception.value.detail) == (f"Question must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters")

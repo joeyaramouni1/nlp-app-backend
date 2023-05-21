@@ -63,3 +63,8 @@ variable "COOKIE_HTTPONLY" {
 variable "COOKIE_SECURE" {
   type = string
 }
+
+# openai
+variable "OPENAI_API_KEY" {
+  type = string
+}

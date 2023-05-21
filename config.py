@@ -26,25 +26,31 @@ class Config:
         self.SQLITE_DATABASE_URL = "sqlite:///./sql_app.db"
         # summarization
         self.SUMMARY_MIN_LENGTH = 15
+        self.MIN_SENTENCES = 1
+        self.MAX_SENTENCES = 20
         # qa
         self.QA_INDEXDIR_ROOT = "indexdir"
         self.CONTEXT_MIN_LENGTH = 10
-        self.CONTEXT_MAX_LENGTH = int(1e6)
         self.QUESTION_MIN_LENGTH = 10
-        self.QUESTION_MAX_LENGTH = int(1e3)
         # video to text
         self.VIDEO_FILE_DIRECTORY = "website/video_file"
         self.VIDEO_EXTENSION = "mp4"
-        self.VIDEO_FILENAME = f"video.{self.VIDEO_EXTENSION}"
+        self.AUDIO_EXTENSION = "mp3"
+        self.VIDEO_FILENAME = f"video.{self.AUDIO_EXTENSION}"
         self.VIDEO_FILEPATH = f"{self.VIDEO_FILE_DIRECTORY}/{self.VIDEO_FILENAME}"
         # youtube video to text
-        self.YOUTUBE_FILENAME = "youtube.mp4"
-        self.YOUTUBE_FILEPATH = f"{self.VIDEO_FILE_DIRECTORY}/{self.YOUTUBE_FILENAME}"
+        self.YOUTUBE_VIDEO_FILENAME = f"youtube_video.{self.AUDIO_EXTENSION}"
+        self.YOUTUBE_VIDEO_FILEPATH = f"{self.VIDEO_FILE_DIRECTORY}/{self.YOUTUBE_VIDEO_FILENAME}"
         # cookie
         self.COOKIE_KEY = os.getenv("COOKIE_KEY", "access_token")
         self.COOKIE_SAME_SITE = os.getenv("COOKIE_SAME_SITE", "none")
         self.COOKIE_HTTPONLY = bool(int(os.getenv("COOKIE_HTTPONLY", True)))
         self.COOKIE_SECURE = bool(int(os.getenv("COOKIE_SECURE", False)))
+        # openai
+        self.OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+        self.CHATGPT_CHARACTERS_LIMIT = 15_000
+        self.WHISPER_SIZE_LIMIT_MB = 25
+        self.WHISPER_SIZE_LIMIT_HOURS = 1
 
 
 config = Config()

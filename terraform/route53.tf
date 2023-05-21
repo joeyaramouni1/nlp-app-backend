@@ -1,5 +1,5 @@
 resource "aws_route53_record" "nlp_route53_record_a_be" {
-  zone_id = "Z08312501I2M1K8GK5597"
+  zone_id = "Z00445592HTB2V55J8J6E"
   name    = "api.summarq.com"
   type    = "A"
   alias {
