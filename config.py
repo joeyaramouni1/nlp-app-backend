@@ -29,9 +29,7 @@ class Config:
         # qa
         self.QA_INDEXDIR_ROOT = "indexdir"
         self.CONTEXT_MIN_LENGTH = 10
-        self.CONTEXT_MAX_LENGTH = int(1e6)
         self.QUESTION_MIN_LENGTH = 10
-        self.QUESTION_MAX_LENGTH = int(1e3)
         # video to text
         self.VIDEO_FILE_DIRECTORY = "website/video_file"
         self.VIDEO_EXTENSION = "mp4"
@@ -48,6 +46,9 @@ class Config:
         self.COOKIE_SECURE = bool(int(os.getenv("COOKIE_SECURE", False)))
         # openai
         self.OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+        self.CHATGPT_CHARACTERS_LIMIT = 15_000
+        self.WHISPER_SIZE_LIMIT_MB = 25
+        self.WHISPER_SIZE_LIMIT_HOURS = 1
 
 
 config = Config()

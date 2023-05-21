@@ -22,22 +22,22 @@ class AnswerRequest(BaseModel):
 
     @validator("text_input")
     def text_input_validator(cls, v):  # noqa
-        if len(v) < config.CONTEXT_MIN_LENGTH or len(v) >= config.CONTEXT_MAX_LENGTH:
+        if len(v) < config.CONTEXT_MIN_LENGTH or len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    f"Text input must be between {config.CONTEXT_MIN_LENGTH} and {config.CONTEXT_MAX_LENGTH} characters"  # noqa
+                    f"Text input must be between {config.CONTEXT_MIN_LENGTH} and {config.CHATGPT_CHARACTERS_LIMIT} characters"  # noqa
                 ),
             )
         return v
 
     @validator("question_input")
     def question_input_validator(cls, v):  # noqa
-        if len(v) < config.QUESTION_MIN_LENGTH or len(v) >= config.QUESTION_MAX_LENGTH:
+        if len(v) < config.QUESTION_MIN_LENGTH or len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    f"Question input must be between {config.QUESTION_MIN_LENGTH} and {config.QUESTION_MAX_LENGTH} characters"  # noqa
+                    f"Question input must be between {config.QUESTION_MIN_LENGTH} and {config.CHATGPT_CHARACTERS_LIMIT} characters"  # noqa
                 ),
             )
         return v
