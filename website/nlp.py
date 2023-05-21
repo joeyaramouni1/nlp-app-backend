@@ -30,7 +30,7 @@ def summarization(summarize_request: SummarizeRequest) -> str:
     Your task is to generate a short summary of a text.
 
     Summarize the text below, delimited by triple \
-    backticks, in at most 30 words.
+    backticks.
 
     Review: ```{summarize_request.input}```
     """
@@ -110,7 +110,7 @@ def upload_video_youtube(link: str) -> None:
         if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
             os.mkdir(config.VIDEO_FILE_DIRECTORY)
         yt = YouTube(link)
-        stream = yt.streams.get_highest_resolution()
+        stream = yt.streams.filter(only_audio=True).first()
         stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=config.YOUTUBE_FILENAME)
         return
     except Exception as e:
