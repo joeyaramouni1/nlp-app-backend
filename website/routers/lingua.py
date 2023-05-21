@@ -60,7 +60,7 @@ def convert_youtube(request: ConvertYoutubeRequest, _=Depends(auth_handler.authe
     try:
         upload_video_youtube(request.link)
         logger.info(f"Successfully uploaded video: {request.link}")
-        convert = video_to_text_whisper(config.YOUTUBE_FILEPATH)
+        convert = video_to_text_whisper(config.YOUTUBE_VIDEO_FILEPATH)
         logger.info(f"Successfully converted video: {request.link}")
         return response.ConvertResponse(convert=convert)
     except Exception as e:

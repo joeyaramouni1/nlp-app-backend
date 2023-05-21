@@ -127,7 +127,7 @@
 #             os.mkdir(config.VIDEO_FILE_DIRECTORY)
 #         yt = YouTube(link)
 #         stream = yt.streams.get_highest_resolution()
-#         stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=config.YOUTUBE_FILENAME)
+#         stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=config.YOUTUBE_VIDEO_FILENAME)
 #         return
 #     except Exception as e:
 #         logger.error(f"Could not upload youtube video {link} because of: {e}")

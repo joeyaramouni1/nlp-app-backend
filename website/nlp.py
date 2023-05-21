@@ -124,7 +124,7 @@ def upload_video_youtube(link: str) -> None:
             os.mkdir(config.VIDEO_FILE_DIRECTORY)
         yt = YouTube(link)
         stream = yt.streams.filter(only_audio=True).first()
-        stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=config.YOUTUBE_FILENAME)
+        stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=config.YOUTUBE_VIDEO_FILENAME)
         return
     except Exception as e:
         logger.error(f"Could not upload youtube video {link} because of: {e}")
