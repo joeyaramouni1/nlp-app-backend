@@ -35,10 +35,11 @@ class Config:
         # video to text
         self.VIDEO_FILE_DIRECTORY = "website/video_file"
         self.VIDEO_EXTENSION = "mp4"
-        self.VIDEO_FILENAME = f"video.{self.VIDEO_EXTENSION}"
+        self.AUDIO_EXTENSION = "mp3"
+        self.VIDEO_FILENAME = f"video.{self.AUDIO_EXTENSION}"
         self.VIDEO_FILEPATH = f"{self.VIDEO_FILE_DIRECTORY}/{self.VIDEO_FILENAME}"
         # youtube video to text
-        self.YOUTUBE_FILENAME = "youtube.mp4"
+        self.YOUTUBE_FILENAME = "youtube.mp3"
         self.YOUTUBE_FILEPATH = f"{self.VIDEO_FILE_DIRECTORY}/{self.YOUTUBE_FILENAME}"
         # cookie
         self.COOKIE_KEY = os.getenv("COOKIE_KEY", "access_token")
