@@ -15,7 +15,7 @@ client = TestClient(app)
 
 @pytest.fixture()
 def summarization_input():
-    input = {"input": "This is some long input text that needs to be summarized."}
+    input = {"input": "This is some long input text that needs to be summarized.", "sentences": 5}
     return SummarizeRequest(**input)
 
 
