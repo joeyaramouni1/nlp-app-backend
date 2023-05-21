@@ -26,6 +26,8 @@ class Config:
         self.SQLITE_DATABASE_URL = "sqlite:///./sql_app.db"
         # summarization
         self.SUMMARY_MIN_LENGTH = 15
+        self.MIN_SENTENCES = 1
+        self.MAX_SENTENCES = 20
         # qa
         self.QA_INDEXDIR_ROOT = "indexdir"
         self.CONTEXT_MIN_LENGTH = 10

@@ -27,12 +27,11 @@ def get_completion(prompt: str, role: str = "user", model: str = "gpt-3.5-turbo"
 
 def summarization(summarize_request: SummarizeRequest) -> str:
     try:
-        # TODO add input parameter for response word limit
         prompt = f"""
         Your task is to generate a short summary of a text.
 
         Summarize the text below, delimited by triple \
-        backticks in 10 sentences.
+        backticks in {summarize_request.sentences} sentence(s).
 
         Review: ```{summarize_request.input}```
         """
