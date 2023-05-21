@@ -40,6 +40,8 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
         { name = "COOKIE_SAME_SITE", value = var.COOKIE_SAME_SITE },
         { name = "COOKIE_HTTPONLY", value = var.COOKIE_HTTPONLY },
         { name = "COOKIE_SECURE", value = var.COOKIE_SECURE },
+        # openai
+        { name = "OPENAI_API_KEY", value = var.OPENAI_API_KEY },
       ]
     }
   ])
