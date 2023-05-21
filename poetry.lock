@@ -912,11 +912,11 @@ six = ">=1.4.0"
 
 [[package]]
 name = "pytube"
-version = "12.1.2"
+version = "15.0.0"
 description = "Python 3 library for downloading YouTube Videos."
 category = "main"
 optional = false
-python-versions = ">=3.6"
+python-versions = ">=3.7"
 
 [[package]]
 name = "pytz"
@@ -1199,7 +1199,7 @@ testing = ["coverage (>=5.0.3)", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "1.1"
 python-versions = ">=3.9.4,<3.11"
-content-hash = "cb3dc078ba641566679084037f8d01127e9c25689b7883a125c51d61e80d5c35"
+content-hash = "72379cd2384d420268f98711a98128318c8fc0614b862f54c5b1d9ee5256358b"
 
 [metadata.files]
 aiohttp = []
