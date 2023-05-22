@@ -4,7 +4,7 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
       name         = "app-nlp-be"
       image        = aws_ecr_repository.nlp_repo_be.repository_url
       cpu          = 1024
-      memory       = 4096
+      memory       = 1024
       essential    = true
       portMappings = [
         {
@@ -48,11 +48,11 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
   family                   = "app-nlp-be"
   requires_compatibilities = ["FARGATE"]
   ephemeral_storage {
-    size_in_gib = 30
+    size_in_gib = 21
   }
 
   cpu                = "1024"
-  memory             = "4096"
+  memory             = "1024"
   network_mode       = "awsvpc"
   task_role_arn      = "arn:aws:iam::687701412464:role/ecsTaskExecutionRole"
   execution_role_arn = "arn:aws:iam::687701412464:role/ecsTaskExecutionRole"

@@ -105,25 +105,25 @@ def video_to_text_whisper(video_path: str) -> str:
         raise HTTPException(status_code=400, detail=(message))
 
 
-def upload_video(file) -> None:
+def upload_video(file, filepath: str) -> None:
     try:
         if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
             os.mkdir(config.VIDEO_FILE_DIRECTORY)
         audio = AudioSegment.from_file(file.file, format=config.VIDEO_EXTENSION)
-        audio.export(config.VIDEO_FILEPATH, format=config.VIDEO_EXTENSION)
+        audio.export(filepath, format=config.VIDEO_EXTENSION)
         return
     except Exception as e:
         logger.error(f"Could not upload video {file.filename} because of: {e}")
         raise
 
 
-def upload_video_youtube(link: str) -> None:
+def upload_video_youtube(link: str, filename: str) -> None:
     try:
         if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
             os.mkdir(config.VIDEO_FILE_DIRECTORY)
         yt = YouTube(link)
         stream = yt.streams.filter(only_audio=True).first()
-        stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=config.YOUTUBE_VIDEO_FILENAME)
+        stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=filename)
         return
     except Exception as e:
         logger.error(f"Could not upload youtube video {link} because of: {e}")

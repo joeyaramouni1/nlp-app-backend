@@ -36,11 +36,9 @@ class Config:
         self.VIDEO_FILE_DIRECTORY = "website/video_file"
         self.VIDEO_EXTENSION = "mp4"
         self.AUDIO_EXTENSION = "mp3"
-        self.VIDEO_FILENAME = f"video.{self.AUDIO_EXTENSION}"
-        self.VIDEO_FILEPATH = f"{self.VIDEO_FILE_DIRECTORY}/{self.VIDEO_FILENAME}"
+        self.VIDEO_BASENAME = "video"
         # youtube video to text
-        self.YOUTUBE_VIDEO_FILENAME = f"youtube_video.{self.AUDIO_EXTENSION}"
-        self.YOUTUBE_VIDEO_FILEPATH = f"{self.VIDEO_FILE_DIRECTORY}/{self.YOUTUBE_VIDEO_FILENAME}"
+        self.YOUTUBE_VIDEO_BASENAME = "youtube_video"
         # cookie
         self.COOKIE_KEY = os.getenv("COOKIE_KEY", "access_token")
         self.COOKIE_SAME_SITE = os.getenv("COOKIE_SAME_SITE", "none")
