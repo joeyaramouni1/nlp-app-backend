@@ -3,9 +3,9 @@
   "containerDefinitions": [
     {
       "name": "app-nlp-be",
-      "image": "687701412464.dkr.ecr.us-east-1.amazonaws.com/app-nlp-repo-be",
+      "image": "687701412464.dkr.ecr.us-east-1.amazonaws.com/app-nlp-repo-be:latest",
       "cpu": 1024,
-      "memory": 4096,
+      "memory": 1024,
       "portMappings": [
         {
           "containerPort": 8000,
@@ -127,11 +127,11 @@
   "compatibilities": ["EC2", "FARGATE"],
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "1024",
-  "memory": "4096",
+  "memory": "1024",
   "ephemeralStorage": {
-    "sizeInGiB": 30
+    "sizeInGiB": 21
   },
-  "registeredAt": "2023-05-21T19:49:52.574Z",
+  "registeredAt": "2023-05-21T20:10:24.381Z",
   "registeredBy": "arn:aws:iam::687701412464:user/Joey",
   "tags": []
 }
