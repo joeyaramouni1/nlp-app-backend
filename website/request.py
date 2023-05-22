@@ -16,7 +16,10 @@ class SummarizeRequest(BaseModel):
             )
         elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
             raise HTTPException(
-                status_code=400, detail=(f"Input must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters")
+                status_code=400,
+                detail=(
+                    f"Text Size Limit Exceeded: input must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"
+                ),  # noqa
             )
         return v
 
@@ -47,7 +50,9 @@ class AnswerRequest(BaseModel):
         elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
             raise HTTPException(
                 status_code=400,
-                detail=(f"Context must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"),  # noqa
+                detail=(
+                    f"Text Size Limit Exceeded: context must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"
+                ),  # noqa
             )
         return v
 
@@ -61,7 +66,9 @@ class AnswerRequest(BaseModel):
         elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
             raise HTTPException(
                 status_code=400,
-                detail=(f"Question must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"),  # noqa
+                detail=(
+                    f"Text Size Limit Exceeded: question must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"
+                ),  # noqa
             )
         return v
 

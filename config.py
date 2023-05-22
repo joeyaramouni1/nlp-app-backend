@@ -48,8 +48,8 @@ class Config:
         # openai
         self.OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
         self.CHATGPT_CHARACTERS_LIMIT = 15_000
-        self.WHISPER_SIZE_LIMIT_MB = 25
-        self.WHISPER_SIZE_LIMIT_HOURS = 1
+        self.WHISPER_SIZE_LIMIT_MB = 25 / 3
+        self.WHISPER_SIZE_LIMIT_MINS = 20
 
 
 config = Config()
