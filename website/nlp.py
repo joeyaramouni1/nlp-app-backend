@@ -90,14 +90,12 @@ def video_to_text_whisper(video_path: str) -> str:
     :return: The transcribed text from the video file.
     """
     if get_file_size(video_path) >= config.WHISPER_SIZE_LIMIT_MB:
-        message = f"Video must be less than {config.WHISPER_SIZE_LIMIT_HOURS} hour"
+        message = f"Video Size Limit Exceeded: our app currently supports videos up to approximately {config.WHISPER_SIZE_LIMIT_HOURS} hour in duration"  # noqa
         logger.error(message)
         raise HTTPException(status_code=400, detail=message)
     try:
         audio_file = open(video_path, "rb")
         result = openai.Audio.translate("whisper-1", audio_file)
-        # Delete the temporary wav file
-        # os.remove(video_path)
         return result["text"]
     except Exception as e:
         message = f"Could not convert video to text because of: {e}"
@@ -110,7 +108,7 @@ def upload_video(file, filepath: str) -> None:
         if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
             os.mkdir(config.VIDEO_FILE_DIRECTORY)
         audio = AudioSegment.from_file(file.file, format=config.VIDEO_EXTENSION)
-        audio.export(filepath, format=config.VIDEO_EXTENSION)
+        audio.export(filepath, format=config.VIDEO_EXTENSION, bitrate=config.BITRATE)
         return
     except Exception as e:
         logger.error(f"Could not upload video {file.filename} because of: {e}")
