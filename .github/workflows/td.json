@@ -5,7 +5,7 @@
       "name": "app-nlp-be",
       "image": "687701412464.dkr.ecr.us-east-1.amazonaws.com/app-nlp-repo-be:latest",
       "cpu": 1024,
-      "memory": 1024,
+      "memory": 2048,
       "portMappings": [
         {
           "containerPort": 8000,
@@ -127,7 +127,7 @@
   "compatibilities": ["EC2", "FARGATE"],
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "1024",
-  "memory": "1024",
+  "memory": "2048",
   "ephemeralStorage": {
     "sizeInGiB": 21
   },

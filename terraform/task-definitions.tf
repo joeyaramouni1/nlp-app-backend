@@ -4,7 +4,7 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
       name         = "app-nlp-be"
       image        = aws_ecr_repository.nlp_repo_be.repository_url
       cpu          = 1024
-      memory       = 1024
+      memory       = 2048
       essential    = true
       portMappings = [
         {
@@ -52,7 +52,7 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
   }
 
   cpu                = "1024"
-  memory             = "1024"
+  memory             = "2048"
   network_mode       = "awsvpc"
   task_role_arn      = "arn:aws:iam::687701412464:role/ecsTaskExecutionRole"
   execution_role_arn = "arn:aws:iam::687701412464:role/ecsTaskExecutionRole"
