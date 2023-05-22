@@ -13,8 +13,8 @@ from website.nlp import (
     video_to_text_whisper,
 )
 from website.request import AnswerRequest, ConvertYoutubeRequest, SummarizeRequest
-from website.utils.security import auth_handler
 from website.utils.generate_name import generate_unique_name
+from website.utils.security import auth_handler
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
