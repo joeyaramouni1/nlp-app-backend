@@ -27,13 +27,15 @@ def get_completion(prompt: str, role: str = "user", model: str = "gpt-3.5-turbo"
 
 def summarization(summarize_request: SummarizeRequest) -> str:
     try:
+        input = summarize_request.input
+        text = input[: config.CHATGPT_CHARACTERS_LIMIT] if len(input) > config.CHATGPT_CHARACTERS_LIMIT else input
         prompt = f"""
         Your task is to generate a short summary of a text.
 
         Summarize the text below, delimited by triple \
         backticks in {summarize_request.sentences} sentence(s).
 
-        Review: ```{summarize_request.input}```
+        Review: ```{text}```
         """
         return get_completion(prompt)
     except Exception as e:
@@ -44,21 +46,43 @@ def summarization(summarize_request: SummarizeRequest) -> str:
 
 def q_and_a(answer_request: AnswerRequest) -> str:
     try:
-        prompt = f"""
+        text_input = answer_request.text_input
+        question_input = answer_request.question_input
+        default_message = "No answer found."
+        prompt_template = """
         Your task is to answer a question from a text.
         The text will be given below in double backticks.
         The question will be given below in triple backticks.
 
-        Here is the text: ``{answer_request.text_input}``
-        Here is the question: ```{answer_request.question_input}```
+        Here is the text: ``{text}``
+        Here is the question: ```{question}``
 
         If the text does not contain the answer to the question, \
-        then simply write \"No answer found.\"
+        then simply write "{default_message}"
         -------------------------------------------------------------
-        Otherwise if the text contains the answer to the question, \
-        then give a short 3 sentences summary of the answer.
+        Otherwise, if the text contains the answer to the question, \
+        then give a short 3-sentence summary of the answer.
         """
-        return get_completion(prompt)
+
+        if len(text_input) > config.CHATGPT_CHARACTERS_LIMIT:
+            chunk_size = config.CHATGPT_CHARACTERS_LIMIT
+            num_chunks = len(text_input) // chunk_size
+            remainder = len(text_input) % chunk_size
+
+            chunks = [text_input[i * chunk_size : (i + 1) * chunk_size] for i in range(num_chunks)]
+            if remainder > 0:
+                chunks.append(text_input[-remainder:])
+            for idx, chunk in enumerate(chunks):
+                print(idx)
+                prompt = prompt_template.format(text=chunk, question=question_input, default_message=default_message)
+                answer = get_completion(prompt)
+                if default_message not in answer:
+                    return answer
+            return default_message
+        else:
+            prompt = prompt_template.format(text=text_input, question=question_input, default_message=default_message)
+            return get_completion(prompt)
+
     except Exception as e:
         message = f"Could not answer the question because of: {e}"
         logger.error(message)
