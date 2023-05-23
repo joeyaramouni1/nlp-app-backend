@@ -1,7 +1,7 @@
 import logging
 import os
 
-from fastapi import APIRouter, Depends, UploadFile
+from fastapi import APIRouter, UploadFile
 
 from config import config
 from website import response
@@ -14,7 +14,6 @@ from website.nlp import (
 )
 from website.request import AnswerRequest, ConvertYoutubeRequest, SummarizeRequest
 from website.utils.generate_name import generate_unique_name
-from website.utils.security import auth_handler
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
