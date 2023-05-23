@@ -53,8 +53,8 @@ class AnswerRequest(BaseModel):
         #     raise HTTPException(
         #         status_code=400,
         #         detail=(
-        #             f"Text Size Limit Exceeded: context must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"
-        #         ),  # noqa
+        #             f"Text Size Limit Exceeded: context must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"   # noqa
+        #         )
         #     )
         return v
 
