@@ -1,5 +1,6 @@
 import logging
 
+import rollbar
 from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
@@ -11,6 +12,8 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
+
+rollbar.init(config.ROLLBAR_TOKEN, environment=config.ENVIRONMENT)
 
 app = FastAPI()
 

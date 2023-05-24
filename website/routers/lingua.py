@@ -1,7 +1,6 @@
 import logging
 import os
 
-import rollbar
 from fastapi import APIRouter, UploadFile
 from rollbar.contrib.fastapi import add_to as rollbar_add_to
 
@@ -20,7 +19,6 @@ from website.utils.generate_name import generate_unique_name
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-rollbar.init(config.ROLLBAR_TOKEN, environment=config.ENVIRONMENT)
 rollbar_add_to(router)
 
 
