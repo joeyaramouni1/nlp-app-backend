@@ -978,6 +978,18 @@ idna = {version = "*", optional = true, markers = "extra == \"idna2008\""}
 idna2008 = ["idna"]
 
 [[package]]
+name = "rollbar"
+version = "0.16.3"
+description = "Easy and powerful exception tracking with Rollbar. Send messages and exceptions with arbitrary context, get back aggregates, and debug production issues quickly."
+category = "main"
+optional = false
+python-versions = "*"
+
+[package.dependencies]
+requests = {version = ">=0.12.1", markers = "python_version >= \"3.6\""}
+six = ">=1.9.0"
+
+[[package]]
 name = "roundrobin"
 version = "0.0.4"
 description = "Collection of roundrobin utilities"
@@ -1199,7 +1211,7 @@ testing = ["coverage (>=5.0.3)", "zope.event", "zope.testing"]
 [metadata]
 lock-version = "1.1"
 python-versions = ">=3.9.4,<3.11"
-content-hash = "72379cd2384d420268f98711a98128318c8fc0614b862f54c5b1d9ee5256358b"
+content-hash = "6f422063895c58378812f4af92c9505b72bebd79cda3616aaa0daa307f83ac99"
 
 [metadata.files]
 aiohttp = []
@@ -1454,6 +1466,7 @@ pywin32 = []
 pyzmq = []
 requests = []
 rfc3986 = []
+rollbar = []
 roundrobin = []
 six = [
     {file = "six-1.16.0-py2.py3-none-any.whl", hash = "sha256:8abb2f1d86890a2dfb989f9a77cfcfd3e47c2a354b01111771326f8aa26e0254"},

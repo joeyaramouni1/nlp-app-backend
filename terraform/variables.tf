@@ -68,3 +68,8 @@ variable "COOKIE_SECURE" {
 variable "OPENAI_API_KEY" {
   type = string
 }
+
+# rollbar
+variable "ROLLBAR_TOKEN" {
+  type = string
+}

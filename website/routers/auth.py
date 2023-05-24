@@ -3,6 +3,7 @@ from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
+from rollbar.contrib.fastapi import add_to as rollbar_add_to
 from sqlalchemy.orm import Session
 
 from config import config
@@ -14,6 +15,8 @@ from ..sql_app import crud, schemas
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
+
+rollbar_add_to(router)
 
 
 @router.post("/users/signup/", status_code=200)

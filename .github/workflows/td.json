@@ -70,6 +70,10 @@
         {
           "name": "RDS_USERNAME",
           "value": "admin"
+        },
+        {
+          "name": "ROLLBAR_TOKEN",
+          "value": "3d0305e901cc4834ad717a76c4e8376c"
         }
       ],
       "mountPoints": [],
