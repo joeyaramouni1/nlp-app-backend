@@ -1,15 +1,21 @@
 import logging
 
+import rollbar
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
+from rollbar.contrib.fastapi import add_to as rollbar_add_to
 from sqlalchemy.orm import Session
 
+from config import config
 from website.sql_app import crud, schemas
 from website.utils.db_helper import get_db
 from website.utils.security import auth_handler
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
+
+rollbar.init(config.ROLLBAR_TOKEN, environment=config.ENVIRONMENT)
+rollbar_add_to(router)
 
 
 @router.post("/users/items/")
