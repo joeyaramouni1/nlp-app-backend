@@ -42,6 +42,8 @@ resource "aws_ecs_task_definition" "nlp_td_be" {
         { name = "COOKIE_SECURE", value = var.COOKIE_SECURE },
         # openai
         { name = "OPENAI_API_KEY", value = var.OPENAI_API_KEY },
+        # rollbar
+        { name = "ROLLBAR_TOKEN", value = var.ROLLBAR_TOKEN },
       ]
     }
   ])

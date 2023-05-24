@@ -50,6 +50,8 @@ class Config:
         self.CHATGPT_CHARACTERS_LIMIT = 15_000
         self.WHISPER_SIZE_LIMIT_MB = 25 / 3
         self.WHISPER_SIZE_LIMIT_MINS = 20
+        # rollbar
+        self.ROLLBAR_TOKEN = os.getenv("ROLLBAR_TOKEN")
 
 
 config = Config()
