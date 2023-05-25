@@ -9,7 +9,6 @@ RUN apt-get update && apt-get install -y ffmpeg curl
 RUN pip3 install poetry==1.3.2
 RUN poetry config virtualenvs.create false
 RUN poetry install
-RUN pip3 install git+https://github.com/joeyaramouni1/pytube.git@master
 
 COPY . . 
 
