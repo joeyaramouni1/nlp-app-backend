@@ -7,10 +7,10 @@ from rollbar.contrib.fastapi import add_to as rollbar_add_to
 from config import config
 from website import response
 from website.nlp import (
+    YouTubeVideoDownloader,
     q_and_a,
     summarization,
     upload_video,
-    upload_video_youtube,
     video_to_text_whisper,
 )
 from website.request import AnswerRequest, ConvertYoutubeRequest, SummarizeRequest
@@ -18,6 +18,8 @@ from website.utils.generate_name import generate_unique_name
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
+
+youtube_uploader = YouTubeVideoDownloader()
 
 rollbar_add_to(router)
 
@@ -68,7 +70,7 @@ def convert_youtube(request: ConvertYoutubeRequest):
         config.VIDEO_FILE_DIRECTORY, config.YOUTUBE_VIDEO_BASENAME, config.AUDIO_EXTENSION
     )
     try:
-        upload_video_youtube(request.link, filename)
+        youtube_uploader.download(request.link, filename)
         logger.info(f"Successfully uploaded video: {request.link}")
         convert = video_to_text_whisper(filepath)
         logger.info(f"Successfully converted video: {request.link}")

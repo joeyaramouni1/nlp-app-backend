@@ -1,6 +1,7 @@
 import logging
 import os
 import re
+from urllib.parse import urlparse
 
 import openai
 from fastapi import HTTPException
@@ -139,14 +140,26 @@ def upload_video(file, filepath: str) -> None:
         raise
 
 
-def upload_video_youtube(link: str, filename: str) -> None:
-    try:
+class YouTubeVideoDownloader:
+    def __init__(self):
         if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
             os.mkdir(config.VIDEO_FILE_DIRECTORY)
-        yt = YouTube(link)
-        stream = yt.streams.filter(only_audio=True).first()
-        stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=filename)
-        return
-    except Exception as e:
-        logger.error(f"Could not upload youtube video {link} because of: {e}")
-        raise
+
+    def convert_url(self, url):
+        if "youtu.be" in url:
+            parsed_url = urlparse(url)
+            video_id = parsed_url.path.lstrip("/")
+            new_url = f"https://www.youtube.com/watch?v={video_id}"
+            return new_url
+        else:
+            return url
+
+    def download(self, link: str, filename: str) -> None:
+        try:
+            link = self.convert_url(link)
+            yt = YouTube(link)
+            stream = yt.streams.filter(only_audio=True).first()
+            stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=filename)
+        except Exception as e:
+            logger.error(f"Could not download youtube video {link} because of: {e}")
+            raise
