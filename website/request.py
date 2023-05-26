@@ -14,14 +14,14 @@ class SummarizeRequest(BaseModel):
             raise HTTPException(
                 status_code=400, detail=(f"Input must be more than {config.SUMMARY_MIN_LENGTH} characters")
             )
-        # # we are sending a request to the api with a text up to the size limit
-        # elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
-        #     raise HTTPException(
-        #         status_code=400,
-        #         detail=(
-        #             f"Text Size Limit Exceeded: input must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"
-        #         ),  # noqa
-        #     )
+        # we are sending a request to the api with a text up to the size limit
+        elif len(v) >= config.CONTEXT_MAX_LENGTH:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Text Size Limit Exceeded: input must be less than {config.CONTEXT_MAX_LENGTH} characters"
+                ),  # noqa
+            )
         return v
 
     @validator("sentences")
@@ -48,14 +48,14 @@ class AnswerRequest(BaseModel):
                 status_code=400,
                 detail=(f"Context must be more than {config.CONTEXT_MIN_LENGTH} characters"),  # noqa
             )
-        # # we are truncating the context into multiple chunks and sending different api request
-        # elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
-        #     raise HTTPException(
-        #         status_code=400,
-        #         detail=(
-        #             f"Text Size Limit Exceeded: context must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"   # noqa
-        #         )
-        #     )
+        # we are truncating the context into multiple chunks and sending different api request
+        elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Text Size Limit Exceeded: context must be less than {config.CONTEXT_MAX_LENGTH} characters"  # noqa
+                ),
+            )
         return v
 
     @validator("question_input")
