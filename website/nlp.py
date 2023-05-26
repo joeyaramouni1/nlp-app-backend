@@ -140,12 +140,12 @@ def upload_video(file, filepath: str) -> None:
         raise
 
 
-class YouTubeVideoUploader:
+class YouTubeVideoDownloader:
     def __init__(self):
         if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
             os.mkdir(config.VIDEO_FILE_DIRECTORY)
 
-    def convert_youtube_url(self, url):
+    def convert_url(self, url):
         if "youtu.be" in url:
             parsed_url = urlparse(url)
             video_id = parsed_url.path.lstrip("/")
@@ -154,12 +154,12 @@ class YouTubeVideoUploader:
         else:
             return url
 
-    def upload_video_youtube(self, link: str, filename: str) -> None:
+    def download(self, link: str, filename: str) -> None:
         try:
-            link = self.convert_youtube_url(link)
+            link = self.convert_url(link)
             yt = YouTube(link)
             stream = yt.streams.filter(only_audio=True).first()
             stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=filename)
         except Exception as e:
-            logger.error(f"Could not upload youtube video {link} because of: {e}")
+            logger.error(f"Could not download youtube video {link} because of: {e}")
             raise

@@ -121,7 +121,7 @@
 #         raise
 
 
-# def upload_video_youtube(link: str) -> None:
+# def download(link: str) -> None:
 #     try:
 #         if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
 #             os.mkdir(config.VIDEO_FILE_DIRECTORY)
@@ -130,7 +130,7 @@
 #         stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=config.YOUTUBE_VIDEO_FILENAME)
 #         return
 #     except Exception as e:
-#         logger.error(f"Could not upload youtube video {link} because of: {e}")
+#         logger.error(f"Could not download youtube video {link} because of: {e}")
 #         raise
 
 
