@@ -24,6 +24,8 @@ class Config:
         self.ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000")
         # sqlite
         self.SQLITE_DATABASE_URL = "sqlite:///./sql_app.db"
+        # text analysis
+        self.CONTEXT_MAX_LENGTH = 100_000
         # summarization
         self.SUMMARY_MIN_LENGTH = 15
         self.MIN_SENTENCES = 1
