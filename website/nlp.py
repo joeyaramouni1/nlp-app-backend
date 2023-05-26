@@ -1,6 +1,7 @@
 import logging
 import os
 import re
+from urllib.parse import urlparse
 
 import openai
 from fastapi import HTTPException
@@ -139,10 +140,22 @@ def upload_video(file, filepath: str) -> None:
         raise
 
 
+def convert_youtube_url(url):
+    if "youtu.be" in url:
+        parsed_url = urlparse(url)
+        video_id = parsed_url.path.lstrip("/")
+        breakpoint()
+        new_url = f"https://www.youtube.com/watch?v={video_id}"
+        return new_url
+    else:
+        return url
+
+
 def upload_video_youtube(link: str, filename: str) -> None:
     try:
         if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
             os.mkdir(config.VIDEO_FILE_DIRECTORY)
+        link = convert_youtube_url(link)
         yt = YouTube(link)
         stream = yt.streams.filter(only_audio=True).first()
         stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=filename)
