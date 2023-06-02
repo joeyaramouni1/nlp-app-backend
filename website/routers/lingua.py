@@ -1,7 +1,7 @@
 import logging
 import os
 
-from fastapi import APIRouter, HTTPException, UploadFile
+from fastapi import APIRouter, UploadFile
 from rollbar.contrib.fastapi import add_to as rollbar_add_to
 
 from config import config
@@ -35,7 +35,7 @@ def summarize(request: SummarizeRequest):
     except Exception as e:
         message = f"Error occurred while summarizing text: {short_text}..., Error: {str(e)}"
         logger.error(message)
-        raise HTTPException(status_code=400, detail=(message))
+        raise
 
 
 @router.post("/answer", status_code=200)
@@ -47,7 +47,7 @@ def answer(request: AnswerRequest):
     except Exception as e:
         message = f"Error occurred while answering question: {request.question_input}, Error: {str(e)}"
         logger.error(message)
-        raise HTTPException(status_code=400, detail=(message))
+        raise
 
 
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
@@ -64,7 +64,7 @@ def convert(file: UploadFile):
         message = f"Error occurred while converting video: {file.filename}, Error: {str(e)}"
         logger.error(message)
         os.remove(filepath) if os.path.exists(filepath) else None
-        raise HTTPException(status_code=400, detail=(message))
+        raise
 
 
 @router.post("/upload_youtube", status_code=200, response_model=response.ConvertResponse)
@@ -83,4 +83,4 @@ def convert_youtube(request: ConvertYoutubeRequest):
         message = f"Error occurred while converting video: {request.link}, Error: {str(e)}"
         logger.error(message)
         os.remove(filepath) if os.path.exists(filepath) else None
-        raise HTTPException(status_code=400, detail=(message))
+        raise
