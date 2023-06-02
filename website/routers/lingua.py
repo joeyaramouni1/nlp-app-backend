@@ -1,6 +1,5 @@
 import logging
 import os
-from lib2to3.pytree import Base
 
 from fastapi import APIRouter, UploadFile
 from rollbar.contrib.fastapi import add_to as rollbar_add_to
