@@ -4,7 +4,6 @@ import re
 from urllib.parse import urlparse
 
 import openai
-from fastapi import HTTPException
 from pydub import AudioSegment
 from pytube import YouTube
 
@@ -42,7 +41,7 @@ def summarization(summarize_request: SummarizeRequest) -> str:
     except Exception as e:
         message = f"Could not summarize the text because of: {e}"
         logger.error(message)
-        raise HTTPException(status_code=400, detail=message)
+        raise
 
 
 def q_and_a(answer_request: AnswerRequest) -> str:
@@ -87,7 +86,7 @@ def q_and_a(answer_request: AnswerRequest) -> str:
     except Exception as e:
         message = f"Could not answer the question because of: {e}"
         logger.error(message)
-        raise HTTPException(status_code=400, detail=message)
+        raise
 
 
 def allowed_file(filename: str) -> bool:
@@ -117,7 +116,7 @@ def video_to_text_whisper(video_path: str) -> str:
     if get_file_size(video_path) >= config.WHISPER_SIZE_LIMIT_MB:
         message = f"Video Size Limit Exceeded: video must be less than approximately {config.WHISPER_SIZE_LIMIT_MINS} min"  # noqa
         logger.error(message)
-        raise HTTPException(status_code=400, detail=message)
+        raise
     try:
         audio_file = open(video_path, "rb")
         result = openai.Audio.translate("whisper-1", audio_file)
@@ -125,7 +124,7 @@ def video_to_text_whisper(video_path: str) -> str:
     except Exception as e:
         message = f"Could not convert video to text because of: {e}"
         logger.error(message)
-        raise HTTPException(status_code=400, detail=(message))
+        raise 
 
 
 def upload_video(file, filepath: str) -> None:
@@ -138,7 +137,7 @@ def upload_video(file, filepath: str) -> None:
     except Exception as e:
         message = f"Could not upload video {file.filename} because of: {e}"
         logger.error(message)
-        raise HTTPException(status_code=400, detail=(message))
+        raise
 
 
 class YouTubeVideoDownloader:
@@ -164,4 +163,4 @@ class YouTubeVideoDownloader:
         except Exception as e:
             message = f"Could not download youtube video {link} because of: {e}"
             logger.error(message)
-            raise HTTPException(status_code=400, detail=(message))
+            raise
