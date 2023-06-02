@@ -4,6 +4,7 @@ import re
 from urllib.parse import urlparse
 
 import openai
+from fastapi import HTTPException
 from pydub import AudioSegment
 from pytube import YouTube
 
@@ -41,7 +42,7 @@ def summarization(summarize_request: SummarizeRequest) -> str:
     except Exception as e:
         message = f"Could not summarize the text because of: {e}"
         logger.error(message)
-        raise
+        raise HTTPException(status_code=400, detail=(message))
 
 
 def q_and_a(answer_request: AnswerRequest) -> str:
@@ -86,7 +87,7 @@ def q_and_a(answer_request: AnswerRequest) -> str:
     except Exception as e:
         message = f"Could not answer the question because of: {e}"
         logger.error(message)
-        raise
+        raise HTTPException(status_code=400, detail=(message))
 
 
 def allowed_file(filename: str) -> bool:
@@ -124,7 +125,7 @@ def video_to_text_whisper(video_path: str) -> str:
     except Exception as e:
         message = f"Could not convert video to text because of: {e}"
         logger.error(message)
-        raise
+        raise HTTPException(status_code=400, detail=(message))
 
 
 def upload_video(file, filepath: str) -> None:
@@ -137,7 +138,7 @@ def upload_video(file, filepath: str) -> None:
     except Exception as e:
         message = f"Could not upload video {file.filename} because of: {e}"
         logger.error(message)
-        raise
+        raise HTTPException(status_code=400, detail=(message))
 
 
 class YouTubeVideoDownloader:
@@ -161,6 +162,7 @@ class YouTubeVideoDownloader:
             stream = yt.streams.filter(only_audio=True).first()
             stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=filename)
         except Exception as e:
-            message = f"Could not download youtube video {link} because of: {e}"
-            logger.error(message)
-            raise
+            logger.error(f"Could not download youtube video {link} because of: {e}")
+            raise HTTPException(
+                status_code=400, detail="Sorry, we cannot to convert this YouTube video. Please select another video."
+            )
