@@ -124,7 +124,7 @@ def video_to_text_whisper(video_path: str) -> str:
     except Exception as e:
         message = f"Could not convert video to text because of: {e}"
         logger.error(message)
-        raise 
+        raise
 
 
 def upload_video(file, filepath: str) -> None:
