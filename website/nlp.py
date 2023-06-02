@@ -136,8 +136,9 @@ def upload_video(file, filepath: str) -> None:
         audio.export(filepath, format=config.VIDEO_EXTENSION, bitrate=config.BITRATE)
         return
     except Exception as e:
-        logger.error(f"Could not upload video {file.filename} because of: {e}")
-        raise
+        message = f"Could not upload video {file.filename} because of: {e}"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=(message))
 
 
 class YouTubeVideoDownloader:
@@ -161,5 +162,6 @@ class YouTubeVideoDownloader:
             stream = yt.streams.filter(only_audio=True).first()
             stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=filename)
         except Exception as e:
-            logger.error(f"Could not download youtube video {link} because of: {e}")
-            raise
+            message = f"Could not download youtube video {link} because of: {e}"
+            logger.error(message)
+            raise HTTPException(status_code=400, detail=(message))

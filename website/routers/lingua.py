@@ -1,7 +1,7 @@
 import logging
 import os
 
-from fastapi import APIRouter, UploadFile
+from fastapi import APIRouter, HTTPException, UploadFile
 from rollbar.contrib.fastapi import add_to as rollbar_add_to
 
 from config import config
@@ -33,8 +33,9 @@ def summarize(request: SummarizeRequest):
         logger.info(f"Successfully summarized text: {short_text}...")
         return response.SummarizeResponse(summary=summary)
     except Exception as e:
-        logger.error(f"Error occurred while summarizing text: {short_text}..., Error: {str(e)}")
-        raise
+        message = f"Error occurred while summarizing text: {short_text}..., Error: {str(e)}"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=(message))
 
 
 @router.post("/answer", status_code=200)
@@ -44,8 +45,9 @@ def answer(request: AnswerRequest):
         logger.info(f"Successfully answered question: {request.question_input}")
         return {"answer": answer}
     except Exception as e:
-        logger.error(f"Error occurred while answering question: {request.question_input}, Error: {str(e)}")
-        raise
+        message = f"Error occurred while answering question: {request.question_input}, Error: {str(e)}"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=(message))
 
 
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
@@ -59,9 +61,10 @@ def convert(file: UploadFile):
         os.remove(filepath) if os.path.exists(filepath) else None
         return response.ConvertResponse(convert=convert)
     except Exception as e:
-        logger.error(f"Error occurred while converting video: {file.filename}, Error: {str(e)}")
+        message = f"Error occurred while converting video: {file.filename}, Error: {str(e)}"
+        logger.error(message)
         os.remove(filepath) if os.path.exists(filepath) else None
-        raise
+        raise HTTPException(status_code=400, detail=(message))
 
 
 @router.post("/upload_youtube", status_code=200, response_model=response.ConvertResponse)
@@ -77,6 +80,7 @@ def convert_youtube(request: ConvertYoutubeRequest):
         os.remove(filepath) if os.path.exists(filepath) else None
         return response.ConvertResponse(convert=convert)
     except Exception as e:
-        logger.error(f"Error occurred while converting video: {request.link}, Error: {str(e)}")
+        message = f"Error occurred while converting video: {request.link}, Error: {str(e)}"
+        logger.error(message)
         os.remove(filepath) if os.path.exists(filepath) else None
-        raise
+        raise HTTPException(status_code=400, detail=(message))
