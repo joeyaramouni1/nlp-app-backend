@@ -164,5 +164,6 @@ class YouTubeVideoDownloader:
         except Exception as e:
             logger.error(f"Could not download youtube video {link} because of: {e}")
             raise HTTPException(
-                status_code=400, detail="Sorry, we cannot convert this YouTube video. Please select another video."
+                status_code=400,
+                detail="Sorry, we cannot convert this YouTube video. We are actively working to fix this issue. Please select another video for now.",  # noqa
             )
