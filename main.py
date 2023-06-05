@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from starlette.middleware.cors import CORSMiddleware
 
 from config import config
-from website.routers import auth, health, items, lingua
+from website.routers import auth, feedback, health, items, lingua
 
 logging.basicConfig(
     level=config.LOG_LEVEL, format="%(asctime)s %(levelname)s: %(message)s", datefmt="%Y-%m-%d %H:%M:%S"
@@ -40,3 +40,6 @@ app.include_router(items.router)
 
 logger.info("Including lingua router...")
 app.include_router(lingua.router)
+
+logger.info("Including feedback router...")
+app.include_router(feedback.router)
