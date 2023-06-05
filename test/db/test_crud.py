@@ -102,7 +102,7 @@ def test_create_user_feedback(db: Session, user_db):
     # execute function
     created_feedback = crud.create_user_feedback(db, feedback_create, user_id=user_db.id)
     # check the data
-    assert created_feedback.content == feedback_data['content']
+    assert created_feedback.content == feedback_data["content"]
     assert created_feedback.user_id == user_db.id
     # clean up: remove the created feedback from the database
     db.delete(created_feedback)
