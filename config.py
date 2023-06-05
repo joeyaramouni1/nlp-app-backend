@@ -42,6 +42,8 @@ class Config:
         self.VIDEO_BASENAME = "video"
         # youtube video to text
         self.YOUTUBE_VIDEO_BASENAME = "youtube_video"
+        # feedback
+        self.FEEDBACK_MAX_LENGTH = 500
         # cookie
         self.COOKIE_KEY = os.getenv("COOKIE_KEY", "access_token")
         self.COOKIE_SAME_SITE = os.getenv("COOKIE_SAME_SITE", "none")
