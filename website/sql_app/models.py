@@ -1,4 +1,13 @@
-from sqlalchemy import TEXT, Boolean, Column, ForeignKey, Integer, String
+from sqlalchemy import (
+    TEXT,
+    Boolean,
+    Column,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    func,
+)
 from sqlalchemy.orm import relationship
 
 from .database import Base, engine
@@ -13,6 +22,7 @@ class User(Base):
     is_active = Column(Boolean, default=True)
 
     items = relationship("Item", back_populates="owner")
+    feedbacks = relationship("Feedback", back_populates="user")
 
 
 class Item(Base):
@@ -30,6 +40,17 @@ class Item(Base):
 
     def get_description(self):
         return {"id": self.id, "title": self.title, "description": self.description, "owner_id": self.owner_id}
+
+
+class Feedback(Base):
+    __tablename__ = "feedback"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    content = Column(TEXT(length=64_000))
+    timestamp = Column(DateTime(timezone=True), server_default=func.now())
+
+    user = relationship("User", back_populates="feedbacks")
 
 
 Base.metadata.create_all(bind=engine)

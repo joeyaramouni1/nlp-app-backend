@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta
-from typing import Union
+from typing import Optional, Union
 
 import jwt
 from fastapi import HTTPException, Request
@@ -35,6 +35,13 @@ class AuthHandler:
     def authenticate_user(self, request: Request) -> int:
         token = request.cookies.get("access_token")
         return self.decode_token(token)
+
+    def optional_authenticate_user(self, request: Request) -> Optional[int]:
+        token = request.cookies.get("access_token")
+        if token:
+            return self.decode_token(token)
+        else:
+            return None
 
 
 auth_handler = AuthHandler()
