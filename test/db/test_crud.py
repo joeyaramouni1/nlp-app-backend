@@ -93,3 +93,17 @@ def test_remove_user_item(db: Session, user_db, user_item):
     assert db_item_from_db is None
     db.delete(user_db)
     db.commit()
+
+
+def test_create_user_feedback(db: Session, user_db):
+    # prepare data
+    feedback_data = {"content": "Test feedback content"}
+    feedback_create = schemas.FeedbackCreate(**feedback_data)
+    # execute function
+    created_feedback = crud.create_user_feedback(db, feedback_create, user_id=user_db.id)
+    # check the data
+    assert created_feedback.content == feedback_data['content']
+    assert created_feedback.user_id == user_db.id
+    # clean up: remove the created feedback from the database
+    db.delete(created_feedback)
+    db.commit()
