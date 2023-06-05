@@ -61,3 +61,7 @@ class User(UserBase):
 
 class TokenData(BaseModel):
     token: str
+
+
+class FeedbackCreate(BaseModel):
+    content: str
