@@ -1,3 +1,5 @@
+from typing import Optional
+
 from sqlalchemy.orm import Session
 
 from website.utils.security import auth_handler
@@ -49,3 +51,11 @@ def remove_user_item(db: Session, item_id: int, user_id: int):
         db.commit()
         return {"message": "Item deleted successfully"}
     return {"error": "Item not found"}
+
+
+def create_user_feedback(db: Session, feedback: schemas.FeedbackCreate, user_id: Optional[int] = None):
+    db_feedback = models.Feedback(**feedback.dict(), user_id=user_id)
+    db.add(db_feedback)
+    db.commit()
+    db.refresh(db_feedback)
+    return db_feedback
