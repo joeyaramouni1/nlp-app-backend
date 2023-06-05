@@ -1,7 +1,9 @@
 import re
 from typing import List, Union
 
-from pydantic import BaseModel, EmailStr, validator
+from pydantic import BaseModel, EmailStr, Field, validator
+
+from config import config
 
 
 class ItemBase(BaseModel):
@@ -64,4 +66,4 @@ class TokenData(BaseModel):
 
 
 class FeedbackCreate(BaseModel):
-    content: str
+    content: str = Field(..., max_length=config.FEEDBACK_MAX_LENGTH)
