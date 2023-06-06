@@ -115,9 +115,9 @@ def video_to_text_whisper(video_path: str) -> str:
     :return: The transcribed text from the video file.
     """
     if get_file_size(video_path) >= config.WHISPER_SIZE_LIMIT_MB:
-        message = f"Video Size Limit Exceeded: video must be less than approximately {config.WHISPER_SIZE_LIMIT_MINS} min"  # noqa
+        message = f"Video Size Limit Exceeded: video must be less than approximately {config.WHISPER_SIZE_LIMIT_MINS} mins"  # noqa
         logger.error(message)
-        raise
+        raise HTTPException(status_code=400, detail=message)
     try:
         audio_file = open(video_path, "rb")
         result = openai.Audio.translate("whisper-1", audio_file)
