@@ -49,7 +49,7 @@ class AnswerRequest(BaseModel):
                 detail=(f"Context must be more than {config.CONTEXT_MIN_LENGTH} characters"),  # noqa
             )
         # we are truncating the context into multiple chunks and sending different api request
-        elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
+        elif len(v) >= config.CONTEXT_MAX_LENGTH:
             raise HTTPException(
                 status_code=400,
                 detail=(
@@ -65,11 +65,11 @@ class AnswerRequest(BaseModel):
                 status_code=400,
                 detail=(f"Question must be more than {config.QUESTION_MIN_LENGTH} characters"),  # noqa
             )
-        elif len(v) >= config.CHATGPT_CHARACTERS_LIMIT:
+        elif len(v) >= config.CONTEXT_MAX_LENGTH:
             raise HTTPException(
                 status_code=400,
                 detail=(
-                    f"Text Size Limit Exceeded: question must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"
+                    f"Text Size Limit Exceeded: question must be less than {config.CONTEXT_MAX_LENGTH} characters"
                 ),  # noqa
             )
         return v

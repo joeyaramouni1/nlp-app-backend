@@ -24,7 +24,7 @@ def test_answer_text_input_validator_valid():
 
 
 def test_answer_text_input_validator_invalid():
-    text_input = "a" * (config.CHATGPT_CHARACTERS_LIMIT + 1)
+    text_input = "a" * (config.CONTEXT_MAX_LENGTH + 1)
     with pytest.raises(HTTPException) as exception:
         AnswerRequest(text_input=text_input, question_input="This is a test question input")
     assert str(exception.value.detail) == (
@@ -39,9 +39,9 @@ def test_answer_question_input_validator_valid():
 
 
 def test_question_input_validator_invalid():
-    question_input = "a" * (config.CHATGPT_CHARACTERS_LIMIT + 1)
+    question_input = "a" * (config.CONTEXT_MAX_LENGTH + 1)
     with pytest.raises(HTTPException) as exception:
         AnswerRequest(text_input="This is a test text input", question_input=question_input)
     assert str(exception.value.detail) == (
-        f"Text Size Limit Exceeded: question must be less than {config.CHATGPT_CHARACTERS_LIMIT} characters"
+        f"Text Size Limit Exceeded: question must be less than {config.CONTEXT_MAX_LENGTH} characters"
     )

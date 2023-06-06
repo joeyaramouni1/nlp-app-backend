@@ -15,7 +15,7 @@ class AnswerUser(FastHttpUser):
 
     def on_start(self):
         self.token = self.generate_token()
-        self.context_ = fake.text(max_nb_chars=config.CHATGPT_CHARACTERS_LIMIT)
+        self.context_ = fake.text(max_nb_chars=config.CONTEXT_MAX_LENGTH)
 
     def generate_token(self):
         return encode_token(
@@ -28,7 +28,7 @@ class AnswerUser(FastHttpUser):
         headers = {"Authorization": f"{self.token}"}
         data = {
             "text_input": self.context_,
-            "question_input": fake.text(max_nb_chars=config.CHATGPT_CHARACTERS_LIMIT),
+            "question_input": fake.text(max_nb_chars=config.CONTEXT_MAX_LENGTH),
         }
 
         self.client.post(
