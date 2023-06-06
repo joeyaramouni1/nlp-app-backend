@@ -2,7 +2,7 @@ import pytest
 from fastapi import HTTPException
 
 from config import config
-from website.request import AnswerRequest, SummarizeRequest
+from website.request import AnswerRequest, ConvertYoutubeRequest, SummarizeRequest
 
 
 def test_summarize_valid_input():
@@ -45,3 +45,35 @@ def test_question_input_validator_invalid():
     assert str(exception.value.detail) == (
         f"Text Size Limit Exceeded: question must be less than {config.CONTEXT_MAX_LENGTH} characters"
     )
+
+
+def test_valid_youtube_link():
+    # Test a valid YouTube link
+    ConvertYoutubeRequest(link="https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+
+
+def test_invalid_youtube_link():
+    # Test an invalid YouTube link
+    with pytest.raises(HTTPException):
+        ConvertYoutubeRequest(link="https://www.notarealwebsite.com")
+
+
+def test_empty_youtube_link():
+    # Test an empty link
+    with pytest.raises(HTTPException):
+        ConvertYoutubeRequest(link="")
+
+
+def test_youtube_link_without_https():
+    # Test a YouTube link without https
+    ConvertYoutubeRequest(link="www.youtube.com/watch?v=dQw4w9WgXcQ")
+
+
+def test_youtube_link_without_www():
+    # Test a YouTube link without www
+    ConvertYoutubeRequest(link="https://youtube.com/watch?v=dQw4w9WgXcQ")
+
+
+def test_youtube_short_link():
+    # Test a short YouTube link
+    ConvertYoutubeRequest(link="https://youtu.be/dQw4w9WgXcQ")

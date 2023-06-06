@@ -1,3 +1,5 @@
+import re
+
 from fastapi import HTTPException
 from pydantic import BaseModel, validator
 
@@ -77,3 +79,13 @@ class AnswerRequest(BaseModel):
 
 class ConvertYoutubeRequest(BaseModel):
     link: str
+
+    @validator("link")
+    def is_youtube_link(cls, v):  # noqa
+        pattern = r"(https?://)?(www\.)?(youtube|youtu|youtube-nocookie)\.(com|be)/"
+        if not re.match(pattern, v):
+            raise HTTPException(
+                status_code=400,
+                detail=(f"Invalid YouTube URL"),  # noqa
+            )
+        return v
