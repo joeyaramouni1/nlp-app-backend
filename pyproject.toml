@@ -24,6 +24,7 @@ locust = "^2.14.2"
 openai = "^0.27.7"
 rollbar = "^0.16.3"
 pytube = {git = "https://github.com/joeyaramouni1/pytube.git"}
+youtube-transcript-api = "^0.6.0"
 
 [tool.poetry.dev-dependencies]
 black = "^22.1.0"
