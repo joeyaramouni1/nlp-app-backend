@@ -7,6 +7,7 @@ import openai
 from fastapi import HTTPException
 from pydub import AudioSegment
 from pytube import YouTube
+from youtube_transcript_api import YouTubeTranscriptApi
 
 from config import config
 from website.request import AnswerRequest, SummarizeRequest
@@ -115,7 +116,7 @@ def video_to_text_whisper(video_path: str) -> str:
     :return: The transcribed text from the video file.
     """
     if get_file_size(video_path) >= config.WHISPER_SIZE_LIMIT_MB:
-        message = f"Video Size Limit Exceeded: video must be less than approximately {config.WHISPER_SIZE_LIMIT_MINS} mins"  # noqa
+        message = f"Videos that are not from YouTube or that does not have YouTube subtitles must be less than approximately {config.WHISPER_SIZE_LIMIT_MINS} mins. We are actively working to increase this limit soon."  # noqa
         logger.error(message)
         raise HTTPException(status_code=400, detail=message)
     try:
@@ -151,13 +152,14 @@ class YouTubeVideoDownloader:
             parsed_url = urlparse(url)
             video_id = parsed_url.path.lstrip("/")
             new_url = f"https://www.youtube.com/watch?v={video_id}"
-            return new_url
+            return new_url, video_id
         else:
-            return url
+            url_parts = url.split("=")
+            return url, url_parts[1] if len(url_parts) > 1 else ""
 
     def download(self, link: str, filename: str) -> None:
         try:
-            link = self.convert_url(link)
+            link, _ = self.convert_url(link)
             yt = YouTube(link)
             stream = yt.streams.filter(only_audio=True).first()
             stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=filename)
@@ -167,3 +169,23 @@ class YouTubeVideoDownloader:
                 status_code=400,
                 detail="Sorry, we cannot convert this YouTube video. We are actively working to fix this issue. Please select another video for now.",  # noqa
             )
+
+    def extract_subtitles(self, link: str, language: str = "en") -> str:
+        try:
+            _, video_id = self.convert_url(link)
+            transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
+            transcript = transcript_list.find_transcript([language])
+
+            transcript_text = ""
+            for line in transcript.fetch():
+                transcript_text += " " + line["text"]
+
+            # Replace newline characters and backslashes with a space
+            transcript_text = transcript_text.replace("\n", " ").replace("\\", " ")
+            # Remove all occurrences of text within square brackets
+            transcript_text = re.sub(r"\[.*?\]", "", transcript_text)
+
+            return transcript_text
+        except Exception as e:
+            logger.error(f"Could not extract subtitles from youtube video {link} because of: {e}")
+            raise
