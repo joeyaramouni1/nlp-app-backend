@@ -1,8 +1,9 @@
 import os
 
+from youtube_transcript_api import TranscriptsDisabled
+
 from config import config
 from website.nlp import YouTubeVideoDownloader
-from youtube_transcript_api import TranscriptsDisabled
 
 youtube_uploader = YouTubeVideoDownloader()
 
