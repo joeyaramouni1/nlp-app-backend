@@ -176,12 +176,11 @@ class YouTubeVideoDownloader:
             transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
             transcript = transcript_list.find_transcript([language])
 
-            transcript_text = ""
-            for line in transcript.fetch():
-                transcript_text += " " + line["text"]
+            lines = [line["text"] for line in transcript.fetch()]
+            transcript_text = " ".join(lines)
 
             # Replace newline characters and backslashes with a space
-            transcript_text = transcript_text.replace("\n", " ").replace("\\", " ")
+            transcript_text = transcript_text.replace("\n", " ")
             # Remove all occurrences of text within square brackets
             transcript_text = re.sub(r"\[.*?\]", "", transcript_text)
 
