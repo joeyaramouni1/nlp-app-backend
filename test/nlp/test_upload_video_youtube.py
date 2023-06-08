@@ -2,6 +2,7 @@ import os
 
 from config import config
 from website.nlp import YouTubeVideoDownloader
+from youtube_transcript_api import TranscriptsDisabled
 
 youtube_uploader = YouTubeVideoDownloader()
 
@@ -37,7 +38,31 @@ def test_convert_url():
 
 
 def test_extract_subtitles():
-    link = "https://www.youtube.com/watch?v=0okuAwqTHs0"  # a video known to have subtitles
-    expected_substring = "MacBook Air for the first time ever in 15 inches."  # a known substring of the subtitles
-    transcript_text = youtube_uploader.extract_subtitles(link)
-    assert expected_substring in transcript_text
+    links_and_substrings = [
+        {
+            "link": "https://www.youtube.com/watch?v=0okuAwqTHs0",
+            "substring": "MacBook Air for the first time ever in 15 inches.",
+        },  # manual english
+        {
+            "link": "https://www.youtube.com/watch?v=1G6zBn-os5c",
+            "substring": "i'm the presidency of mack publications",
+        },  # auto english
+        {
+            "link": "https://www.youtube.com/watch?v=4hN_WSCPvmI",
+            "substring": "en japonés se dice así siniestros irán humo",
+        },  # auto spanish
+    ]
+
+    for item in links_and_substrings:
+        link = item["link"]
+        expected_substring = item["substring"]
+        transcript_text = youtube_uploader.extract_subtitles(link)
+        assert expected_substring in transcript_text, f"Expected substring not found in transcript for {link}"
+
+
+def test_extract_subtitles_no_transcript():
+    link = "https://www.youtube.com/watch?v=2U3I_bqnpBw"  # a video known to not have subtitles
+    try:
+        youtube_uploader.extract_subtitles(link)
+    except Exception as e:
+        assert isinstance(e, TranscriptsDisabled), f"Expected TranscriptsDisabled, but got {type(e)}"
