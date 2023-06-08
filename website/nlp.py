@@ -7,7 +7,7 @@ import openai
 from fastapi import HTTPException
 from pydub import AudioSegment
 from pytube import YouTube
-from youtube_transcript_api import YouTubeTranscriptApi
+from youtube_transcript_api import NoTranscriptFound, YouTubeTranscriptApi
 
 from config import config
 from website.request import AnswerRequest, SummarizeRequest
@@ -174,8 +174,11 @@ class YouTubeVideoDownloader:
         try:
             _, video_id = self.convert_url(link)
             transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
-            transcript = transcript_list.find_transcript([language])
-
+            try:
+                transcript = transcript_list.find_transcript([language])
+            except NoTranscriptFound:
+                for t in transcript_list:
+                    transcript = t
             lines = [line["text"] for line in transcript.fetch()]
             transcript_text = " ".join(lines)
 
