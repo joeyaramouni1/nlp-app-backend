@@ -73,11 +73,20 @@ def convert_youtube(request: ConvertYoutubeRequest):
         config.VIDEO_FILE_DIRECTORY, config.YOUTUBE_VIDEO_BASENAME, config.AUDIO_EXTENSION
     )
     try:
-        youtube_uploader.download(request.link, filename)
-        logger.info(f"Successfully uploaded video: {request.link}")
-        convert = video_to_text_whisper(filepath)
-        logger.info(f"Successfully converted video: {request.link}")
-        os.remove(filepath) if os.path.exists(filepath) else None
+        # Attempt to extract subtitles first
+        try:
+            convert = youtube_uploader.extract_subtitles(request.link)
+            logger.info(f"Successfully extracted subtitles from video: {request.link}")
+        except Exception as e:
+            # If extracting subtitles fails, download the video and convert it using Whisper
+            logger.error(
+                f"Could not extract subtitles from video: {request.link}, Error: {str(e)}. Trying Whisper conversion."
+            )
+            youtube_uploader.download(request.link, filename)
+            logger.info(f"Successfully uploaded video: {request.link}")
+            convert = video_to_text_whisper(filepath)
+            logger.info(f"Successfully converted video: {request.link}")
+            os.remove(filepath) if os.path.exists(filepath) else None
         return response.ConvertResponse(convert=convert)
     except Exception as e:
         message = f"Error occurred while converting video: {request.link}, Error: {str(e)}"
