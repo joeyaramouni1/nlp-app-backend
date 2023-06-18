@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 openai.api_key = config.OPENAI_API_KEY
 
 
-def get_completion(prompt: str, role: str = "user", model: str = "gpt-3.5-turbo") -> str:
+def get_completion(prompt: str, role: str = "user", model: str = "gpt-3.5-turbo-16k") -> str:
     messages = [{"role": role, "content": prompt}]
     response = openai.ChatCompletion.create(
         model=model,
