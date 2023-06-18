@@ -51,7 +51,7 @@ class Config:
         self.COOKIE_SECURE = bool(int(os.getenv("COOKIE_SECURE", False)))
         # openai
         self.OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-        self.CHATGPT_CHARACTERS_LIMIT = 15_000
+        self.CHATGPT_CHARACTERS_LIMIT = 15_000 * 2
         self.WHISPER_SIZE_LIMIT_MB = 25 / 3
         self.WHISPER_SIZE_LIMIT_MINS = 20
         # rollbar
