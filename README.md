@@ -5,10 +5,10 @@
 - Run brew install zsh asdf direnv git openssl readline sqlite3 xz zlib libpq librdkafka
 - Add the below to zshrc file:
 
+```bash
 # python config
-
 for l in bzip2 libpq librdkafka libzip openblas openssl readline sqlite3 xz zlib; do
-\_lib_prefix=$(brew --prefix $l); \
+   _lib_prefix=$(brew --prefix $l); \
    export LDFLAGS="${LDFLAGS} -L${_lib_prefix}/lib"; \
    export CPPFLAGS="${CPPFLAGS} -I${_lib_prefix}/include"; \
    unset _lib_prefix; \
@@ -16,36 +16,29 @@ done;
 export CONFIGURE_OPTS="--with-openssl=$(brew --prefix openssl)"
 
 pipx-install-w-python-ver () {
-\_python_version=$1
+    _python_version=$1
     shift
     _prev_python_version=$(python --version | cut -d" " -f2)
-asdf shell python $_python_version
+    asdf shell python $_python_version
     python --version
     python -m pip install pipx
     python -m pipx install "$@"
-python -m pip freeze | xargs python -m pip uninstall --yes
-asdf shell python $\_prev_python_version
+    python -m pip freeze | xargs python -m pip uninstall --yes
+    asdf shell python $_prev_python_version
 }
 
 #
-
-# local bin
-
-# for easy high precedence tools
-
+#   local bin
+#    for easy high precedence tools
 #
-
 export PATH="$HOME/.local/bin:$PATH"
 
 #
-
-# asdf - should be last entry in .profile so that it places highest precedence on your PATH
-
-# `brew install asdf`
-
+#   asdf - should be last entry in .profile so that it places highest precedence on your PATH
+#    `brew install asdf`
 #
-
 source "$(brew --prefix asdf)/libexec/asdf.sh"
+```
 
 ## Updating an Existing Repo
 
