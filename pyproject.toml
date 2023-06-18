@@ -1,7 +1,7 @@
 [tool.poetry]
-name = "text-analysis-app"
+name = "nlp-app-backend"
 version = "0.1.0"
-description = "Analyze text using NLP"
+description = "Backend of SummarQ"
   authors = ["#JKEA"]
 
 [tool.poetry.dependencies]
