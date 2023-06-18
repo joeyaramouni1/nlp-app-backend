@@ -3,7 +3,11 @@
 ## App Config
 
 - Run:
-  `brew install zsh asdf direnv git openssl readline sqlite3 xz zlib libpq librdkafka `
+
+  ```bash
+  brew install zsh asdf direnv git openssl readline sqlite3 xz zlib libpq librdkafka
+  ```
+
 - Add the below to zshrc file:
 
 ```bash
@@ -43,14 +47,13 @@ source "$(brew --prefix asdf)/libexec/asdf.sh"
 
 ## Updating an Existing Repo
 
-- Update `.drone.yml` based on template
 - Add `Makefile` based on template
 - Run `poetry init` to create `pyproject.toml`, or copy existing file from the template and change the project and version name
 - Add needed dependencies to `pyproject.toml` under `[tool.poetry.dependencies]`
-- copy everything from the template from `[tool.poetry.dev-dependencies]` down and add it into the pyproject toml file
-- run `poetry lock` to create the lock file
-- the `pyproject.toml` should use semantic versioning (semvar) for easy upgrading, e.g. `"pytest" = "^6.2.1"`
-- run `make setup`
+- Copy everything from the template from `[tool.poetry.dev-dependencies]` down and add it into the pyproject toml file
+- Run `poetry lock` to create the lock file
+- The `pyproject.toml` should use semantic versioning (semvar) for easy upgrading, e.g. `"pytest" = "^6.2.1"`
+- Run `make setup`
 - If any of the dependencies fail on `poetry install`, add the needed dependency in the `pyproject.toml` file, remove the existing `poetry.lock` file and run `make setup.uninstall` then `make setup` again
-- run `make format` to take care of any linting
-- push the PR!
+- Run `make format` to take care of any linting
+- Push the PR!
