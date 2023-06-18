@@ -1,8 +1,9 @@
 # nlp-app-backend
 
-## Python Config
+## App Config
 
-- Run brew install zsh asdf direnv git openssl readline sqlite3 xz zlib libpq librdkafka
+- Run:
+  `brew install zsh asdf direnv git openssl readline sqlite3 xz zlib libpq librdkafka `
 - Add the below to zshrc file:
 
 ```bash
