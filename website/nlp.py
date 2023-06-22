@@ -1,7 +1,7 @@
 import logging
 import os
 import re
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import openai
 from fastapi import HTTPException
@@ -148,14 +148,15 @@ class YouTubeVideoDownloader:
             os.mkdir(config.VIDEO_FILE_DIRECTORY)
 
     def convert_url(self, url):
-        if "youtu.be" in url:
-            parsed_url = urlparse(url)
+        parsed_url = urlparse(url)
+        video_id = ""
+        if parsed_url.netloc == "youtu.be":
             video_id = parsed_url.path.lstrip("/")
-            new_url = f"https://www.youtube.com/watch?v={video_id}"
-            return new_url, video_id
         else:
-            url_parts = url.split("=")
-            return url, url_parts[1] if len(url_parts) > 1 else ""
+            query_params = parse_qs(parsed_url.query)
+            video_id = query_params.get("v", [""])[0]
+        new_url = f"https://www.youtube.com/watch?v={video_id}"
+        return new_url, video_id
 
     def download(self, link: str, filename: str) -> None:
         try:
