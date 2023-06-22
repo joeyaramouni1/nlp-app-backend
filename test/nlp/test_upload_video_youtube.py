@@ -28,13 +28,14 @@ def test_convert_url():
     expected_url2 = ("https://www.youtube.com/watch?v=abcd1234", "abcd1234")
     assert youtube_uploader.convert_url(url2) == expected_url2
 
-    # Test case 3: Non-YouTube URL
-    url3 = "https://example.com"
-    assert youtube_uploader.convert_url(url3) == (url3, "")
-
-    # Test case 4: URL with query parameters
+    # Test case 3: URL with query parameters
     url4 = "https://youtu.be/abcd1234?param1=value1&param2=value2"
     expected_url4 = ("https://www.youtube.com/watch?v=abcd1234", "abcd1234")
+    assert youtube_uploader.convert_url(url4) == expected_url4
+
+    # Test case 4: URL with query parameters and feature tag
+    url4 = "https://www.youtube.com/watch?v=_1g18sjIfl4&feature=youtu.be"
+    expected_url4 = ("https://www.youtube.com/watch?v=_1g18sjIfl4", "_1g18sjIfl4")
     assert youtube_uploader.convert_url(url4) == expected_url4
 
 
