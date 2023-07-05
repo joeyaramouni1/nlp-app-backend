@@ -1,4 +1,5 @@
 import logging
+import mimetypes
 import os
 
 from fastapi import APIRouter, UploadFile
@@ -8,8 +9,10 @@ from config import config
 from website import response
 from website.nlp import (
     YouTubeVideoDownloader,
+    pdf_to_text,
     q_and_a,
     summarization,
+    upload_pdf,
     upload_video,
     video_to_text_whisper,
 )
@@ -52,19 +55,33 @@ def answer(request: AnswerRequest):
 
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
 def convert(file: UploadFile):
-    filepath, _ = generate_unique_name(config.VIDEO_FILE_DIRECTORY, config.VIDEO_BASENAME, config.AUDIO_EXTENSION)
-    try:
-        upload_video(file, filepath)
-        logger.info(f"Successfully uploaded video: {file.filename}")
-        convert = video_to_text_whisper(filepath)
-        logger.info(f"Successfully converted video: {file.filename}")
-        os.remove(filepath) if os.path.exists(filepath) else None
-        return response.ConvertResponse(convert=convert)
-    except Exception as e:
-        message = f"Error occurred while converting video: {file.filename}, Error: {str(e)}"
-        logger.error(message)
-        os.remove(filepath) if os.path.exists(filepath) else None
-        raise
+    if mimetypes.guess_type(file.filename)[0] == "application/pdf":
+        filepath, _ = generate_unique_name(config.PDF_FILE_DIRECTORY, config.PDF_BASENAME, config.PDF_EXTENSION)
+        try:
+            upload_pdf(file, filepath)
+            logger.info(f"Successfully uploaded PDF: {file.filename}")
+            convert = pdf_to_text(filepath)
+            logger.info(f"Successfully converted PDF: {file.filename}")
+            os.remove(filepath) if os.path.exists(filepath) else None
+            return response.ConvertResponse(convert=convert)
+        except Exception as e:
+            message = f"Error occurred while converting PDF: {file.filename}, Error: {str(e)}"
+            os.remove(filepath) if os.path.exists(filepath) else None
+            logger.error(message)
+    else:
+        filepath, _ = generate_unique_name(config.VIDEO_FILE_DIRECTORY, config.VIDEO_BASENAME, config.AUDIO_EXTENSION)
+        try:
+            upload_video(file, filepath)
+            logger.info(f"Successfully uploaded video: {file.filename}")
+            convert = video_to_text_whisper(filepath)
+            logger.info(f"Successfully converted video: {file.filename}")
+            os.remove(filepath) if os.path.exists(filepath) else None
+            return response.ConvertResponse(convert=convert)
+        except Exception as e:
+            message = f"Error occurred while converting video: {file.filename}, Error: {str(e)}"
+            logger.error(message)
+            os.remove(filepath) if os.path.exists(filepath) else None
+            raise
 
 
 @router.post("/upload_youtube", status_code=200, response_model=response.ConvertResponse)
