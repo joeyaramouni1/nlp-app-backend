@@ -1,4 +1,5 @@
 import logging
+import mimetypes
 import os
 import re
 from urllib.parse import parse_qs, urlparse
@@ -193,6 +194,10 @@ class YouTubeVideoDownloader:
         except Exception as e:
             logger.error(f"Could not extract subtitles from youtube video {link} because of: {e}")
             raise
+
+
+def is_pdf(file) -> bool:
+    return mimetypes.guess_type(file.filename)[0] == "application/pdf"
 
 
 def upload_pdf(file, filepath: str) -> None:

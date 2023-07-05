@@ -1,5 +1,4 @@
 import logging
-import mimetypes
 import os
 
 from fastapi import APIRouter, UploadFile
@@ -9,6 +8,7 @@ from config import config
 from website import response
 from website.nlp import (
     YouTubeVideoDownloader,
+    is_pdf,
     pdf_to_text,
     q_and_a,
     summarization,
@@ -55,7 +55,7 @@ def answer(request: AnswerRequest):
 
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
 def convert(file: UploadFile):
-    if mimetypes.guess_type(file.filename)[0] == "application/pdf":
+    if is_pdf(file):
         filepath, _ = generate_unique_name(config.PDF_FILE_DIRECTORY, config.PDF_BASENAME, config.PDF_EXTENSION)
         try:
             upload_pdf(file, filepath)
