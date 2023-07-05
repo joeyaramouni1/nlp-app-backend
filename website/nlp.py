@@ -1,10 +1,12 @@
 import logging
+import mimetypes
 import os
 import re
 from urllib.parse import parse_qs, urlparse
 
 import openai
 from fastapi import HTTPException
+from pdfminer.high_level import extract_text
 from pydub import AudioSegment
 from pytube import YouTube
 from youtube_transcript_api import NoTranscriptFound, YouTubeTranscriptApi
@@ -192,3 +194,29 @@ class YouTubeVideoDownloader:
         except Exception as e:
             logger.error(f"Could not extract subtitles from youtube video {link} because of: {e}")
             raise
+
+
+def is_pdf(file) -> bool:
+    return mimetypes.guess_type(file.filename)[0] == "application/pdf"
+
+
+def upload_pdf(file, filepath: str) -> None:
+    try:
+        if not os.path.exists(config.PDF_FILE_DIRECTORY):
+            os.mkdir(config.PDF_FILE_DIRECTORY)
+        with open(filepath, "wb") as f:
+            f.write(file.file.read())
+        return
+    except Exception as e:
+        message = f"Could not upload PDF {file.filename} because of: {e}"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=(message))
+
+
+def pdf_to_text(file_path: str) -> str:
+    try:
+        return extract_text(file_path)
+    except Exception as e:
+        message = f"Could not convert PDF to text because of: {e}"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=(message))

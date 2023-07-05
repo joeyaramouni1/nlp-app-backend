@@ -25,6 +25,7 @@ openai = "^0.27.7"
 rollbar = "^0.16.3"
 pytube = {git = "https://github.com/joeyaramouni1/pytube.git"}
 youtube-transcript-api = "^0.6.0"
+pdfminer-six = "^20221105"
 
 [tool.poetry.dev-dependencies]
 black = "^22.1.0"
@@ -161,4 +162,3 @@ differing-type-doc
 [build-system]
 requires = ["poetry-core>=1.0.0"]
 build-backend = "poetry.core.masonry.api"
-
