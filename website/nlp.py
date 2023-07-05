@@ -212,6 +212,6 @@ def pdf_to_text(file_path: str) -> str:
     try:
         return extract_text(file_path)
     except Exception as e:
-        message = f"Could not convert PDF {file_path} because of: {e}"
+        message = f"Could not convert PDF to text because of: {e}"
         logger.error(message)
         raise HTTPException(status_code=400, detail=(message))
