@@ -6,6 +6,7 @@ from urllib.parse import parse_qs, urlparse
 import openai
 from fastapi import HTTPException
 from pydub import AudioSegment
+from PyPDF2 import PdfReader
 from pytube import YouTube
 from youtube_transcript_api import NoTranscriptFound, YouTubeTranscriptApi
 
@@ -192,3 +193,30 @@ class YouTubeVideoDownloader:
         except Exception as e:
             logger.error(f"Could not extract subtitles from youtube video {link} because of: {e}")
             raise
+
+
+def upload_pdf(file, filepath: str) -> None:
+    try:
+        if not os.path.exists(config.PDF_FILE_DIRECTORY):
+            os.mkdir(config.PDF_FILE_DIRECTORY)
+        with open(filepath, "wb") as f:
+            f.write(file.file.read())
+        return
+    except Exception as e:
+        message = f"Could not upload pdf {file.filename} because of: {e}"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=(message))
+
+
+def pdf_to_text(file_path: str) -> str:
+    try:
+        with open(file_path, "rb") as file:
+            pdf_reader = PdfReader(file)
+            text = ""
+            for page in pdf_reader.pages:
+                text += page.extract_text()
+        return text
+    except Exception as e:
+        message = f"Could not convert PDF {file.filename} because of: {e}"
+        logger.error(message)
+        raise HTTPException(status_code=400, detail=(message))
