@@ -5,8 +5,8 @@ from urllib.parse import parse_qs, urlparse
 
 import openai
 from fastapi import HTTPException
+from pdfminer.high_level import extract_text
 from pydub import AudioSegment
-from PyPDF2 import PdfReader
 from pytube import YouTube
 from youtube_transcript_api import NoTranscriptFound, YouTubeTranscriptApi
 
@@ -210,13 +210,8 @@ def upload_pdf(file, filepath: str) -> None:
 
 def pdf_to_text(file_path: str) -> str:
     try:
-        with open(file_path, "rb") as file:
-            pdf_reader = PdfReader(file)
-            text = ""
-            for page in pdf_reader.pages:
-                text += page.extract_text()
-        return text
+        return extract_text(file_path)
     except Exception as e:
-        message = f"Could not convert PDF {file.filename} because of: {e}"
+        message = f"Could not convert PDF {file_path} because of: {e}"
         logger.error(message)
         raise HTTPException(status_code=400, detail=(message))
