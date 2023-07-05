@@ -42,6 +42,10 @@ class Config:
         self.VIDEO_BASENAME = "video"
         # youtube video to text
         self.YOUTUBE_VIDEO_BASENAME = "youtube_video"
+        # pdf to text
+        self.PDF_FILE_DIRECTORY = "website/pdf_file"
+        self.PDF_BASENAME = "pdf"
+        self.PDF_EXTENSION = "pdf"
         # feedback
         self.FEEDBACK_MAX_LENGTH = 500
         # cookie
