@@ -203,7 +203,7 @@ def upload_pdf(file, filepath: str) -> None:
             f.write(file.file.read())
         return
     except Exception as e:
-        message = f"Could not upload pdf {file.filename} because of: {e}"
+        message = f"Could not upload PDF {file.filename} because of: {e}"
         logger.error(message)
         raise HTTPException(status_code=400, detail=(message))
 
