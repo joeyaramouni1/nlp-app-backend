@@ -10,6 +10,7 @@ from pdfminer.high_level import extract_text
 from pydub import AudioSegment
 from pytube import YouTube
 from youtube_transcript_api import NoTranscriptFound, YouTubeTranscriptApi
+from yt_dlp import YoutubeDL
 
 from config import config
 from website.request import AnswerRequest, SummarizeRequest
@@ -160,12 +161,36 @@ class YouTubeVideoDownloader:
         new_url = f"https://www.youtube.com/watch?v={video_id}"
         return new_url, video_id
 
-    def download(self, link: str, filename: str) -> None:
+    def download_pt(self, link: str, filename: str) -> None:
         try:
             link, _ = self.convert_url(link)
             yt = YouTube(link)
             stream = yt.streams.filter(only_audio=True).first()
             stream.download(output_path=config.VIDEO_FILE_DIRECTORY, filename=filename)
+        except Exception as e:
+            logger.error(f"Could not download youtube video {link} because of: {e}")
+            raise HTTPException(
+                status_code=400,
+                detail="Sorry, we cannot convert this YouTube video. We are actively working to fix this issue. Please select another video for now.",  # noqa
+            )
+
+    def download_dl(self, link: str, filename: str) -> None:
+        try:
+            link, _ = self.convert_url(link)
+            filename_without_extension, _ = os.path.splitext(filename)
+            ydl_opts = {
+                "format": "worst",
+                "outtmpl": f"{config.VIDEO_FILE_DIRECTORY}/{filename_without_extension}",
+                "postprocessors": [
+                    {
+                        "key": "FFmpegExtractAudio",
+                        "preferredcodec": "mp3",
+                        "preferredquality": "52",
+                    }
+                ],
+            }
+            with YoutubeDL(ydl_opts) as ydl:
+                ydl.download([link])
         except Exception as e:
             logger.error(f"Could not download youtube video {link} because of: {e}")
             raise HTTPException(
