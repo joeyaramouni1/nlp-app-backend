@@ -99,7 +99,7 @@ def convert_youtube(request: ConvertYoutubeRequest):
             logger.error(
                 f"Could not extract subtitles from video: {request.link}, Error: {str(e)}. Trying Whisper conversion."
             )
-            youtube_uploader.download(request.link, filename)
+            youtube_uploader.download_dl(request.link, filename)
             logger.info(f"Successfully uploaded video: {request.link}")
             convert = video_to_text_whisper(filepath)
             logger.info(f"Successfully converted video: {request.link}")
