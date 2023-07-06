@@ -1,20 +1,29 @@
-# import os
+import os
 
 from youtube_transcript_api import TranscriptsDisabled
 
-# from config import config
+from config import config
 from website.nlp import YouTubeVideoDownloader
 
 youtube_uploader = YouTubeVideoDownloader()
 
 
-# def test_download():
+# def test_download_pt():
 #     link = "https://www.youtube.com/watch?v=YLslsZuEaNE"
 #     filename = "test_video.mp4"
 #     path = f"{config.VIDEO_FILE_DIRECTORY}/{filename}"
-#     youtube_uploader.download(link, filename)
+#     youtube_uploader.download_pt(link, filename)
 #     assert os.path.exists(path)
 #     os.remove(path)
+
+
+def test_download_dl():
+    link = "https://www.youtube.com/watch?v=YLslsZuEaNE"
+    filename = "test_video.mp3"
+    path = f"{config.VIDEO_FILE_DIRECTORY}/{filename}"
+    youtube_uploader.download_dl(link, filename)
+    assert os.path.exists(path)
+    os.remove(path)
 
 
 def test_convert_url():

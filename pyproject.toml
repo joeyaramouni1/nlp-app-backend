@@ -26,6 +26,7 @@ rollbar = "^0.16.3"
 pytube = {git = "https://github.com/joeyaramouni1/pytube.git"}
 youtube-transcript-api = "^0.6.0"
 pdfminer-six = "^20221105"
+yt-dlp = "^2023.7.6"
 
 [tool.poetry.dev-dependencies]
 black = "^22.1.0"
