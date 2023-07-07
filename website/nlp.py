@@ -221,27 +221,30 @@ class YouTubeVideoDownloader:
             raise
 
 
-def is_pdf(file) -> bool:
-    return mimetypes.guess_type(file.filename)[0] == "application/pdf"
+class PDFProcessor:
+    def __init__(self, file):
+        self.file = file
+        self.filename = file.filename
 
+    def is_pdf(self) -> bool:
+        return mimetypes.guess_type(self.filename)[0] == "application/pdf"
 
-def upload_pdf(file, filepath: str) -> None:
-    try:
-        if not os.path.exists(config.PDF_FILE_DIRECTORY):
-            os.mkdir(config.PDF_FILE_DIRECTORY)
-        with open(filepath, "wb") as f:
-            f.write(file.file.read())
-        return
-    except Exception as e:
-        message = f"Could not upload PDF {file.filename} because of: {e}"
-        logger.error(message)
-        raise HTTPException(status_code=400, detail=(message))
+    def upload_pdf(self, filepath: str) -> None:
+        try:
+            if not os.path.exists(config.PDF_FILE_DIRECTORY):
+                os.mkdir(config.PDF_FILE_DIRECTORY)
+            with open(filepath, "wb") as f:
+                f.write(self.file.file.read())
+            return
+        except Exception as e:
+            message = f"Could not upload PDF {self.filename} because of: {e}"
+            logger.error(message)
+            raise HTTPException(status_code=400, detail=(message))
 
-
-def pdf_to_text(file_path: str) -> str:
-    try:
-        return extract_text(file_path)
-    except Exception as e:
-        message = f"Could not convert PDF to text because of: {e}"
-        logger.error(message)
-        raise HTTPException(status_code=400, detail=(message))
+    def pdf_to_text(self, file_path: str) -> str:
+        try:
+            return extract_text(file_path)
+        except Exception as e:
+            message = f"Could not convert PDF to text because of: {e}"
+            logger.error(message)
+            raise HTTPException(status_code=400, detail=(message))
