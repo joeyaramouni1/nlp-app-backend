@@ -7,12 +7,10 @@ from rollbar.contrib.fastapi import add_to as rollbar_add_to
 from config import config
 from website import response
 from website.nlp import (
+    PDFProcessor,
     YouTubeVideoDownloader,
-    is_pdf,
-    pdf_to_text,
     q_and_a,
     summarization,
-    upload_pdf,
     upload_video,
     video_to_text_whisper,
 )
@@ -55,12 +53,13 @@ def answer(request: AnswerRequest):
 
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
 def convert(file: UploadFile):
-    if is_pdf(file):
+    processor = PDFProcessor(file)
+    if processor.is_pdf():
         filepath, _ = generate_unique_name(config.PDF_FILE_DIRECTORY, config.PDF_BASENAME, config.PDF_EXTENSION)
         try:
-            upload_pdf(file, filepath)
+            processor.upload_pdf(filepath)
             logger.info(f"Successfully uploaded PDF: {file.filename}")
-            convert = pdf_to_text(filepath)
+            convert = processor.pdf_to_text(filepath)
             logger.info(f"Successfully converted PDF: {file.filename}")
             os.remove(filepath) if os.path.exists(filepath) else None
             return response.ConvertResponse(convert=convert)
