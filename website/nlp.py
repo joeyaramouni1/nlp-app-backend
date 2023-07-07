@@ -6,7 +6,6 @@ from urllib.parse import parse_qs, urlparse
 
 import docx2txt
 import openai
-from docx import Document
 from fastapi import HTTPException, UploadFile
 from pdfminer.high_level import extract_text
 from pydub import AudioSegment
