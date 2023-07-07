@@ -46,6 +46,10 @@ class Config:
         self.PDF_FILE_DIRECTORY = "website/pdf_file"
         self.PDF_BASENAME = "pdf"
         self.PDF_EXTENSION = "pdf"
+        # docx to text
+        self.DOCX_FILE_DIRECTORY = "website/docx_file"
+        self.DOCX_BASENAME = "docx"
+        self.DOCX_EXTENSION = "docx"
         # feedback
         self.FEEDBACK_MAX_LENGTH = 500
         # cookie

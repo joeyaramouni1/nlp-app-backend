@@ -7,6 +7,7 @@ from rollbar.contrib.fastapi import add_to as rollbar_add_to
 from config import config
 from website import response
 from website.nlp import (
+    DocxProcessor,
     PDFProcessor,
     YouTubeVideoDownloader,
     q_and_a,
@@ -53,18 +54,32 @@ def answer(request: AnswerRequest):
 
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
 def convert(file: UploadFile):
-    processor = PDFProcessor(file)
-    if processor.is_pdf():
+    pdf_processor = PDFProcessor(file)
+    docx_processor = DocxProcessor(file)
+    if pdf_processor.is_pdf():
         filepath, _ = generate_unique_name(config.PDF_FILE_DIRECTORY, config.PDF_BASENAME, config.PDF_EXTENSION)
         try:
-            processor.upload_pdf(filepath)
+            pdf_processor.upload_pdf(filepath)
             logger.info(f"Successfully uploaded PDF: {file.filename}")
-            convert = processor.pdf_to_text(filepath)
+            convert = pdf_processor.pdf_to_text(filepath)
             logger.info(f"Successfully converted PDF: {file.filename}")
             os.remove(filepath) if os.path.exists(filepath) else None
             return response.ConvertResponse(convert=convert)
         except Exception as e:
             message = f"Error occurred while converting PDF: {file.filename}, Error: {str(e)}"
+            os.remove(filepath) if os.path.exists(filepath) else None
+            logger.error(message)
+    elif docx_processor.is_docx():
+        filepath, _ = generate_unique_name(config.DOCX_FILE_DIRECTORY, config.DOCX_BASENAME, config.DOCX_EXTENSION)
+        try:
+            docx_processor.upload_docx(filepath)
+            logger.info(f"Successfully uploaded DOCX: {file.filename}")
+            convert = docx_processor.docx_to_text(filepath)
+            logger.info(f"Successfully converted DOCX: {file.filename}")
+            os.remove(filepath) if os.path.exists(filepath) else None
+            return response.ConvertResponse(convert=convert)
+        except Exception as e:
+            message = f"Error occurred while converting DOCX: {file.filename}, Error: {str(e)}"
             os.remove(filepath) if os.path.exists(filepath) else None
             logger.error(message)
     else:

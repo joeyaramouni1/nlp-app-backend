@@ -4,8 +4,9 @@ import os
 import re
 from urllib.parse import parse_qs, urlparse
 
+import docx2txt
 import openai
-from fastapi import HTTPException
+from fastapi import HTTPException, UploadFile
 from pdfminer.high_level import extract_text
 from pydub import AudioSegment
 from pytube import YouTube
@@ -222,7 +223,7 @@ class YouTubeVideoDownloader:
 
 
 class PDFProcessor:
-    def __init__(self, file):
+    def __init__(self, file: UploadFile):
         self.file = file
         self.filename = file.filename
 
@@ -246,5 +247,35 @@ class PDFProcessor:
             return extract_text(file_path)
         except Exception as e:
             message = f"Could not convert PDF to text because of: {e}"
+            logger.error(message)
+            raise HTTPException(status_code=400, detail=(message))
+
+
+class DocxProcessor:
+    def __init__(self, file: UploadFile):
+        self.file = file
+
+    def is_docx(self) -> bool:
+        return (
+            mimetypes.guess_type(self.file.filename)[0]
+            == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        )
+
+    def upload_docx(self, filepath: str) -> None:
+        try:
+            if not os.path.exists(config.DOCX_FILE_DIRECTORY):
+                os.mkdir(config.DOCX_FILE_DIRECTORY)
+            with open(filepath, "wb") as f:
+                f.write(self.file.file.read())
+        except Exception as e:
+            message = f"Could not upload DOCX {self.file.filename} because of: {str(e)}"
+            logger.error(message)
+            raise HTTPException(status_code=400, detail=(message))
+
+    def docx_to_text(self, file_path: str) -> str:
+        try:
+            return docx2txt.process(file_path)
+        except Exception as e:
+            message = f"Could not convert DOCX to text because of: {str(e)}"
             logger.error(message)
             raise HTTPException(status_code=400, detail=(message))
