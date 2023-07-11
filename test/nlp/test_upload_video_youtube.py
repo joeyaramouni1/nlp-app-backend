@@ -8,13 +8,13 @@ from website.nlp import YouTubeVideoDownloader
 youtube_uploader = YouTubeVideoDownloader()
 
 
-# def test_download_pt():
-#     link = "https://www.youtube.com/watch?v=YLslsZuEaNE"
-#     filename = "test_video.mp4"
-#     path = f"{config.VIDEO_FILE_DIRECTORY}/{filename}"
-#     youtube_uploader.download_pt(link, filename)
-#     assert os.path.exists(path)
-#     os.remove(path)
+def test_download_pt():
+    link = "https://www.youtube.com/watch?v=YLslsZuEaNE"
+    filename = "test_video.mp4"
+    path = f"{config.VIDEO_FILE_DIRECTORY}/{filename}"
+    youtube_uploader.download_pt(link, filename)
+    assert os.path.exists(path)
+    os.remove(path)
 
 
 def test_download_dl():
