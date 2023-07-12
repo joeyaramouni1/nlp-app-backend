@@ -156,7 +156,7 @@ class VideoProcessor:
         return video_to_text_whisper(video_path)
 
 
-class YouTubeVideoDownloader:
+class YouTubeVideoProcessor:
     def __init__(self):
         if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
             os.mkdir(config.VIDEO_FILE_DIRECTORY)

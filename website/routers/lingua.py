@@ -10,7 +10,7 @@ from website.nlp import (
     DocxProcessor,
     PDFProcessor,
     VideoProcessor,
-    YouTubeVideoDownloader,
+    YouTubeVideoProcessor,
     q_and_a,
     summarization,
 )
@@ -20,7 +20,7 @@ from website.utils.generate_name import generate_unique_name
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-youtube_uploader = YouTubeVideoDownloader()
+youtube_uploader = YouTubeVideoProcessor()
 
 rollbar_add_to(router)
 

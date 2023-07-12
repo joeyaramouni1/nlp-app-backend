@@ -3,9 +3,9 @@ import os
 from youtube_transcript_api import TranscriptsDisabled
 
 from config import config
-from website.nlp import YouTubeVideoDownloader
+from website.nlp import YouTubeVideoProcessor
 
-youtube_uploader = YouTubeVideoDownloader()
+youtube_uploader = YouTubeVideoProcessor()
 
 
 def test_download_pt():
