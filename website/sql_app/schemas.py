@@ -1,6 +1,6 @@
-import re
 from typing import List, Union
 
+from fastapi import HTTPException
 from pydantic import BaseModel, EmailStr, Field, validator
 
 from config import config
@@ -32,18 +32,15 @@ class UserCreate(UserBase):
     confirm_password: str
 
     @validator("password")
-    def validate_password_complexity(cls, value, values):  # noqa
-        pattern = re.compile(r"^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$")
-        if not pattern.match(value):
-            raise ValueError(
-                "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character"  # noqa
-            )
+    def validate_password_length(cls, value, values):  # noqa
+        if len(value) < 8:
+            raise HTTPException(status_code=400, detail="Password must contain at least 8 characters")
         return value
 
     @validator("confirm_password")
     def validate_passwords_match(cls, value, values):  # noqa
         if "password" in values and value != values["password"]:
-            raise ValueError("Passwords do not match")
+            raise HTTPException(status_code=400, detail="Passwords do not match")
         return value
 
 
