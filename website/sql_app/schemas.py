@@ -1,5 +1,6 @@
 from typing import List, Union
 
+from fastapi import HTTPException
 from pydantic import BaseModel, EmailStr, Field, validator
 
 from config import config
@@ -33,13 +34,13 @@ class UserCreate(UserBase):
     @validator("password")
     def validate_password_length(cls, value, values):  # noqa
         if len(value) < 8:
-            raise ValueError("Password must contain at least 8 characters")
+            raise HTTPException(status_code=400, detail="Password must contain at least 8 characters")
         return value
 
     @validator("confirm_password")
     def validate_passwords_match(cls, value, values):  # noqa
         if "password" in values and value != values["password"]:
-            raise ValueError("Passwords do not match")
+            raise HTTPException(status_code=400, detail="Passwords do not match")
         return value
 
 

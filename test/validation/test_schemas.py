@@ -1,4 +1,5 @@
 import pytest
+from fastapi import HTTPException
 from pydantic import ValidationError
 
 from website.sql_app.schemas import UserCreate
@@ -19,13 +20,12 @@ def test_user_create_email_not_valid():
 
 
 def test_user_create_password_mismatch():
-    with pytest.raises(ValidationError, match="Passwords do not match"):
+    with pytest.raises(HTTPException) as exception:
         UserCreate(email="abc@gmail.com", password="password", confirm_password="notpassword")
+        assert str(exception.value.detail) == "Passwords do not match"
 
 
 def test_user_create_password_length():
-    with pytest.raises(
-        ValidationError,
-        match="Password must contain at least 8 characters",  # noqa
-    ):
+    with pytest.raises(HTTPException) as exception:
         UserCreate(email="abc@gmail.com", password="pass", confirm_password="pass")
+    assert str(exception.value.detail) == "Password must contain at least 8 characters"
