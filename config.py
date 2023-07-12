@@ -33,7 +33,7 @@ class Config:
         # qa
         self.QA_INDEXDIR_ROOT = "indexdir"
         self.CONTEXT_MIN_LENGTH = 10
-        self.QUESTION_MIN_LENGTH = 10
+        self.QUESTION_MIN_LENGTH = 1
         # video to text
         self.BITRATE = "16k"
         self.VIDEO_FILE_DIRECTORY = "website/video_file"
