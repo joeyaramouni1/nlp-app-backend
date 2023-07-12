@@ -40,6 +40,7 @@ class Config:
         self.VIDEO_EXTENSION = "mp4"
         self.AUDIO_EXTENSION = "mp3"
         self.VIDEO_BASENAME = "video"
+        self.SUPPORTED_VIDEO_FORMATS = set(["m4a", "mp3", "webm", "mp4", "mpga", "wav", "mpeg", "mov"])
         # youtube video to text
         self.YOUTUBE_VIDEO_BASENAME = "youtube_video"
         # pdf to text

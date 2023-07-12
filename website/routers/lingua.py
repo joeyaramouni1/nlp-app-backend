@@ -1,7 +1,7 @@
 import logging
 import os
 
-from fastapi import APIRouter, UploadFile
+from fastapi import APIRouter, HTTPException, UploadFile
 from rollbar.contrib.fastapi import add_to as rollbar_add_to
 
 from config import config
@@ -9,11 +9,10 @@ from website import response
 from website.nlp import (
     DocxProcessor,
     PDFProcessor,
-    YouTubeVideoDownloader,
+    VideoProcessor,
+    YouTubeVideoProcessor,
     q_and_a,
     summarization,
-    upload_video,
-    video_to_text_whisper,
 )
 from website.request import AnswerRequest, ConvertYoutubeRequest, SummarizeRequest
 from website.utils.generate_name import generate_unique_name
@@ -21,7 +20,7 @@ from website.utils.generate_name import generate_unique_name
 logger = logging.getLogger(__name__)
 router = APIRouter()
 
-youtube_uploader = YouTubeVideoDownloader()
+youtube_uploader = YouTubeVideoProcessor()
 
 rollbar_add_to(router)
 
@@ -54,6 +53,7 @@ def answer(request: AnswerRequest):
 
 @router.post("/upload", status_code=200, response_model=response.ConvertResponse)
 def convert(file: UploadFile):
+    video_processor = VideoProcessor(file)
     pdf_processor = PDFProcessor(file)
     docx_processor = DocxProcessor(file)
     if pdf_processor.is_pdf():
@@ -82,12 +82,12 @@ def convert(file: UploadFile):
             message = f"Error occurred while converting DOCX: {file.filename}, Error: {str(e)}"
             os.remove(filepath) if os.path.exists(filepath) else None
             logger.error(message)
-    else:
+    elif video_processor.is_supported_format():
         filepath, _ = generate_unique_name(config.VIDEO_FILE_DIRECTORY, config.VIDEO_BASENAME, config.AUDIO_EXTENSION)
         try:
-            upload_video(file, filepath)
+            video_processor.upload_video(filepath)
             logger.info(f"Successfully uploaded video: {file.filename}")
-            convert = video_to_text_whisper(filepath)
+            convert = video_processor.convert_video_to_text(filepath)
             logger.info(f"Successfully converted video: {file.filename}")
             os.remove(filepath) if os.path.exists(filepath) else None
             return response.ConvertResponse(convert=convert)
@@ -96,6 +96,9 @@ def convert(file: UploadFile):
             logger.error(message)
             os.remove(filepath) if os.path.exists(filepath) else None
             raise
+    else:
+        message = f"The format of the file {file.filename} is not supported at this time. We are planning to support more formats in the near future."  # noqa
+        raise HTTPException(status_code=400, detail=(message))
 
 
 @router.post("/upload_youtube", status_code=200, response_model=response.ConvertResponse)
@@ -115,7 +118,7 @@ def convert_youtube(request: ConvertYoutubeRequest):
             )
             youtube_uploader.download_pt(request.link, filename)
             logger.info(f"Successfully uploaded video: {request.link}")
-            convert = video_to_text_whisper(filepath)
+            convert = youtube_uploader.convert_video_to_text(filepath)
             logger.info(f"Successfully converted video: {request.link}")
             os.remove(filepath) if os.path.exists(filepath) else None
         return response.ConvertResponse(convert=convert)
