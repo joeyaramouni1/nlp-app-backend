@@ -1,7 +1,7 @@
 import logging
 import os
 
-from fastapi import APIRouter, UploadFile, HTTPException
+from fastapi import APIRouter, HTTPException, UploadFile
 from rollbar.contrib.fastapi import add_to as rollbar_add_to
 
 from config import config
@@ -9,10 +9,10 @@ from website import response
 from website.nlp import (
     DocxProcessor,
     PDFProcessor,
+    VideoProcessor,
     YouTubeVideoDownloader,
     q_and_a,
     summarization,
-    VideoProcessor,
 )
 from website.request import AnswerRequest, ConvertYoutubeRequest, SummarizeRequest
 from website.utils.generate_name import generate_unique_name
@@ -97,7 +97,7 @@ def convert(file: UploadFile):
             os.remove(filepath) if os.path.exists(filepath) else None
             raise
     else:
-        message = f"The format of the file {file.filename} is not supported at this time. We are planning to support more formats in the near future."
+        message = f"The format of the file {file.filename} is not supported at this time. We are planning to support more formats in the near future."  # noqa
         raise HTTPException(status_code=400, detail=(message))
 
 
