@@ -133,17 +133,27 @@ def video_to_text_whisper(video_path: str) -> str:
         raise HTTPException(status_code=400, detail=(message))
 
 
-def upload_video(file, filepath: str) -> None:
-    try:
-        if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
-            os.mkdir(config.VIDEO_FILE_DIRECTORY)
-        audio = AudioSegment.from_file(file.file, format=config.VIDEO_EXTENSION)
-        audio.export(filepath, format=config.VIDEO_EXTENSION, bitrate=config.BITRATE)
-        return
-    except Exception as e:
-        message = f"Could not upload video {file.filename} because of: {e}"
-        logger.error(message)
-        raise HTTPException(status_code=400, detail=(message))
+class VideoProcessor:
+    def __init__(self, file: UploadFile):
+        self.file = file
+        self.file_extension = self.file.filename.split(".")[-1].lower()
+
+    def is_supported_format(self) -> bool:
+        return self.file_extension in config.SUPPORTED_VIDEO_FORMATS
+
+    def upload_video(self, filepath: str) -> None:
+        try:
+            if not os.path.exists(config.VIDEO_FILE_DIRECTORY):
+                os.mkdir(config.VIDEO_FILE_DIRECTORY)
+            audio = AudioSegment.from_file(self.file.file, format=config.VIDEO_EXTENSION)
+            audio.export(filepath, format=config.VIDEO_EXTENSION, bitrate=config.BITRATE)
+        except Exception as e:
+            message = f"Could not upload video {self.file.filename} because of: {e}"
+            logger.error(message)
+            raise HTTPException(status_code=400, detail=(message))
+
+    def convert_video_to_text(self, video_path: str) -> str:
+        return video_to_text_whisper(video_path)
 
 
 class YouTubeVideoDownloader:
@@ -220,6 +230,9 @@ class YouTubeVideoDownloader:
         except Exception as e:
             logger.error(f"Could not extract subtitles from youtube video {link} because of: {e}")
             raise
+
+    def convert_video_to_text(self, video_path: str) -> str:
+        return video_to_text_whisper(video_path)
 
 
 class PDFProcessor:
