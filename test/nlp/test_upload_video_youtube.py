@@ -47,6 +47,11 @@ def test_convert_url():
     expected_url4 = ("https://www.youtube.com/watch?v=_1g18sjIfl4", "_1g18sjIfl4")
     assert youtube_uploader.convert_url(url4) == expected_url4
 
+    # Test case 5: Mobile URL format
+    url5 = "https://m.youtube.com/watch?v=A1y5SRnoV0U"
+    expected_url5 = ("https://www.youtube.com/watch?v=A1y5SRnoV0U", "A1y5SRnoV0U")
+    assert youtube_uploader.convert_url(url5) == expected_url5
+
 
 def test_extract_subtitles():
     links_and_substrings = [
