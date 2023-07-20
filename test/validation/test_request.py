@@ -58,6 +58,11 @@ def test_invalid_youtube_link():
         ConvertYoutubeRequest(link="https://www.notarealwebsite.com")
 
 
+def test_valid_mobile_youtube_link():
+    # Test a valid mobile YouTube link
+    ConvertYoutubeRequest(link="https://m.youtube.com/watch?v=dQw4w9WgXcQ")
+
+
 def test_empty_youtube_link():
     # Test an empty link
     with pytest.raises(HTTPException):
