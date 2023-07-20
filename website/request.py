@@ -82,7 +82,7 @@ class ConvertYoutubeRequest(BaseModel):
 
     @validator("link")
     def is_youtube_link(cls, v):  # noqa
-        pattern = r"(https?://)?(www\.)?(youtube|youtu|youtube-nocookie)\.(com|be)/"
+        pattern = r"(https?://)?((www|m)\.)?(youtube|youtu|youtube-nocookie)\.(com|be)/"
         if not re.match(pattern, v):
             raise HTTPException(
                 status_code=400,
