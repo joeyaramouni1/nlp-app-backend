@@ -61,7 +61,7 @@ def q_and_a(answer_request: AnswerRequest) -> str:
         The question will be given below in triple backticks.
 
         Here is the text: ``{text}``
-        Here is the question: ```{question}``
+        Here is the question: ```{question}```
 
         If the text does not contain the answer to the question, \
         then simply write "{default_message}"
